@@ -107,7 +107,7 @@ export function DistributorEnquiryForm() {
           website: String(data.get("website") ?? ""), submissionId,
         }),
       });
-      const result = await response.json() as { ok?: boolean; message?: string; errors?: Record<string, string> };
+      const result = await response.json() as { ok?: boolean; replayed?: boolean; message?: string; errors?: Record<string, string> };
       if (!response.ok || !result.ok) {
         const serverErrors = result.errors ?? {};
         setErrors(serverErrors);
@@ -116,10 +116,12 @@ export function DistributorEnquiryForm() {
         return;
       }
 
-      if (response.status === 201) {
+      if (response.status === 201 || result.replayed === true) {
         isRedirecting = true;
-        trackGenerateLead({ formType: "distributor_enquiry", formId: "distributor_enquiry" });
-        trackMetaLead({ eventId: submissionId, formType: "distributor_enquiry" });
+        if (response.status === 201) {
+          trackGenerateLead({ formType: "distributor_enquiry", formId: "distributor_enquiry" });
+          trackMetaLead({ eventId: submissionId, formType: "distributor_enquiry" });
+        }
         router.replace("/thank-you?form=distributor");
         return;
       }

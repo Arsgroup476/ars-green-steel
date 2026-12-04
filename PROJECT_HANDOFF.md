@@ -321,3 +321,8 @@ Before any feature commit:
 - Ready for development: Road Projects, Bridges & Flyovers, Institutional Projects
 - Blocked items: 5
 - Estimated content completion: 40–45%
+
+## Sales enquiry duplicate protection — staging, 2026-12-04
+
+- The six sales enquiry routes share a MySQL ledger for duplicate detection and delivery recovery. [Setup and staging results](docs/enquiry-delivery.md)
+- Verified the deployment build with isolated MariaDB and simulated providers. The product form reached Thank You after a lost response and retry. Hostinger production rollout is pending approval and requires applying the schema and configuring `ENQUIRY_MYSQL_URL` on the dedicated database.

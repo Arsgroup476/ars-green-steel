@@ -1,5 +1,7 @@
 import "server-only";
 
+import { EnquiryWriteRejected, isDefiniteWriteRejection } from "@/lib/enquiry-delivery-error";
+
 export type SalesforceWebsiteEnquiry = Record<string, string> & {
   Type__c: string;
 };
@@ -134,11 +136,18 @@ function isSmPlusPicklistRejection(error: SalesforceCreateError | undefined) {
  * Returns without a network call until the secure Salesforce UAT configuration is installed.
  */
 export async function createSalesforceWebsiteEnquiry(enquiry: SalesforceWebsiteEnquiry) {
-  const config = getSalesforceConfig();
-  if (!config) return { enabled: false as const, recordId: null };
+  let createUrl: string;
+  let accessToken: string;
+  try {
+    const config = getSalesforceConfig();
+    if (!config) return { enabled: false as const, recordId: null };
 
-  const { accessToken, instanceUrl } = await getSalesforceAccessToken(config);
-  const createUrl = `${instanceUrl}/services/data/${config.apiVersion}/sobjects/Website_Enquiry__c/`;
+    const auth = await getSalesforceAccessToken(config);
+    accessToken = auth.accessToken;
+    createUrl = `${auth.instanceUrl}/services/data/${config.apiVersion}/sobjects/Website_Enquiry__c/`;
+  } catch (error) {
+    throw new EnquiryWriteRejected(error);
+  }
   const timeout = withTimeout();
 
   function createRecord(fields: SalesforceWebsiteEnquiry) {
@@ -170,7 +179,9 @@ export async function createSalesforceWebsiteEnquiry(enquiry: SalesforceWebsiteE
     if (!response.ok) {
       const code = failure?.errorCode;
       const reason = typeof code === "string" && /^[A-Z0-9_]{1,80}$/.test(code) ? `_${code}` : "";
-      throw new Error(`SALESFORCE_RECORD_CREATE_FAILED_${response.status}${reason}`);
+      const errorCode = `SALESFORCE_RECORD_CREATE_FAILED_${response.status}${reason}`;
+      if (isDefiniteWriteRejection(response.status)) throw new EnquiryWriteRejected(errorCode);
+      throw new Error(errorCode);
     }
 
     const payload = await response.json() as SalesforceCreateResponse;

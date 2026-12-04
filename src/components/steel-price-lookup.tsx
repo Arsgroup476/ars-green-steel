@@ -85,16 +85,18 @@ export function SteelPriceLookup() {
           website: String(data.get("website") ?? ""), submissionId,
         }),
       });
-      const result = await response.json() as { ok?: boolean; message?: string; errors?: Record<string, string> };
+      const result = await response.json() as { ok?: boolean; replayed?: boolean; message?: string; errors?: Record<string, string> };
       if (!response.ok || !result.ok) {
         setErrors(result.errors ?? {});
         setStatus(result.message ?? "We could not send your price enquiry. Please try again.");
         return;
       }
-      if (response.status === 201) {
+      if (response.status === 201 || result.replayed === true) {
         isRedirecting = true;
-        trackGenerateLead({ formType: "price_enquiry", formId: "price_enquiry", product });
-        trackMetaLead({ eventId: submissionId, formType: "price_enquiry" });
+        if (response.status === 201) {
+          trackGenerateLead({ formType: "price_enquiry", formId: "price_enquiry", product });
+          trackMetaLead({ eventId: submissionId, formType: "price_enquiry" });
+        }
         router.replace("/thank-you?form=quote");
         return;
       }
