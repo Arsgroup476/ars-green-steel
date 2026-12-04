@@ -3,7 +3,9 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { productionDomain } from "@/lib/site-metadata";
 
-type MetaLeadInput = {
+export type MetaDeliveryStatus = "sent" | "skipped" | "unconfirmed";
+
+export type MetaLeadInput = {
   eventId: string;
   formType:
     | "product_enquiry"
@@ -40,15 +42,15 @@ function getClientIp(request: Request) {
  * Sends only confirmed enquiry conversions. Failures are intentionally isolated
  * from the ARS form workflow so a Meta outage can never block a real enquiry.
  */
-export async function sendMetaLeadEvent(request: Request, lead: MetaLeadInput) {
+export async function sendMetaLeadEvent(request: Request, lead: MetaLeadInput): Promise<MetaDeliveryStatus> {
   const pixelId = process.env.META_CAPI_PIXEL_ID?.trim();
   const accessToken = process.env.META_CAPI_ACCESS_TOKEN?.trim();
-  if (!pixelId || !accessToken) return;
+  if (!pixelId || !accessToken) return "skipped";
 
   const graphVersion = process.env.META_CAPI_GRAPH_VERSION?.trim() || "v23.0";
   if (!/^v\d+\.\d+$/.test(graphVersion)) {
     console.error("Meta CAPI is not configured with a valid Graph API version.");
-    return;
+    return "skipped";
   }
 
   const cookieHeader = request.headers.get("cookie");
@@ -97,10 +99,13 @@ export async function sendMetaLeadEvent(request: Request, lead: MetaLeadInput) {
 
     if (!response.ok) {
       console.error("Meta CAPI lead event was rejected.", { status: response.status });
+      return "unconfirmed";
     }
+    return "sent";
   } catch (error) {
     console.error("Meta CAPI lead event could not be delivered.", {
       reason: error instanceof Error ? error.name : "UNKNOWN_ERROR",
     });
+    return "unconfirmed";
   }
 }

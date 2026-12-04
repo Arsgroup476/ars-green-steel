@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createPrivateKey, createSign } from "node:crypto";
+import { EnquiryWriteRejected, isDefiniteWriteRejection } from "@/lib/enquiry-delivery-error";
 
 type AppendGoogleSheetRowOptions = {
   sheetName: string;
@@ -102,17 +103,23 @@ function safeSheetCell(value: string) {
 }
 
 export async function appendGoogleSheetRow({ sheetName, rangeColumns, values }: AppendGoogleSheetRowOptions) {
-  const { spreadsheetId, clientEmail, privateKey } = getGoogleSheetsConfig();
   const normalizedSheetName = sheetName.trim();
 
   if (!normalizedSheetName || normalizedSheetName.length > 100 || !/^[\w .&()-]+$/.test(normalizedSheetName)) {
-    throw new Error("GOOGLE_SHEETS_NOT_CONFIGURED");
+    throw new EnquiryWriteRejected("GOOGLE_SHEETS_NOT_CONFIGURED");
   }
-  if (!/^[A-Z]+:[A-Z]+$/.test(rangeColumns)) throw new Error("GOOGLE_SHEETS_RANGE_INVALID");
+  if (!/^[A-Z]+:[A-Z]+$/.test(rangeColumns)) throw new EnquiryWriteRejected("GOOGLE_SHEETS_RANGE_INVALID");
 
-  const accessToken = await getGoogleAccessToken(clientEmail, privateKey);
-  const range = encodeURIComponent(`${normalizedSheetName}!${rangeColumns}`);
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
+  let url: string;
+  let accessToken: string;
+  try {
+    const { spreadsheetId, clientEmail, privateKey } = getGoogleSheetsConfig();
+    accessToken = await getGoogleAccessToken(clientEmail, privateKey);
+    const range = encodeURIComponent(`${normalizedSheetName}!${rangeColumns}`);
+    url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
+  } catch (error) {
+    throw new EnquiryWriteRejected(error);
+  }
   const response = await fetch(url, {
     method: "POST",
     headers: { authorization: `Bearer ${accessToken}`, "content-type": "application/json" },
@@ -121,7 +128,11 @@ export async function appendGoogleSheetRow({ sheetName, rangeColumns, values }: 
     signal: AbortSignal.timeout(8_000),
   });
 
-  if (!response.ok) throw new Error(`GOOGLE_SHEETS_APPEND_FAILED_${response.status}`);
+  if (!response.ok) {
+    const errorCode = `GOOGLE_SHEETS_APPEND_FAILED_${response.status}`;
+    if (isDefiniteWriteRejection(response.status)) throw new EnquiryWriteRejected(errorCode);
+    throw new Error(errorCode);
+  }
 }
 
 export async function googleSheetColumnContains(sheetName: string, column: string, value: string) {

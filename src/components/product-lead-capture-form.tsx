@@ -97,7 +97,7 @@ export function ProductLeadCaptureForm({ product, trustItems, showCallSales = tr
           sourcePage: sourcePages[product], website: String(data.get("website") ?? ""), submissionId,
         }),
       });
-      const result = await response.json() as { ok?: boolean; message?: string; errors?: Record<string, string> };
+      const result = await response.json() as { ok?: boolean; replayed?: boolean; message?: string; errors?: Record<string, string> };
 
       if (!response.ok || !result.ok) {
         const serverErrors = result.errors ?? {};
@@ -107,14 +107,16 @@ export function ProductLeadCaptureForm({ product, trustItems, showCallSales = tr
         return;
       }
 
-      if (response.status === 201) {
+      if (response.status === 201 || result.replayed === true) {
         isRedirecting = true;
-        trackGenerateLead({
-          formType: "product_enquiry",
-          formId: "product_lead_capture",
-          product,
-        });
-        trackMetaLead({ eventId: submissionId, formType: "product_enquiry" });
+        if (response.status === 201) {
+          trackGenerateLead({
+            formType: "product_enquiry",
+            formId: "product_lead_capture",
+            product,
+          });
+          trackMetaLead({ eventId: submissionId, formType: "product_enquiry" });
+        }
         router.replace("/thank-you?form=product");
         return;
       }

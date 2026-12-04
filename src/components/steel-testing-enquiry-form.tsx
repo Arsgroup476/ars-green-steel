@@ -91,7 +91,7 @@ export function SteelTestingEnquiryForm() {
           sourcePage: "/steel-testing", website: String(data.get("website") ?? ""), submissionId,
         }),
       });
-      const result = await response.json() as { ok?: boolean; message?: string; errors?: Record<string, string> };
+      const result = await response.json() as { ok?: boolean; replayed?: boolean; message?: string; errors?: Record<string, string> };
       if (!response.ok || !result.ok) {
         const serverErrors = result.errors ?? {};
         setErrors(serverErrors);
@@ -100,10 +100,12 @@ export function SteelTestingEnquiryForm() {
         return;
       }
 
-      if (response.status === 201) {
+      if (response.status === 201 || result.replayed === true) {
         isRedirecting = true;
-        trackGenerateLead({ formType: "steel_testing_enquiry", formId: "steel_testing_enquiry" });
-        trackMetaLead({ eventId: submissionId, formType: "steel_testing_enquiry" });
+        if (response.status === 201) {
+          trackGenerateLead({ formType: "steel_testing_enquiry", formId: "steel_testing_enquiry" });
+          trackMetaLead({ eventId: submissionId, formType: "steel_testing_enquiry" });
+        }
         router.replace("/thank-you?form=steel-testing");
         return;
       }

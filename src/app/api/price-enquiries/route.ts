@@ -1,77 +1,23 @@
-import { createHash } from "node:crypto";
-import { sendMetaLeadEvent } from "@/lib/meta-conversions";
+import { createEnquiryHandler } from "@/lib/enquiry-handler";
 import { appendPriceEnquiryToGoogleSheets, priceEnquiryRequirement, validatePriceEnquiry } from "@/lib/price-enquiries";
-import { createSalesforceWebsiteEnquiry } from "@/lib/salesforce";
 
 export const runtime = "nodejs";
 
-const recentSubmissions = new Map<string, number>();
-const duplicateWindowMs = 10 * 60 * 1000;
-const maximumBodyBytes = 16_384;
-
-function response(body: object, status: number) {
-  return Response.json(body, { status, headers: { "cache-control": "no-store" } });
-}
-
-export async function POST(request: Request) {
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > maximumBodyBytes) return response({ ok: false, message: "The price enquiry is too large." }, 413);
-
-  let body: unknown;
-  try {
-    const rawBody = await request.text();
-    if (Buffer.byteLength(rawBody, "utf8") > maximumBodyBytes) {
-      return response({ ok: false, message: "The price enquiry is too large." }, 413);
-    }
-    body = JSON.parse(rawBody);
-  } catch {
-    return response({ ok: false, message: "Please review the form and try again." }, 400);
-  }
-
-  const validation = validatePriceEnquiry(body);
-  if (!validation.ok) return response({ ok: false, message: "Please correct the highlighted fields.", errors: validation.errors }, 400);
-  if (validation.isHoneypot) return response({ ok: true, message: "Your enquiry has been received." }, 200);
-
-  const now = Date.now();
-  for (const [key, expiresAt] of recentSubmissions) {
-    if (expiresAt <= now) recentSubmissions.delete(key);
-  }
-  const submissionKey = createHash("sha256").update(validation.submissionId).digest("hex");
-  if (recentSubmissions.has(submissionKey)) {
-    return response({ ok: false, message: "This enquiry is already being processed." }, 409);
-  }
-  recentSubmissions.set(submissionKey, now + duplicateWindowMs);
-
-  try {
-    const enquiry = validation.enquiry;
-    await createSalesforceWebsiteEnquiry({
-      Full_Name__c: enquiry.fullName,
-      Phone__c: enquiry.phone,
-      State__c: enquiry.region,
-      City__c: enquiry.city,
-      Product_Type__c: enquiry.product,
-      Requirement__c: priceEnquiryRequirement(enquiry),
-      Type__c: "Request a Quote",
-    });
-    await appendPriceEnquiryToGoogleSheets(enquiry);
-    await sendMetaLeadEvent(request, {
-      eventId: validation.submissionId,
-      formType: "price_enquiry",
-      sourcePage: enquiry.sourcePage,
-      phone: enquiry.phone,
-    });
-    return response({ ok: true, message: "Thank you. ARS will contact you to confirm the price." }, 201);
-  } catch (error) {
-    recentSubmissions.delete(submissionKey);
-    console.error("Price enquiry delivery failed", {
-      reason: error instanceof Error ? error.message : "UNKNOWN_ERROR",
-    });
-    const isConfigurationError = error instanceof Error && ["GOOGLE_SHEETS_NOT_CONFIGURED", "SALESFORCE_NOT_CONFIGURED"].includes(error.message);
-    return response({
-      ok: false,
-      message: isConfigurationError
-        ? "Price enquiry service is being configured. Please call ARS sales or try again later."
-        : "We could not send your price enquiry. Please try again or call ARS sales.",
-    }, 503);
-  }
-}
+export const POST = createEnquiryHandler({
+  formType: "price_enquiry",
+  validate: validatePriceEnquiry,
+  salesforceFields: (enquiry) => ({
+    Full_Name__c: enquiry.fullName,
+    Phone__c: enquiry.phone,
+    State__c: enquiry.region,
+    City__c: enquiry.city,
+    Product_Type__c: enquiry.product,
+    Requirement__c: priceEnquiryRequirement(enquiry),
+    Type__c: "Request a Quote",
+  }),
+  appendToSheets: appendPriceEnquiryToGoogleSheets,
+  messages: {
+    success: "Thank you. ARS will contact you to confirm the price.",
+    tooLarge: "The price enquiry is too large.",
+  },
+});
