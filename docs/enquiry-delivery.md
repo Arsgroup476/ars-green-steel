@@ -38,3 +38,4 @@ The ledger clears the contact payload when Salesforce and Sheets are confirmed. 
 - Confirmed that an explicit Sheets rejection resumes at Sheets with the original submission time, a definite Salesforce rejection can be retried, and the SM+ picklist fallback keeps the product detail. Uncertain Salesforce and Sheets writes stayed on hold. An application restart preserved completed and in-flight submissions.
 - Replayed a product enquiry in the browser after losing its original response. The retry reached Thank You with one Salesforce record, one Sheets row and one Meta event. The form fit at 1440, 820 and 390 px.
 - A database outage returned HTTP 503 before contacting any provider. A Meta error still allowed a confirmed enquiry. TypeScript, targeted lint, the route and asset check, and the production build passed.
+- The Vercel preview uses `npm ci` with `package-lock.json`, which includes the MySQL driver.
