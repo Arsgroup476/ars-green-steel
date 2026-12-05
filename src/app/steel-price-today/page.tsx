@@ -433,7 +433,7 @@ export default async function SteelPriceTodayPage() {
             <div className="mt-9 max-w-3xl border-l-2 border-brand-red pl-5 md:pl-8">
               <span aria-hidden="true" className="mb-4 block font-technical text-sm font-bold tracking-[0.12em] text-brand-blue/50">01</span>
               <p className="text-[15px] leading-8 text-steel-700 md:text-base md:leading-8">
-                When it comes to construction projects, understanding the factors of TMT steel price is necessary. As a builder, being well-informed about the fluctuations and factors affecting TMT bar price can help you make informed decisions. You will need to explore the key factors to know about steel price today before embarking on any construction journey. TMT steel price today are subject to various factors that can cause fluctuations. Some of the key influencers include the cost of raw materials, market demand, production capacity, transportation costs, and an IS 1786 – 2008 standard certification adds to its value.
+                Check the published ARS TMT steel rate for your selected state, grade and diameter. The selector shows a price per kilogram and per tonne. Displayed reference rates include GST; freight, transportation, loading and unloading are quoted separately.
               </p>
             </div>
           </div>
@@ -459,11 +459,11 @@ export default async function SteelPriceTodayPage() {
         <div className="ars-container grid gap-10 md:grid-cols-2 md:gap-16">
           <article className="relative border-t-2 border-brand-blue pt-8">
             <span aria-hidden="true" className="absolute right-0 top-1 font-display text-7xl font-extrabold leading-none tracking-[-0.08em] text-brand-blue/[0.07]">02</span>
-            <p className="relative text-[15px] leading-8 text-steel-700">By keeping an eye on these factors, you can better anticipate steel price today per kg currently and plan your construction budget accordingly. Some TMT bars are also optimized to withstand any weather condition and are also certified by international boards such as the SGS to support customer authentication. It is crucial to conduct thorough research and compare different brands and grades based on their specifications and reputation. This will ensure that you select the most suitable TMT bar price per kg for your construction project without compromising on quality or overspending.</p>
+            <p className="relative text-[15px] leading-8 text-steel-700">Use the tables to compare ARS Fe 550D and CRS Fe 550D. The displayed state-level rate does not change when you select a city; the city helps ARS prepare delivery and quotation guidance.</p>
           </article>
           <article className="relative border-t-2 border-brand-red pt-8">
             <span aria-hidden="true" className="absolute right-0 top-1 font-display text-7xl font-extrabold leading-none tracking-[-0.08em] text-brand-red/[0.07]">03</span>
-            <p className="relative text-[15px] leading-8 text-steel-700">Steel price today in India are subject to market dynamics, and understanding pricing patterns can be beneficial for your construction project. Analysing historical data, market trends, and expert forecasts can provide insights into price movements. By staying updated on pricing patterns, you can make better decisions regarding the timing of purchasing TMT steel, potentially saving costs in the long run.</p>
+            <p className="relative text-[15px] leading-8 text-steel-700">Check the displayed update date before using a rate for planning. ARS revises reference rates when approved; this page is not a live market feed. Confirm the selling price, quantity, delivery location and commercial terms in an ARS quotation.</p>
           </article>
         </div>
       </MotionSection>
