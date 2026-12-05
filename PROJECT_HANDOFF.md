@@ -2,6 +2,11 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## SEO T02 steel price page release, 2026-12-05
+
+- Only the three numbered paragraphs under “What should builders know about TMT steel price today?” changed on `/tmt-steel-price-today`. See the [migration record and preview checks](docs/content-migration/steel-price-today-restoration.md).
+- ARS approved production publication on 5 December after the [Vercel preview](https://ars-green-steel-ihqfrkpyh-baburaos-projects-1c568830.vercel.app/tmt-steel-price-today) passed. Track T02 separately from the earlier pricing summary and blog link corrections.
+
 ## WhatsApp chatbot destination, 2026-12-05
 
 - The shared WhatsApp button opens the ARS chatbot at `+91 93840 40550` with the existing project-support greeting and `whatsapp_click` tracking.
