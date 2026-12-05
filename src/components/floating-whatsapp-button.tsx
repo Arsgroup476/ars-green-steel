@@ -6,6 +6,8 @@ import { verifiedContactDetails } from "@/data/business-verification";
 
 const whatsappMessage =
   "Hello ARS, I would like assistance with TMT steel for my project.";
+const whatsappNumber = verifiedContactDetails.whatsappChatbotNumber.replace(/\D/g, "");
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
 export function FloatingWhatsAppButton() {
   const [footerIsVisible, setFooterIsVisible] = useState(false);
@@ -102,9 +104,6 @@ export function FloatingWhatsAppButton() {
   }, []);
 
   if (footerIsVisible || mobileLeadFormIsVisible || blockingSurfaceIsOpen) return null;
-
-  const whatsappNumber = verifiedContactDetails.mobile.replace(/\D/g, "");
-  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="pointer-events-none fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-40 md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] md:right-[calc(1.5rem+env(safe-area-inset-right))]">

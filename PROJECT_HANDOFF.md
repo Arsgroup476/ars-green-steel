@@ -2,6 +2,11 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## WhatsApp chatbot destination, 2026-12-05
+
+- The shared WhatsApp button opens the ARS chatbot at `+91 93840 40550` with the existing project-support greeting and `whatsapp_click` tracking.
+- The production build, TypeScript, targeted lint, and route checks passed. The button rendered with the correct destination at 1440, 820, and 390 px. WhatsApp redirected the click-to-chat URL to the supplied number. ARS can confirm the bot response by sending the greeting.
+
 ## 12 mm rod weight correction — COR01, 2026-10-21
 
 - The SEO team's Revision 3 authorizes only a calculation-text correction beneath the existing chart on `/blog/12mm-rod-weight-chart.html`. The exact two replacement paragraphs are now in the blog migration registry, with an approved editorial-improvement record. The original legacy extraction remains unchanged.

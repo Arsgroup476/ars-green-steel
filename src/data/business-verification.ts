@@ -1,5 +1,6 @@
 export const verifiedContactDetails = {
   mobile: "+91 9710411111",
+  whatsappChatbotNumber: "+91 9384040550",
   officePhone: "044-4560 6700",
   officePhoneCompact: "044-45606700",
   fax: "044-4350 0597",
