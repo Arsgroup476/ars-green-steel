@@ -2,6 +2,11 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Tracking release, 2026-12-07
+
+- ARS approved publication after reviewing [Vercel Preview df16f6c](https://ars-green-steel-hch3kn1dl-baburaos-projects-1c568830.vercel.app/tmt-steel-price-today). Shared Google events target GA4 explicitly and give GTM one trigger per action. Meta uses explicit PageView and Lead events with automatic detection disabled.
+- [Tracking checks](docs/tracking-verification.md) cover both script orders, all six forms and isolated provider tests. Confirm the ARS rebase commit in Hostinger and check production delivery separately. No change to provider credentials, form payloads or database settings.
+
 ## Steel price performance release, 2026-12-07
 
 - ARS approved production publication on 7 December after reviewing [Vercel Preview f7fe94e](https://ars-green-steel-eei14adb2-baburaos-projects-1c568830.vercel.app/tmt-steel-price-today). The price page prioritizes the matching hero image and uses static sections. Breadcrumb destinations and links on this page load when followed. See the [measurements and regression checks](docs/content-migration/steel-price-today-restoration.md#local-verification-completed).
