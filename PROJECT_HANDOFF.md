@@ -2,6 +2,11 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Steel price performance release, 2026-12-07
+
+- ARS approved production publication on 7 December after reviewing [Vercel Preview f7fe94e](https://ars-green-steel-eei14adb2-baburaos-projects-1c568830.vercel.app/tmt-steel-price-today). The price page prioritizes the matching hero image and uses static sections. Breadcrumb destinations and links on this page load when followed. See the [measurements and regression checks](docs/content-migration/steel-price-today-restoration.md#local-verification-completed).
+- All six forms passed local tests with an isolated database and simulated Salesforce, Sheets and Meta deliveries. Browser checks covered GA4, Tag Manager and Meta event queues. Live provider receipt and a public PageSpeed score require separate verification.
+
 ## Steel price accessibility release, 2026-12-07
 
 - ARS approved production publication on 7 December after reviewing [Vercel Preview c2e17a3](https://ars-green-steel-bcmlml6gx-baburaos-projects-1c568830.vercel.app/tmt-steel-price-today). The [price page checks](docs/content-migration/steel-price-today-restoration.md#local-verification-completed) cover the darker “01” marker, product grade link names and shared logo link.

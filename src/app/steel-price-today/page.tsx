@@ -13,7 +13,6 @@ import {
   Truck,
 } from "lucide-react";
 import { FaqList } from "@/components/faq-list";
-import { MotionSection } from "@/components/motion-section";
 import { SectionKicker } from "@/components/section-kicker";
 import { SiteHeader } from "@/components/site-header";
 import { SteelPriceLookup } from "@/components/steel-price-lookup";
@@ -289,6 +288,7 @@ function PriceTable({ product, rows, href }: (typeof tamilNaduPriceTables)[numbe
         <Link
           className="focus-ring inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-brand-red"
           href={href}
+          prefetch={false}
           aria-label={`View product details for ${product}`}
         >
           View product <ArrowRight className="size-4" aria-hidden="true" />
@@ -319,18 +319,24 @@ function PriceTable({ product, rows, href }: (typeof tamilNaduPriceTables)[numbe
   );
 }
 
+const mobileHero = "/ars-assets/SteelPriceHeroBanner-mobile.webp";
+const desktopHero = "/ars-assets/SteelPriceHeroBanner-desktop.webp";
+const mobileMedia = "(max-width: 767px)";
+
 export default async function SteelPriceTodayPage() {
   await connection();
   const priceUpdatedOnLabel = getPriceUpdatedOnLabel();
 
   return (
     <main className="min-h-screen bg-surface-50 text-ink-900">
+      <link rel="preload" as="image" href={mobileHero} media={mobileMedia} type="image/webp" fetchPriority="high" />
+      <link rel="preload" as="image" href={desktopHero} media="(min-width: 768px)" type="image/webp" fetchPriority="high" />
       <SiteHeader />
 
       <section className="relative flex min-h-[760px] items-end overflow-hidden bg-ink-950 md:min-h-[720px] lg:min-h-[740px]">
         <picture className="absolute inset-0">
-          <source media="(max-width: 767px)" srcSet="/ars-assets/SteelPriceHeroBanner-mobile.webp" type="image/webp" />
-          <source srcSet="/ars-assets/SteelPriceHeroBanner-desktop.webp" type="image/webp" />
+          <source media={mobileMedia} srcSet={mobileHero} type="image/webp" />
+          <source srcSet={desktopHero} type="image/webp" />
           <img
             src="/ars-assets/SteelPriceHeroBanner.jpg"
             alt="ARS TMT steel bars"
@@ -342,7 +348,7 @@ export default async function SteelPriceTodayPage() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,13,30,0.96)_0%,rgba(6,13,30,0.72)_54%,rgba(6,13,30,0.26)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(6,13,30,0.9)_0%,transparent_58%)]" />
 
-        <div className="ars-container relative z-10 w-full pb-12 md:pb-16">
+        <div className="ars-container relative z-10 w-full pb-12 pt-14 md:pb-16">
           <div className="max-w-3xl">
             <SectionKicker variant="light">TMT Steel Price Today</SectionKicker>
             <h1 className="mt-5 font-display text-[clamp(2.55rem,6vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-white">
@@ -374,7 +380,7 @@ export default async function SteelPriceTodayPage() {
               Compare indicative ARS Fe 550D and CRS Fe 550D rates by region and diameter, then request a confirmed quotation for your quantity and delivery location.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link className="focus-ring inline-flex min-h-12 items-center justify-center rounded-md border border-white/45 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white hover:text-brand-blue" href="/request-quote">
+              <Link prefetch={false} className="focus-ring inline-flex min-h-12 items-center justify-center rounded-md border border-white/45 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white hover:text-brand-blue" href="/request-quote">
                 Request a quotation
               </Link>
             </div>
@@ -398,7 +404,7 @@ export default async function SteelPriceTodayPage() {
         </div>
       </section>
 
-      <MotionSection className="scroll-mt-24 bg-white py-16 md:py-24" id="price-table">
+      <section className="scroll-mt-24 bg-white py-16 md:py-24" id="price-table">
         <div className="ars-container min-w-0">
           <div className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
             <div>
@@ -427,9 +433,9 @@ export default async function SteelPriceTodayPage() {
 
           <SteelPriceLookup />
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="border-b border-brand-blue/10 bg-surface-50 py-16 md:py-24">
+      <section className="border-b border-brand-blue/10 bg-surface-50 py-16 md:py-24">
         <div className="ars-container grid gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.96fr)] xl:items-center xl:gap-16">
           <div className="min-w-0">
             <SectionKicker variant="brand">Understanding Steel Prices</SectionKicker>
@@ -457,9 +463,9 @@ export default async function SteelPriceTodayPage() {
             </ul>
           </div>
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="border-y border-brand-blue/10 bg-white py-16 md:py-20">
+      <section className="border-y border-brand-blue/10 bg-white py-16 md:py-20">
         <div className="ars-container grid gap-10 md:grid-cols-2 md:gap-16">
           <article className="relative border-t-2 border-brand-blue pt-8">
             <span aria-hidden="true" className="absolute right-0 top-1 font-display text-7xl font-extrabold leading-none tracking-[-0.08em] text-brand-blue/[0.07]">02</span>
@@ -470,9 +476,9 @@ export default async function SteelPriceTodayPage() {
             <p className="relative text-[15px] leading-8 text-steel-700">Check the displayed update date before using a rate for planning. ARS revises reference rates when approved; this page is not a live market feed. Confirm the selling price, quantity, delivery location and commercial terms in an ARS quotation.</p>
           </article>
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="border-y border-brand-blue/10 bg-surface-50 py-16 md:py-20">
+      <section className="border-y border-brand-blue/10 bg-surface-50 py-16 md:py-20">
         <div className="ars-container">
           <div className="max-w-3xl">
             <SectionKicker variant="brand">Read the Rate Correctly</SectionKicker>
@@ -491,9 +497,9 @@ export default async function SteelPriceTodayPage() {
             ))}
           </div>
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="bg-white py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <div className="ars-container">
           <SectionKicker variant="brand">Plan With Confidence</SectionKicker>
           <div className="mt-4 grid gap-4 lg:grid-cols-2 lg:items-end">
@@ -510,9 +516,9 @@ export default async function SteelPriceTodayPage() {
             ))}
           </ol>
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="bg-white py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <div className="ars-container">
           <div className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
             <div>
@@ -527,9 +533,9 @@ export default async function SteelPriceTodayPage() {
             {tamilNaduPriceTables.map((table) => <PriceTable key={table.product} {...table} />)}
           </div>
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="scroll-mt-24 border-y border-brand-blue/10 bg-surface-50 py-16 md:py-24" id="price-per-12m-bar">
+      <section className="scroll-mt-24 border-y border-brand-blue/10 bg-surface-50 py-16 md:py-24" id="price-per-12m-bar">
         <div className="ars-container">
           <div className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
             <div>
@@ -581,13 +587,13 @@ export default async function SteelPriceTodayPage() {
           <div className="mt-6 flex gap-3 rounded-xl border border-brand-blue/12 bg-white p-5 text-sm leading-6 text-steel-700">
             <Scale className="mt-0.5 size-5 shrink-0 text-brand-blue" aria-hidden="true" />
             <p>
-              These estimates use the approved pricing workbook&apos;s mean bundle weight per rod. Actual weights remain subject to applicable BIS tolerances. For nominal engineering weight guidance, read the <Link href="/blog/tmt-steel-bar-weight.html" className="focus-ring font-bold text-brand-blue underline decoration-brand-blue/25 underline-offset-4 hover:text-brand-red">TMT steel bar weight guide</Link>.
+              These estimates use the approved pricing workbook&apos;s mean bundle weight per rod. Actual weights remain subject to applicable BIS tolerances. For nominal engineering weight guidance, read the <Link prefetch={false} href="/blog/tmt-steel-bar-weight.html" className="focus-ring font-bold text-brand-blue underline decoration-brand-blue/25 underline-offset-4 hover:text-brand-red">TMT steel bar weight guide</Link>.
             </p>
           </div>
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="bg-white py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <div className="ars-container grid gap-10 lg:grid-cols-[0.76fr_1.24fr] lg:gap-16">
           <div>
             <SectionKicker variant="brand">Buying Context</SectionKicker>
@@ -611,9 +617,9 @@ export default async function SteelPriceTodayPage() {
             ))}
           </ol>
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="border-y border-brand-blue/10 bg-surface-50 py-16 md:py-20">
+      <section className="border-y border-brand-blue/10 bg-surface-50 py-16 md:py-20">
         <div className="ars-container grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div>
             <SectionKicker variant="brand">Common Questions</SectionKicker>
@@ -622,9 +628,9 @@ export default async function SteelPriceTodayPage() {
           </div>
           <FaqList items={steelPriceFaqs} />
         </div>
-      </MotionSection>
+      </section>
 
-      <MotionSection className="bg-white py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <div className="ars-container">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
             <div>
@@ -635,7 +641,7 @@ export default async function SteelPriceTodayPage() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {nextSteps.map(({ icon: Icon, title, body, href, label }) => (
-              <Link key={title} href={href} className="focus-ring group flex min-h-full flex-col rounded-2xl border border-brand-blue/12 bg-surface-50 p-6 transition hover:-translate-y-0.5 hover:border-brand-blue/30 hover:shadow-[var(--shadow-soft)] md:p-7">
+              <Link prefetch={false} key={title} href={href} className="focus-ring group flex min-h-full flex-col rounded-2xl border border-brand-blue/12 bg-surface-50 p-6 transition hover:-translate-y-0.5 hover:border-brand-blue/30 hover:shadow-[var(--shadow-soft)] md:p-7">
                 <Icon className="size-6 text-brand-red" aria-hidden="true" />
                 <h3 className="mt-5 font-display text-xl font-bold text-ink-900">{title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-7 text-steel-700">{body}</p>
@@ -644,22 +650,22 @@ export default async function SteelPriceTodayPage() {
             ))}
           </div>
         </div>
-      </MotionSection>
+      </section>
 
       {pricePlanningArticles.length ? (
-        <MotionSection className="bg-surface-50 py-16 md:py-24">
+        <section className="bg-surface-50 py-16 md:py-24">
           <div className="ars-container">
             <SectionKicker variant="brand">Price Planning Guides</SectionKicker>
             <h2 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink-900">Understand the price before you buy</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {pricePlanningArticles.map((article) => (
                 <article key={article.href} className="group flex min-h-full flex-col overflow-hidden rounded-xl border border-brand-blue/10 bg-white shadow-[var(--shadow-soft)]">
-                  <Link href={article.href} className="focus-ring relative block aspect-[16/9] overflow-hidden bg-surface-100" aria-label={`Read ${article.title}`}>
+                  <Link prefetch={false} href={article.href} className="focus-ring relative block aspect-[16/9] overflow-hidden bg-surface-100" aria-label={`Read ${article.title}`}>
                     <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-[1.035]" />
                   </Link>
                   <div className="flex flex-1 flex-col p-5 md:p-6">
                     <p className="text-xs font-bold uppercase tracking-[0.1em] text-brand-red">{article.category}</p>
-                    <h3 className="mt-3 font-display text-xl font-bold leading-tight text-ink-900"><Link className="focus-ring hover:text-brand-blue" href={article.href}>{article.title}</Link></h3>
+                    <h3 className="mt-3 font-display text-xl font-bold leading-tight text-ink-900"><Link prefetch={false} className="focus-ring hover:text-brand-blue" href={article.href}>{article.title}</Link></h3>
                     <p className="mt-3 flex-1 text-sm leading-6 text-steel-700">{article.excerpt}</p>
                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-blue">Read guide <ArrowRight className="size-4" aria-hidden="true" /></span>
                   </div>
@@ -667,7 +673,7 @@ export default async function SteelPriceTodayPage() {
               ))}
             </div>
           </div>
-        </MotionSection>
+        </section>
       ) : null}
 
       <section className="bg-brand-blue py-12 text-white md:py-14">
@@ -677,7 +683,7 @@ export default async function SteelPriceTodayPage() {
             <h2 className="mt-3 font-display text-[clamp(1.75rem,4vw,2.6rem)] font-bold leading-tight">Ready for a project-specific ARS quotation?</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-white/72">Share the grade, diameter, quantity, and delivery location. ARS will confirm the price and commercial terms.</p>
           </div>
-          <Link href="/request-quote" className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-red px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-white hover:text-brand-blue">Request quote <ArrowRight className="size-4" aria-hidden="true" /></Link>
+          <Link prefetch={false} href="/request-quote" className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-red px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-white hover:text-brand-blue">Request quote <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
       </section>
 
