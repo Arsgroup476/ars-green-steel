@@ -39,7 +39,7 @@ export function Breadcrumbs({ items, className = "", tone = "dark" }: Breadcrumb
               {item.label}
             </span>
           ) : (
-            <Link href={item.href} className={`focus-ring inline-flex min-h-11 items-center rounded-sm px-1 transition ${styles.link}`}>
+            <Link href={item.href} prefetch={false} className={`focus-ring inline-flex min-h-11 items-center rounded-sm px-1 transition ${styles.link}`}>
               {item.label}
             </Link>
           )}
