@@ -64,12 +64,20 @@ function analyticsIsEnabled() {
 }
 
 function sendAnalyticsEvent(eventName: string, parameters: Record<string, string>) {
-  if (directGaIsEnabled()) {
-    sendGAEvent("event", eventName, parameters);
-  }
+  const directGa = directGaIsEnabled();
 
   if (gtmIsEnabled()) {
-    sendGTMEvent({ event: eventName, ...parameters });
+    // GTM reads form_id from the data layer and also hears gtag events.
+    // Set the variables first. A second named event would fire Ads twice.
+    sendGTMEvent(directGa ? { ...parameters } : { event: eventName, ...parameters });
+  }
+
+  if (directGa) {
+    // GTM can configure Google Ads first, so the default destination varies.
+    sendGAEvent("event", eventName, {
+      ...parameters,
+      send_to: analyticsConfig.ga4.measurementId,
+    });
   }
 }
 
