@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Steel price accessibility release, 2026-12-07
+
+- ARS approved production publication on 7 December after reviewing [Vercel Preview c2e17a3](https://ars-green-steel-bcmlml6gx-baburaos-projects-1c568830.vercel.app/tmt-steel-price-today). The [price page checks](docs/content-migration/steel-price-today-restoration.md#local-verification-completed) cover the darker “01” marker, product grade link names and shared logo link.
+
 ## SEO T02 steel price page release, 2026-12-05
 
 - Only the three numbered paragraphs under “What should builders know about TMT steel price today?” changed on `/tmt-steel-price-today`. See the [migration record and preview checks](docs/content-migration/steel-price-today-restoration.md).

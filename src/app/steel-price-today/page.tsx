@@ -286,7 +286,11 @@ function PriceTable({ product, rows, href }: (typeof tamilNaduPriceTables)[numbe
           <p className="text-xs font-bold uppercase tracking-[0.12em] text-brand-red">Tamil Nadu reference</p>
           <h3 className="mt-1 font-display text-xl font-bold text-ink-900">{product}</h3>
         </div>
-        <Link className="focus-ring inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-brand-red" href={href}>
+        <Link
+          className="focus-ring inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-brand-red"
+          href={href}
+          aria-label={`View product details for ${product}`}
+        >
           View product <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
@@ -431,7 +435,7 @@ export default async function SteelPriceTodayPage() {
             <SectionKicker variant="brand">Understanding Steel Prices</SectionKicker>
             <h2 className="mt-8 max-w-3xl font-display text-[clamp(2.35rem,3.6vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink-900">What should builders know about TMT steel price today?</h2>
             <div className="mt-9 max-w-3xl border-l-2 border-brand-red pl-5 md:pl-8">
-              <span aria-hidden="true" className="mb-4 block font-technical text-sm font-bold tracking-[0.12em] text-brand-blue/50">01</span>
+              <span aria-hidden="true" className="mb-4 block font-technical text-sm font-bold tracking-[0.12em] text-brand-blue/70">01</span>
               <p className="text-[15px] leading-8 text-steel-700 md:text-base md:leading-8">
                 Check the published ARS TMT steel rate for your selected state, grade and diameter. The selector shows a price per kilogram and per tonne. Displayed reference rates include GST; freight, transportation, loading and unloading are quoted separately.
               </p>
