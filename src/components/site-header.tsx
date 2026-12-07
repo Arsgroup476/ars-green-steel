@@ -283,7 +283,7 @@ export function SiteHeader({ showBreadcrumb = true }: { showBreadcrumb?: boolean
     >
       <div className="site-header-shell border-b border-ink-900/10 bg-white shadow-[0_8px_28px_rgba(13,43,110,0.08)]">
       <div className="ars-container flex h-[76px] items-center justify-between">
-        <Link href="/" prefetch={false} className="focus-ring flex cursor-pointer items-center gap-3">
+        <Link href="/" prefetch={false} className="focus-ring flex cursor-pointer items-center gap-3" aria-label="ARS Green Steel home">
           <span className="flex h-[55px] w-[117px] items-center justify-center">
             <Image src="/ars-green-steel.svg" alt="ARS Green Steel" width={117} height={55} priority />
           </span>
