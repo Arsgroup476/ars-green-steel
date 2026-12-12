@@ -1,5 +1,6 @@
 "use client";
 
+import { dealerNetworkTitle } from "@/lib/dealer-network";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
@@ -109,7 +110,7 @@ const routeDefinitions: Record<string, BreadcrumbDefinition> = {
   "/bridges-projects-tmt-steel-bars": { label: "Bridges & Flyovers", parents: [home, solutions, { label: "Project Types", href: "/projects" }] },
   "/institutions-projects-tmt-steel-bars": { label: "Institutional Projects", parents: [home, solutions, { label: "Project Types", href: "/projects" }] },
   "/steel-distributors-dealers": { label: "Dealers & Distributors", parents: [home, solutions] },
-  "/our-network": { label: "Dealer Locator", parents: [home, solutions] },
+  "/our-network": { label: dealerNetworkTitle, parents: [home, solutions] },
   "/service-areas": { label: "Service Areas", parents: [home, solutions] },
   "/tmt-bars-coimbatore": { label: "TMT Bars in Coimbatore", parents: [home, serviceAreas] },
   "/tmt-bars-madurai": { label: "TMT Bars in Madurai", parents: [home, serviceAreas] },

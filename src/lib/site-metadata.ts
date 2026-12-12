@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import pageMetadata from "@/data/seo-metadata.json";
 import blogMetadata from "@/data/seo-blog-metadata.json";
+import { dealerLocatorEnabled } from "@/lib/dealer-network";
 
 export const productionDomain = "https://arsgroup.in";
 export const defaultSocialImage = "/ars-assets/ARS-green-bg.png";
@@ -41,7 +42,14 @@ const pageSeoMetadata = pageMetadata as SeoMetadataEntry[];
 const blogSeoMetadata = blogMetadata as SeoMetadataEntry[];
 
 export function getSeoMetadata(path: string) {
-  return [...pageSeoMetadata, ...blogSeoMetadata].find((entry) => entry.path === path);
+  const entry = [...pageSeoMetadata, ...blogSeoMetadata].find((entry) => entry.path === path);
+  if (entry && path === "/our-network" && !dealerLocatorEnabled) {
+    return {
+      ...entry,
+      description: "Contact ARS sales for help finding an authorised TMT steel dealer in South India. Share your city or PIN code to check local availability and request a quote.",
+    };
+  }
+  return entry;
 }
 
 /**

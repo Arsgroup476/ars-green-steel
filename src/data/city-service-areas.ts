@@ -41,7 +41,7 @@ export const cityServiceAreas = [
       { title: "Project-ready product choice", body: "Compare core Fe 550D reinforcement with CRS Fe 550D where the engineer identifies corrosion resistance as a project priority." },
       { title: "Residential to industrial context", body: "Prepare enquiries for homes, apartments, commercial buildings, factory structures or warehouse requirements." },
       { title: "Size-aware assistance", body: "Include the diameters from the bar bending schedule and the approximate quantity to reduce follow-up questions." },
-      { title: "Dealer and quote pathways", body: "Use the ARS dealer locator or submit the exact Coimbatore project locality for availability assistance." },
+      { title: "Dealer and quote pathways", body: "Share your Coimbatore site locality or PIN code with ARS to check local dealer availability." },
     ],
     applications: [
       { title: "Independent homes", body: "Reinforcement enquiries aligned to the structural engineer's drawings and specified bar diameters." },
@@ -52,7 +52,7 @@ export const cityServiceAreas = [
     ],
     supportCopy: "ARS can review a Coimbatore project enquiry and help identify the appropriate dealer or sales-support route. Availability, price and delivery depend on the confirmed location, product, size and quantity.",
     faqs: [
-      { question: "Can individual home builders enquire for ARS TMT bars in Coimbatore?", answer: "Yes. Submit the quote form with the site location, required sizes and approximate quantity, or use the ARS dealer locator for current assistance." },
+      { question: "Can individual home builders enquire for ARS TMT bars in Coimbatore?", answer: "Yes. Submit the quote form with the site location, required sizes and approximate quantity, or call ARS sales for local dealer assistance." },
       { question: "Which ARS TMT grade should I choose for a Coimbatore project?", answer: "The structural engineer should select the grade. ARS Fe 550D supports high-strength, ductile reinforcement requirements, while CRS Fe 550D can be considered when corrosion resistance is specified." },
       { question: "Can I request several TMT bar sizes in one quotation?", answer: "Yes. List every required diameter and the estimated quantity in the requirement field so the ARS team can review the complete request." },
       { question: "Is site delivery guaranteed in Coimbatore?", answer: "No. Delivery depends on the exact location, order quantity and confirmed dealer arrangements. Submit the project details for assistance." },
@@ -90,7 +90,7 @@ export const cityServiceAreas = [
     ],
     supportCopy: "Submit the Madurai site location, specified product grade, bar sizes and approximate quantity. ARS can then assist with the appropriate dealer or quotation pathway; commercial terms remain subject to confirmation.",
     faqs: [
-      { question: "How can I find current ARS dealer support for Madurai?", answer: "Use the dealer locator or submit the project locality in an enquiry. Dealer records and availability should be confirmed for the exact project location." },
+      { question: "How can I find current ARS dealer support for Madurai?", answer: "Call ARS sales or include your Madurai locality and PIN code in an enquiry. The team can help confirm dealer details and availability for your site." },
       { question: "What information should a Madurai project quotation include?", answer: "Include the site location, structural grade, required bar diameters, approximate quantity and project type." },
       { question: "Is CRS Fe 550D required for every project?", answer: "No. CRS Fe 550D is considered where corrosion resistance is specified. The structural engineer should confirm whether it is appropriate for the project." },
       { question: "Can an institution or contractor submit a bulk enquiry?", answer: "Yes. Submit the project context and estimated requirement for review. Availability and commercial terms will be confirmed separately." },
@@ -109,7 +109,7 @@ export const cityServiceAreas = [
     heroBody: "Review ARS reinforcement options for Salem projects and submit a requirement with the sizes, quantity and site context needed for useful follow-up.",
     intro: [
       "Salem construction enquiries may cover homes, commercial properties, workshops, industrial facilities or civil works. A useful steel enquiry begins with the structural specification, not with a broad claim that one grade suits every project.",
-      "ARS provides clear routes to compare its two TMT grades, understand binder applications, locate dealer records and request commercial assistance. Stock and delivery are confirmed only after the exact requirement is reviewed.",
+      "ARS provides clear routes to compare its two TMT grades, understand binder applications, get local dealer support and request commercial assistance. Stock and delivery are confirmed only after the exact requirement is reviewed.",
     ],
     localHeading: "Specification first, commercial confirmation second",
     localContext: "For Salem projects, confirming the grade, bar sizes and project context before discussing price reduces ambiguity for both individual builders and procurement teams.",
@@ -117,7 +117,7 @@ export const cityServiceAreas = [
       { title: "Documented requirements", body: "Use the structural drawing or bar bending schedule to state grade, diameter and quantity." },
       { title: "Industrial project support", body: "Frame enquiries for workshops, industrial buildings and storage structures without assuming availability." },
       { title: "Product comparison", body: "Understand the intended distinction between Fe 550D and corrosion-resistant CRS Fe 550D." },
-      { title: "Verified next steps", body: "Use the dealer search or submit the Salem project requirement instead of relying on an unconfirmed local listing." },
+      { title: "Verified next steps", body: "Contact ARS with your Salem project location to confirm local dealer details and availability." },
     ],
     applications: [
       { title: "Residential structures", body: "Steel requirements for individual houses and apartment projects." },
@@ -147,7 +147,7 @@ export const cityServiceAreas = [
     heroBody: "Prepare a location-aware reinforcement enquiry for factory, warehouse, residential or commercial construction in Tiruppur.",
     intro: [
       "Tiruppur project requirements can include factory buildings, warehouse structures, worker housing, apartments and commercial premises. These uses do not share one automatic reinforcement specification; the structural design must define the grade and diameters.",
-      "ARS brings product guidance and buying support into one route. Buyers can compare product options, review common size guidance, search dealer records and send a requirement with enough detail for the sales team to respond accurately.",
+      "ARS brings product guidance and buying support into one route. Buyers can compare product options, review common size guidance, request local dealer details and send a requirement with enough detail for the sales team to respond accurately.",
     ],
     localHeading: "Built for project and procurement clarity",
     localContext: "Industrial and mixed-use enquiries often involve several diameters, staged quantities or more than one structure. The Tiruppur flow encourages a consolidated requirement rather than fragmented requests.",
@@ -206,7 +206,7 @@ export const cityServiceAreas = [
     faqs: [
       { question: "Can institutions submit TMT requirements for Vellore projects?", answer: "Yes. Include the project location, type, specified grade, diameters and estimated quantity for review." },
       { question: "Can a Vellore home builder request product guidance?", answer: "Yes. ARS can explain the product options and assist with the buying pathway, while the structural engineer remains responsible for the final specification." },
-      { question: "Are dealer details on the website guaranteed to be current?", answer: "Dealer records may change. Use the locator as a discovery tool and confirm the relevant record or submit an enquiry for assistance." },
+      { question: "How can I confirm current dealer details for Vellore?", answer: "Dealer details may change. Call ARS sales or submit an enquiry with your Vellore locality or PIN code to confirm the details." },
       { question: "What should be included in the requirement field?", answer: "List the bar diameters, approximate quantity, delivery locality, project stage and any other information needed for a useful response." },
     ],
     relatedSlugs: ["salem", "coimbatore", "puducherry"],

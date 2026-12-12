@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import { createPageMetadata } from "@/lib/site-metadata";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,7 +24,7 @@ import { clientVerificationSummary, verifiedContactDetails } from "@/data/busine
 export const metadata = createPageMetadata({
   title: "Services | ARS Green Steel",
   description:
-    "Steel price, TMT calculator, dealer locator, quote request, and sales support for ARS Green Steel buyers.",
+    "Steel price, TMT calculator, dealer network, quote request, and sales support for ARS Green Steel buyers.",
   path: "/services",
 });
 
@@ -41,8 +42,8 @@ const primaryRoutes = [
     icon: Calculator,
   },
   {
-    title: "Find dealer",
-    text: "Move from product interest to nearby ARS dealer discovery.",
+    title: dealerNetworkLabel,
+    text: "Get help finding an authorised ARS dealer near your project.",
     href: "/our-network",
     icon: MapPin,
   },
@@ -130,7 +131,7 @@ export default function ServicesPage() {
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-steel-700 lg:text-xl lg:leading-9">
               Give every buyer a practical next action: check price, calculate requirement,
-              find a dealer, or request a quote with product proof close by.
+              get dealer support, or request a quote with product proof close by.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link

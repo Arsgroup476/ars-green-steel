@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Dealer Network release approved, 12 December 2026
+
+The [temporary dealer assistance change](docs/content-migration/implemented-pages-audit.md#dealer-network) keeps `/our-network` available for sales and quotes. Set `dealerLocatorEnabled` in `src/lib/dealer-network.ts` to `true` and rebuild to restore search. Keep the internal verification note off the page in both views.
+
 ## Tracking release, 2026-12-07
 
 - ARS approved publication after reviewing [Vercel Preview df16f6c](https://ars-green-steel-hch3kn1dl-baburaos-projects-1c568830.vercel.app/tmt-steel-price-today). Shared Google events target GA4 explicitly and give GTM one trigger per action. Meta uses explicit PageView and Lead events with automatic detection disabled.

@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -1472,7 +1473,7 @@ function HomeownerFigmaContent() {
   const tools = [
     { title: "Know Today's Steel Price", icon: CircleDollarSign, image: "/ars-assets/ARSHOME4.jpg", body: "Stay informed with the latest ARS TMT steel prices to plan your construction budget with greater confidence.", cta: "Check Steel Price", href: "/tmt-steel-price-today" },
     { title: "Calculate Steel Requirement", icon: Calculator, image: "/ars-assets/Contact_banner.png", body: "Estimate the approximate quantity of TMT bars required for your home based on your construction needs.", cta: "Open Steel Calculator", href: "/tmt-steel-calculator" },
-    { title: "Find Your Nearest Dealer", icon: MapPin, image: "/ars-assets/ARSHOME1.jpg", body: "Locate an authorised ARS dealer near you to purchase genuine TMT bars with confidence.", cta: "Find a Dealer", href: "/our-network" },
+    { title: "Authorised ARS Dealers", icon: MapPin, image: "/ars-assets/ARSHOME1.jpg", body: "Ask ARS about local dealers for genuine TMT bars near your project.", cta: dealerNetworkLabel, href: "/our-network" },
   ] as const;
   const proofItems = ["35+ Years of Manufacturing", "Government of Tamil Nadu PWD Approved", "BIS Certified Products", "SGBC 4-Ticks Leader Rating", "EPD Verified Green Steel"] as const;
   const faqs = [
@@ -1665,7 +1666,7 @@ function ContractorGuideContent() {
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             <Link href="/our-network" className="focus-ring group grid min-h-40 grid-cols-[160px_1fr] overflow-hidden border border-brand-blue/15 bg-white transition hover:border-brand-blue/35">
               <span aria-hidden="true" className="flex h-full min-h-full items-center justify-center bg-[#EAF0FF] text-brand-blue"><Truck size={36} strokeWidth={1.8} /></span>
-              <span className="flex flex-col justify-center px-6 py-6 font-display text-2xl font-bold leading-[1.08] text-ink-900"><span>Find Your</span><span>Nearest Dealer</span></span>
+              <span className="flex flex-col justify-center px-6 py-6 font-display text-2xl font-bold leading-[1.08] text-ink-900">{dealerNetworkLabel}</span>
             </Link>
             <Link href="/tmt-steel-calculator" className="focus-ring group grid min-h-40 grid-cols-[160px_1fr] overflow-hidden border border-brand-blue/15 bg-white transition hover:border-brand-blue/35">
               <span aria-hidden="true" className="flex h-full min-h-full items-center justify-center bg-[#EAF0FF] text-brand-blue"><Calculator size={36} strokeWidth={1.8} /></span>
