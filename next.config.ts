@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // This URL is printed on ARS CRS 550D tags already in circulation.
+      {
+        source: "/crs-qr-code-view.html",
+        destination: "/",
+        permanent: true,
+      },
       {
         source: "/blog.html",
         destination: "/blog",
