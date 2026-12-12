@@ -39,7 +39,7 @@ const aboutChecklist = [
 
 const aboutParagraphs = [
   "Most steel in India still comes from the blast furnace process, which runs on iron ore, coal, and limestone. ARS shifted its production toward an electric arc furnace route, built on premium-quality recyclable steel instead of mined ore. That single change is what brings the emissions number down — not an offset purchased after the fact, not a claim added to a brochure.",
-  "What makes this worth talking about isn't that ARS calls itself green. It's that the numbers are checked by outside bodies — an international EPD, a government rating from the Ministry of Steel, and certifications recognized by GRIHA, LEED, and the Singapore Green Building Council. None of that gets awarded on the strength of a press release.",
+  "What makes this worth talking about isn't that ARS calls itself green. It's that the numbers are checked by outside bodies — an international EPD, a government rating from the Ministry of Steel, and product recognition from the Singapore Green Building Council. None of that gets awarded on the strength of a press release.",
 ] as const;
 
 const manufacturingRoute = [
@@ -98,7 +98,6 @@ const roadmap = [
 
 const buildingRecognition = [
   ["EPD Verified", "Third-party verified environmental data covering the carbon and environmental performance of ARS Green Steel."],
-  ["GRIHA Listed", "ARS Green Steel TMT rebar is listed under GRIHA's product catalogue for Life Cycle Assessment and Innovation."],
   ["LEED", "The published EPD provides environmental data that supports the use of ARS Green Steel in LEED-certified projects."],
   ["SGBC Leader", "ARS has received the Leader category certification from the Singapore Green Building Council, recognising its contribution to sustainable steel and green building."],
 ] as const;
@@ -106,7 +105,6 @@ const buildingRecognition = [
 const certifications = [
   ["Environmental Product Declaration (EPD)", "International EPD® System", "Life-cycle carbon emissions, independently measured and disclosed per tonne of steel"],
   ["5-Star Green Steel Rating", "NISST, Ministry of Steel, Government of India", "Plant-level emission intensity under India's official Green Steel Taxonomy"],
-  ["GRIHA Product Catalogue Listing", "GRIHA Council", "Life Cycle Assessment (LCA) and Innovation registration — first Indian TMT rebar to hold this"],
   ["LEED v5 Embodied Carbon Compliance", "U.S. Green Building Council", "Eligibility for LEED-certified project material sourcing"],
   ["SGBC Leader Rating", "Singapore Green Building Council", "Highest-tier recognition for low-carbon manufacturing and data transparency — first for an Indian steel brand"],
   ["BIS Certification", "Bureau of Indian Standards", "Compliance with IS 1786:2008 for TMT rebar manufacturing"],
@@ -121,12 +119,6 @@ const certificationLogos = [
     alt: "The International EPD System logo",
     title: "EPD Verified",
     body: "Third-party verified environmental data covering the carbon and environmental performance of ARS Green Steel.",
-  },
-  {
-    src: "/ars-assets/ars-green-steel/GRIHA.jpg",
-    alt: "GRIHA green building rating system logo",
-    title: "GRIHA Listed",
-    body: "ARS Green Steel TMT rebar is listed under GRIHA's product catalogue for Life Cycle Assessment and Innovation.",
   },
   {
     src: "/ars-assets/ars-green-steel/LEED.jpg",
@@ -161,7 +153,7 @@ const faqs = [
   ["What is Green Steel, and how is ARS Green Steel different?", "Green steel refers to steel manufactured with significantly lower carbon emissions than conventional steel. ARS Green Steel achieves this through recycled steel, the Electric Arc Furnace (EAF) route, renewable energy integration, and continuous process improvements. Every environmental claim is backed by recognized certifications and independently verified Environmental Product Declarations (EPDs), giving customers confidence in both performance and sustainability."],
   ["How does ARS Green Steel help reduce embodied carbon?", "The steel used in a project has a direct impact on its embodied carbon. By manufacturing steel with lower carbon emissions, ARS Green Steel helps reduce the overall carbon footprint of residential, commercial, and infrastructure projects. This allows project teams to make more sustainable material choices without compromising structural strength or durability."],
   ["What certifications does ARS Green Steel have?", "ARS Green Steel is backed by multiple nationally and internationally recognized certifications, including Environmental Product Declarations (EPDs), GreenPro Certification, BIS compliance, ISO certifications, SGS testing, and recognition under India's Green Steel Taxonomy. These certifications provide independent verification of product quality and environmental performance."],
-  ["Can ARS Green Steel support green building projects?", "Yes. ARS Green Steel provides verified environmental data through its EPD and sustainability certifications, helping project teams with documentation for green building rating systems such as LEED, IGBC, and GRIHA. It is a practical choice for projects looking to balance structural performance with environmental responsibility."],
+  ["Can ARS Green Steel support green building projects?", "Yes. ARS Green Steel provides verified environmental data through its EPD and sustainability certifications, helping project teams with documentation for green building rating systems such as LEED and IGBC. It is a practical choice for projects looking to balance structural performance with environmental responsibility."],
   ["Why is an Environmental Product Declaration (EPD) important when choosing steel?", "An Environmental Product Declaration (EPD) provides independently verified information about a product's environmental impact throughout its life cycle. Instead of relying on marketing claims, architects, engineers, and developers can compare materials using transparent, standardized data and make informed decisions for sustainable construction."],
 ] as const;
 
@@ -389,12 +381,12 @@ export default function ArsGreenSteelPage() {
 
       <section className="bg-[#F6F8F1] py-20 lg:py-28">
         <div className="ars-container">
-          <GreenSteelReveal><SectionKicker>GREEN BUILDING RECOGNITION</SectionKicker><h2 className="section-title max-w-4xl">Recognised by Leading Green Building Standards.</h2><p className={`mt-6 max-w-5xl ${bodyCopy}`}>ARS Green Steel carries recognised environmental credentials that support its use in sustainable construction. Its environmental performance is backed by an Environmental Product Declaration (EPD), while its products are recognised across GRIHA, LEED and SGBC green building frameworks.</p></GreenSteelReveal>
-          <div className="mt-12 grid border-l border-t border-[#123D2B]/18 md:grid-cols-2 lg:grid-cols-4">{buildingRecognition.map(([title, body], index) => <GreenSteelArticleReveal key={title} delay={index * 0.07} className="border-b border-r border-[#123D2B]/18 bg-white p-7"><FileCheck2 className="size-6 text-[#17633F]" aria-hidden="true" /><h3 className="mt-6 font-display text-xl font-bold text-ink-900">{title}</h3><p className="mt-4 text-sm leading-7 text-steel-700">{body}</p></GreenSteelArticleReveal>)}</div>
+          <GreenSteelReveal><SectionKicker>GREEN BUILDING RECOGNITION</SectionKicker><h2 className="section-title max-w-4xl">Recognised by Leading Green Building Standards.</h2><p className={`mt-6 max-w-5xl ${bodyCopy}`}>ARS Green Steel carries recognised environmental credentials that support its use in sustainable construction. Its Environmental Product Declaration (EPD) provides data for LEED projects. The Singapore Green Building Council has also awarded ARS its Leader rating.</p></GreenSteelReveal>
+          <div className="mt-12 grid border-l border-t border-[#123D2B]/18 md:grid-cols-3">{buildingRecognition.map(([title, body], index) => <GreenSteelArticleReveal key={title} delay={index * 0.07} className="border-b border-r border-[#123D2B]/18 bg-white p-7"><FileCheck2 className="size-6 text-[#17633F]" aria-hidden="true" /><h3 className="mt-6 font-display text-xl font-bold text-ink-900">{title}</h3><p className="mt-4 text-sm leading-7 text-steel-700">{body}</p></GreenSteelArticleReveal>)}</div>
 
           <div id="certifications" className="scroll-mt-28 pt-20">
             <GreenSteelReveal><SectionKicker>Certifications</SectionKicker><h2 className="section-title max-w-4xl">Every Claim Traces Back to Independent Proof.</h2></GreenSteelReveal>
-            <div className="mt-10 grid border-l border-t border-[#123D2B]/22 bg-white md:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid border-l border-t border-[#123D2B]/22 bg-white md:grid-cols-3">
               {certificationLogos.map(({ src, alt, title, body }, index) => (
                 <GreenSteelArticleReveal key={title} delay={index * 0.06} className="flex min-h-full flex-col border-b border-r border-[#123D2B]/22 p-6 md:p-7 lg:p-8">
                   <div className="relative flex h-28 w-full items-center justify-start overflow-hidden bg-white">

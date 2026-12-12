@@ -19,7 +19,6 @@ export const metadata = createPageMetadata({
 const credentials = [
   ["NISST Green Steel Taxonomy Certificate", "NISST, Ministry of Steel", "Government of India Green Steel Taxonomy rating for ARS TMT Bars.", "#nisst", true],
   ["Environmental Product Declaration", "The International EPD® System", "Standardised environmental information for ARS Fe 550D TMT rebars.", "#epd", true],
-  ["GRIHA Product Catalogue Recognition", "GRIHA Council", "Product-catalogue inclusion under LCA and Innovation for ARS Fe 550D and 550D CRS rebars.", "#griha", true],
   ["SGBC Leader Recognition", "Singapore Green Building Council", "Leader, 4-Tick product recognition for specified ARS reinforcing-steel models.", "#sgbc", true],
   ["LEED Project Support", "Project documentation support", "Environmental documentation that may support material-selection and embodied-carbon review for LEED projects.", "#leed", false],
 ] as const;
@@ -38,13 +37,6 @@ const documents = [
     description: "Published environmental declaration for ARS Fe 550D TMT rebars.",
     preview: "/ars-assets/certifications/previews/epd-certificate.png",
     file: "/ars-assets/certifications/ARS-STEELS_EPD-CERTIFICATE-2.pdf",
-  },
-  {
-    title: "GRIHA Product Catalogue Certificate",
-    issuer: "GRIHA Council",
-    description: "Catalogue recognition for ARS Steel Rebars 550D and 550D CRS under LCA and Innovation.",
-    preview: "/ars-assets/certifications/previews/griha-certificate.png",
-    file: "/ars-assets/certifications/GRIHA-Product-Catalogue-ARS-Steels-and-Alloys-International-Private-Limited.pdf",
   },
   {
     title: "SGBC Leader Certificate",
@@ -153,7 +145,7 @@ export default function GreenCertificationsPage() {
         <div className="ars-container">
           <SectionKicker variant="green">Environmental credentials overview</SectionKicker>
           <h2 className="section-title max-w-3xl">A Clear Evidence Path for Responsible Steel Selection.</h2>
-          <div className="mt-12 grid border-l border-t border-[#123D2B]/18 md:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid border-l border-t border-[#123D2B]/18 md:grid-cols-2 lg:grid-cols-4">
             {credentials.map(([name, issuer, description, href, downloadable]) => <article key={name} className="border-b border-r border-[#123D2B]/18 bg-white p-6"><FileCheck2 className="size-6 text-[#17633F]" aria-hidden="true" /><p className="mt-6 text-xs font-bold uppercase tracking-[0.12em] text-steel-600">{issuer}</p><h3 className="mt-3 font-display text-xl font-bold text-ink-900">{name}</h3><p className="mt-4 text-sm leading-7 text-steel-700">{description}</p><Link href={href} className="focus-ring mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-blue">Review evidence <ArrowRight size={15} aria-hidden="true" /></Link>{downloadable ? <p className="mt-2 text-xs font-semibold text-[#17633F]">Download available</p> : <p className="mt-2 text-xs font-semibold text-steel-600">Project support context</p>}</article>)}
           </div>
         </div>
@@ -170,12 +162,7 @@ export default function GreenCertificationsPage() {
         <div className="flex flex-wrap gap-4"><Link href="/embodied-carbon" className="focus-ring font-bold text-brand-blue">Explore embodied carbon</Link><Link href="/ars-green-steel#certifications" className="focus-ring font-bold text-brand-blue">View carbon transparency</Link></div>
       </EvidenceSection>
 
-      <EvidenceSection id="griha" kicker="Green-building recognition" title="GRIHA Product Catalogue Recognition" preview="/ars-assets/certifications/previews/griha-certificate.png" file="/ars-assets/certifications/GRIHA-Product-Catalogue-ARS-Steels-and-Alloys-International-Private-Limited.pdf">
-        <p>GRIHA Council includes ARS Steel Rebars - 550D and 550D CRS in its Product Catalogue under the LCA and Innovation typology for the criteria identified in the certificate.</p>
-        <p>The certificate supports sustainable material evaluation for the named products. Project teams should still validate project-specific mandatory compliances and applicable criteria, as the certificate itself recommends.</p>
-      </EvidenceSection>
-
-      <EvidenceSection id="sgbc" kicker="International green-building recognition" title="SGBC Leader Recognition" preview="/ars-assets/certifications/previews/sgbc-certificate.png" file="/ars-assets/certifications/SGBP-6210-ARS-Steels-Alloy-International-Private-Limited-4-1.pdf" reverse>
+      <EvidenceSection id="sgbc" kicker="International green-building recognition" title="SGBC Leader Recognition" preview="/ars-assets/certifications/previews/sgbc-certificate.png" file="/ars-assets/certifications/SGBP-6210-ARS-Steels-Alloy-International-Private-Limited-4-1.pdf">
         <p>The Singapore Green Building Council evaluated ARS Steel under its Green Building Product Certification Scheme and awarded the specified reinforcing-steel models the Leader, 4-Tick rating.</p>
         <p>The certificate identifies ARS Fe 550D and ARS CRS Fe 550D TMT Bars and records 98% recycled steel for the listed product models.</p>
         <Link href="/sgbc" className="focus-ring inline-flex min-h-11 items-center gap-2 font-bold text-brand-blue">Explore the detailed SGBC page <ArrowRight size={15} aria-hidden="true" /></Link>

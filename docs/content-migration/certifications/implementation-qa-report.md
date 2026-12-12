@@ -1,5 +1,25 @@
 # Certifications & Awards Implementation QA Report
 
+## Renewals and temporary GRIHA withdrawal
+
+ARS approved the following changes on 12 December 2026. This section supersedes the original migration notes below. The public route is `/our-certification` and `/certifications` redirects to it.
+
+| Document | File under `public/ars-assets/certifications` | Dates printed on the new document |
+|---|---|---|
+| BIS TMT, IS 1786:2008 | `1786-renewal-certificate-1.pdf` | 1 November 2026 to 31 October 2031 |
+| BIS Billet, IS 14650:2023 | `billet-renewal-is-14650.pdf` | 1 January 2027 to 31 December 2031 |
+| ISO 45001:2018 | `ISO-45001-1-1.pdf` | Expires 5 February 2028 |
+
+The TMT and ISO downloads retain their URLs. The old secondary TMT URL redirects to the new TMT file. The Billet card now uses its own document and displays the future start date. Each card uses a first-page WebP preview. These dates describe the documents and do not establish ongoing compliance.
+
+The GRIHA certificate expired on 7 November 2026. Its standalone PDF and preview are absent from the public files. A temporary redirect sends visitors using the previous PDF link to `/green-certifications`. For restoration, check the product names and dates in the replacement, generate a fresh preview, update both libraries and review the [affected claims](../implemented-pages-audit.md#certificate-renewals) against the new scope. Update the temporary redirect before restoring the link. The prior release at `89c3b82` preserves the original layout.
+
+The FY 2024–25 sustainability report stays available in both libraries, including historical certificate images on PDF pages 27 and 28. Its SHA-256 remains `90f74c482d235a8b863edf467a776382e5bab1d6e8b289e0ab434e609fcd6492`.
+
+Local checks compared the downloaded PDF bytes with the three supplied originals, tested the previews on desktop, tablet and phone, verified the links and redirects and compared page titles, headings, canonical URLs and social metadata with the previous release.
+
+## Original migration record from July 2026
+
 ## Scope
 
 - Route: `/certifications`

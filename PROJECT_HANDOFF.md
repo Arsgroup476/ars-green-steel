@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Certificate renewals approved, 12 December 2026
+
+The [certificate update](docs/content-migration/certifications/implementation-qa-report.md#renewals-and-temporary-griha-withdrawal) replaces the TMT and ISO 45001 files and adds the separate Billet renewal effective 1 January 2027. Keep the FY 2024–25 report intact. Restore GRIHA claims and downloads only from a renewed certificate supplied by ARS.
+
 ## Dealer Network release approved, 12 December 2026
 
 The [temporary dealer assistance change](docs/content-migration/implemented-pages-audit.md#dealer-network) keeps `/our-network` available for sales and quotes. Set `dealerLocatorEnabled` in `src/lib/dealer-network.ts` to `true` and rebuild to restore search. Keep the internal verification note off the page in both views.

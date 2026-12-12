@@ -103,10 +103,6 @@ const certificationCards = [
     detail: "Four-tick recognition for responsible and sustainable steel manufacturing.",
   },
   {
-    label: "GRIHA Listed",
-    detail: "Listed for use in sustainable building and green construction projects.",
-  },
-  {
     label: "NISST Green Steel Taxonomy Certificate",
     detail: "Recognised under India's Green Steel Taxonomy framework.",
   },
@@ -312,7 +308,7 @@ export default function ManufacturingPage() {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {certificationCards.slice(2).map((item) => (
-                <article key={item.label} className="rounded-[16px] border border-brand-blue/10 bg-white p-6 shadow-[0_14px_42px_rgba(13,43,110,0.05)]">
+                <article key={item.label} className="sm:last:odd:col-span-2 rounded-[16px] border border-brand-blue/10 bg-white p-6 shadow-[0_14px_42px_rgba(13,43,110,0.05)]">
                   <span className="inline-flex size-11 items-center justify-center rounded-[10px] bg-[#edf5ff] text-brand-blue ring-1 ring-brand-blue/10">
                     <BadgeCheck size={21} />
                   </span>
