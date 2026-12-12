@@ -4,6 +4,7 @@ Evidence and page-level parity are detailed in [implemented-pages-audit.md](./im
 
 | Document | Current route | Proposed route | Implementation type | Navigation placement | Content parity | SEO status | Asset status | CTA status | Dependencies | Blockers | Final status |
 |---|---|---|---|---|---:|---|---|---|---|---|---|
+| [Certificate renewals](./implemented-pages-audit.md#certificate-renewals) | `/our-certification` and `/green-certifications` | Same | Document updates | About and Sustainability | GRIHA withdrawn temporarily | Canonicals and titles retained | Three PDFs and previews, report retained | View and download | New GRIHA certificate before restoration | None for renewals | Approved for release |
 | [Dealer Network](./implemented-pages-audit.md#dealer-network) | `/our-network` | Same | Temporary sales assistance | Header, footer and buying links | Search and listings paused | Original title, canonical and sitemap entry retained | Existing hero | Call sales and request a quote | `dealerLocatorEnabled` | Verify search before restoring | Approved for release |
 | Home Page | `/` | `/` | Update existing | Home | 72% | Pending | Missing hero logo; leaflet linked | Present | Home hero/assets | Mobile + SEO validation | IMPLEMENTED — ASSET GAPS |
 | Product Comparison | `/products` | `/products` | Update existing | Products | 78% | Pending | Missing leaflet/brochure | Present | Approved brochure | Brochure asset | IMPLEMENTED — ASSET GAPS |

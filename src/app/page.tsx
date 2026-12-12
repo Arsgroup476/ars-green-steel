@@ -116,7 +116,6 @@ const homepageJsonLd = {
         "ISO 14001 Certified",
         "SGBC 4-Ticks Leader Rating",
         "Environmental Product Declaration (EPD) Verified",
-        "GRIHA Product Catalogue Listed",
       ],
     },
     {
@@ -176,10 +175,6 @@ const certificateCards = [
   {
     label: "SGBP Leader",
     detail: "Internationally certified for sustainable building materials.",
-  },
-  {
-    label: "GRIHA Certified",
-    detail: "Recognised for sustainable construction under the GRIHA Green Building Rating System.",
   },
   {
     label: "Government Approved",
@@ -410,8 +405,8 @@ export default function Home() {
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {certificateCards.slice(2).map((item, index) => (
-              <HomepageReveal key={item.label} delay={0.42 + index * 0.05}>
-                <article className="rounded-[16px] border border-brand-blue/10 bg-white p-6 shadow-[0_14px_42px_rgba(13,43,110,0.05)]">
+              <HomepageReveal key={item.label} className="sm:last:odd:col-span-2" delay={0.42 + index * 0.05}>
+                <article className="h-full rounded-[16px] border border-brand-blue/10 bg-white p-6 shadow-[0_14px_42px_rgba(13,43,110,0.05)]">
                   <span className="inline-flex size-11 items-center justify-center rounded-[10px] bg-[#edf5ff] text-brand-blue ring-1 ring-brand-blue/10">
                     <BadgeCheck size={21} />
                   </span>
@@ -666,8 +661,8 @@ function GreenSteelSection() {
             );
           })}
         </div>
-        <div className="mt-8 grid gap-3 border-y border-white/12 py-5 sm:grid-cols-2 lg:grid-cols-4">
-          {["GreenPro Certified", "GRIHA", "EPD Documented", "SGS Tested"].map((item, index) => (
+        <div className="mt-8 grid gap-3 border-y border-white/12 py-5 md:grid-cols-3">
+          {["GreenPro Certified", "EPD Documented", "SGS Tested"].map((item, index) => (
             <HomepageReveal key={item} delay={0.62 + index * 0.05}>
               <div className="flex min-h-16 items-center gap-3 rounded-[6px] border border-emerald-200/20 bg-white/[0.06] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100 transition hover:border-emerald-200/45 hover:bg-white/[0.1]">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-red text-white">

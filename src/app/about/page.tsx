@@ -37,7 +37,7 @@ const trustPillars = [
   {
     icon: CheckCircle2,
     title: "Sustainable Green Steel",
-    points: ["5-Star Green Steel", "GreenPro Certified", "EPD Verified", "GRIHA Approved", "LEED", "SGBC"],
+    points: ["5-Star Green Steel", "GreenPro Certified", "EPD Verified", "LEED", "SGBC"],
   },
   {
     icon: Users,

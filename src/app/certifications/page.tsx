@@ -63,11 +63,6 @@ const certificationGroups: CertificationGroup[] = [
         preview: "/ars-assets/certifications/previews/epd-certificate.png",
         file: "/ars-assets/certifications/ARS-STEELS_EPD-CERTIFICATE-2.pdf",
       },
-      {
-        title: "GRIHA Certificate",
-        preview: "/ars-assets/certifications/previews/griha-certificate.png",
-        file: "/ars-assets/certifications/GRIHA-Product-Catalogue-ARS-Steels-and-Alloys-International-Private-Limited.pdf",
-      },
     ],
   },
   {
@@ -80,11 +75,17 @@ const certificationGroups: CertificationGroup[] = [
         file: "/ars-assets/certifications/PWD-Approval-2025.pdf",
       },
       {
-        title: "TMT Bar Renewals certificate",
-        preview: "/ars-assets/certifications/previews/tmt-renewal.png",
+        title: "TMT Bar Renewal Certificate",
+        preview: "/ars-assets/certifications/previews/tmt-renewal-2026.webp",
         file: "/ars-assets/certifications/1786-renewal-certificate-1.pdf",
+        sourceNote: "IS 1786:2008 · 1 November 2026 to 31 October 2031",
       },
-      { title: "Billets Renewal Certificate" },
+      {
+        title: "Billets Renewal Certificate",
+        preview: "/ars-assets/certifications/previews/billet-renewal-2027.webp",
+        file: "/ars-assets/certifications/billet-renewal-is-14650.pdf",
+        sourceNote: "IS 14650:2023 · 1 January 2027 to 31 December 2031",
+      },
       {
         title: "NHAI Source Approval Document (TES)",
         preview: "/ars-assets/certifications/previews/nhai-source-approval.png",
@@ -108,9 +109,9 @@ const certificationGroups: CertificationGroup[] = [
       },
       {
         title: "ISO 45001 Certificate",
-        preview: "/ars-assets/certifications/previews/iso-45001.png",
+        preview: "/ars-assets/certifications/previews/iso-45001-2028.webp",
         file: "/ars-assets/certifications/ISO-45001-1-1.pdf",
-        sourceNote: "Certificate Expiry 9th June 2025",
+        sourceNote: "ISO 45001:2018 · Expires 5 February 2028",
       },
     ],
   },
@@ -248,12 +249,12 @@ export default function CertificationsPage() {
                     </h2>
                   </div>
 
-                  <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                  <ul className={`grid gap-5 md:grid-cols-2 ${group.documents.length === 4 ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
                     {group.documents.map((document) => (
                       <li
                         key={document.title}
                         id={document.anchor}
-                        className="scroll-mt-28 overflow-hidden rounded-[18px] border border-brand-blue/10 bg-white shadow-[var(--shadow-soft)]"
+                        className="grid scroll-mt-28 grid-rows-[auto_1fr] overflow-hidden rounded-[18px] border border-brand-blue/10 bg-white shadow-[var(--shadow-soft)]"
                       >
                         {document.preview ? (
                           <CertificationDocumentPreview
@@ -265,17 +266,17 @@ export default function CertificationsPage() {
                             <FileCheck2 size={42} className="text-brand-blue/45" aria-hidden="true" />
                           </div>
                         )}
-                        <div className="flex min-h-48 flex-col p-6">
+                        <div className="flex min-h-48 flex-col p-6 xl:px-5">
                           <BadgeCheck size={19} className="text-steel-500" aria-hidden="true" />
                           <h3 className="mt-5 font-display text-xl font-bold leading-snug text-ink-900">
                             {document.title}
                           </h3>
                           {document.sourceNote ? (
-                            <p className="mt-3 text-sm font-semibold text-brand-red">
+                            <p className="mt-3 text-sm font-semibold leading-6 text-steel-700">
                               {document.sourceNote}
                             </p>
                           ) : null}
-                          <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6">
+                          <div className="mt-auto flex flex-wrap gap-x-3 gap-y-2 pt-6">
                             {document.file ? (
                               <>
                                 <a

@@ -96,7 +96,7 @@ const megaMenus: Record<MenuKey, MegaMenuDefinition> = {
       { label: "Green Guide", href: "/green-steel#what-is-green-steel" },
       { label: "SGBC", href: "/sgbc" },
     ],
-    proof: ["Green steel story", "EPD / GRIHA / LEED readiness", "Downloadable proof"],
+    proof: ["Green steel story", "EPD and LEED documentation", "Downloadable proof"],
   },
   solutions: {
     eyebrow: "Solutions",

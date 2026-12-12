@@ -57,6 +57,17 @@ const nextConfig: NextConfig = {
         destination: "/our-certification",
         permanent: true,
       },
+      // Retire the expired GRIHA download until ARS supplies a renewed certificate.
+      {
+        source: "/ars-assets/certifications/GRIHA-Product-Catalogue-ARS-Steels-and-Alloys-International-Private-Limited.pdf",
+        destination: "/green-certifications",
+        permanent: false,
+      },
+      {
+        source: "/ars-assets/certifications/TMT-bar-renewal-certificate-1.pdf",
+        destination: "/ars-assets/certifications/1786-renewal-certificate-1.pdf",
+        permanent: false,
+      },
       {
         source: "/dealer-locator",
         destination: "/our-network",

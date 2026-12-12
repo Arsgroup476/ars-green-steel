@@ -108,13 +108,13 @@ const impactItems = [
 const greenBuildingItems = [
   ["Advance Net-Zero & Decarbonization Goals", "Supports lower embodied carbon and helps organizations progress toward decarbonization and net-zero commitments."],
   ["ESG & Sustainability Reporting", "EPD-backed environmental data strengthens ESG reporting, sustainability disclosures, and responsible material selection."],
-  ["Green Building Certifications", "Supports LEED, IGBC, and GRIHA certification requirements through recognized environmental credentials."],
+  ["Green Building Certifications", "Supports LEED and IGBC certification requirements through recognized environmental credentials."],
   ["Institutional & Government Procurement", "NISST Green Steel Taxonomy, EPD, and recognized certifications help meet sustainability requirements for public and institutional projects."],
   ["Sustainable Brand Positioning", "Enables developers and organizations to demonstrate measurable environmental responsibility backed by verified data."],
 ];
 
 const audienceItems = [
-  ["For Developers", "EPD-verified environmental data supports LEED, IGBC, and GRIHA certification efforts while providing a credible sustainability story backed by measurable performance—not marketing claims."],
+  ["For Developers", "EPD-verified environmental data supports LEED and IGBC certification efforts while providing a credible sustainability story backed by measurable performance—not marketing claims."],
   ["For Builders & Contractors", "Built to the same Fe550D standards with the same installation and construction practices, ARS Green Steel integrates seamlessly into projects without changing timelines, procurement processes, or budgets."],
   ["For Structural Engineers & Consultants", "Manufactured in compliance with IS 1786 and IS 13920 requirements, enabling confident specification without compromising structural design, safety, or code compliance."],
   ["For Government & Infrastructure Projects", "Supported by NISST Green Steel Taxonomy certification and EPD documentation, helping meet institutional procurement requirements and sustainability objectives for public infrastructure projects."],
@@ -125,7 +125,6 @@ const audienceItems = [
 const certifications = [
   ["Environmental Product Declaration (EPD)", "International EPD® System", "Life-cycle carbon emissions, independently measured and disclosed per tonne of steel"],
   ["5-Star Green Steel Rating", "NISST, Ministry of Steel, Government of India", "Plant-level emission intensity under India's official Green Steel Taxonomy"],
-  ["GRIHA Product Catalogue Listing", "GRIHA Council", "Life Cycle Assessment (LCA) and Innovation registration — first Indian TMT rebar to hold this"],
   ["LEED v5 Embodied Carbon Compliance", "U.S. Green Building Council", "Eligibility for LEED-certified project material sourcing"],
   ["SGBC Leader Rating", "Singapore Green Building Council", "Highest-tier recognition for low-carbon manufacturing and data transparency — first for an Indian steel brand"],
   ["BIS Certification", "Bureau of Indian Standards", "Compliance with IS 1786:2008 for TMT rebar manufacturing"],
@@ -138,7 +137,7 @@ const faqs = [
   ["What is Green Steel, and how is ARS Green Steel different?", "Green steel refers to steel manufactured with significantly lower carbon emissions than conventional steel. ARS Green Steel achieves this through recycled steel, the Electric Arc Furnace (EAF) route, renewable energy integration, and continuous process improvements. Every environmental claim is backed by recognized certifications and independently verified Environmental Product Declarations (EPDs), giving customers confidence in both performance and sustainability."],
   ["How does ARS Green Steel help reduce embodied carbon?", "The steel used in a project has a direct impact on its embodied carbon. By manufacturing steel with lower carbon emissions, ARS Green Steel helps reduce the overall carbon footprint of residential, commercial, and infrastructure projects. This allows project teams to make more sustainable material choices without compromising structural strength or durability."],
   ["What certifications does ARS Green Steel have?", "ARS Green Steel is backed by multiple nationally and internationally recognized certifications, including Environmental Product Declarations (EPDs), GreenPro Certification, BIS compliance, ISO certifications, SGS testing, and recognition under India's Green Steel Taxonomy. These certifications provide independent verification of product quality and environmental performance."],
-  ["Can ARS Green Steel support green building projects?", "Yes. ARS Green Steel provides verified environmental data through its EPD and sustainability certifications, helping project teams with documentation for green building rating systems such as LEED, IGBC, and GRIHA. It is a practical choice for projects looking to balance structural performance with environmental responsibility."],
+  ["Can ARS Green Steel support green building projects?", "Yes. ARS Green Steel provides verified environmental data through its EPD and sustainability certifications, helping project teams with documentation for green building rating systems such as LEED and IGBC. It is a practical choice for projects looking to balance structural performance with environmental responsibility."],
   ["Why is an Environmental Product Declaration (EPD) important when choosing steel?", "An Environmental Product Declaration (EPD) provides independently verified information about a product's environmental impact throughout its life cycle. Instead of relying on marketing claims, architects, engineers, and developers can compare materials using transparent, standardized data and make informed decisions for sustainable construction."],
 ];
 
