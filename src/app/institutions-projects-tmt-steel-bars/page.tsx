@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -126,7 +127,7 @@ export default function InstitutionsProjectsPage() {
         <div className="ars-container grid gap-12 lg:grid-cols-[0.34fr_0.66fr]"><div><SectionKicker>Frequently asked questions</SectionKicker><h2 className="section-title">Institutional-project questions, answered.</h2></div><FaqList items={faqs.map(([question, answer]) => ({ question, answer }))} /></div>
       </MotionSection>
 
-      <ContactCta eyebrow="Institutional projects" headline="Build with Confidence. Build with ARS." body="Whether you’re planning a new institutional project or specifying reinforcement for long-term performance, our team is here to help." primaryLabel="Contact Our Team" primaryHref="/contact" secondaryLabel="Find a Dealer" secondaryHref="/our-network" />
+      <ContactCta eyebrow="Institutional projects" headline="Build with Confidence. Build with ARS." body="Whether you’re planning a new institutional project or specifying reinforcement for long-term performance, our team is here to help." primaryLabel="Contact Our Team" primaryHref="/contact" secondaryLabel={dealerNetworkLabel} secondaryHref="/our-network" />
     </main>
   );
 }

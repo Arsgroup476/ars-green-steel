@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Building2, Calculator, MapPin, MessageSquare } from "lucide-react";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const recoveryLinks = [
-  { label: "Find a Dealer", href: "/our-network", icon: MapPin },
+  { label: dealerNetworkLabel, href: "/our-network", icon: MapPin },
   { label: "TMT Calculator", href: "/tmt-steel-calculator", icon: Calculator },
   { label: "Explore Projects", href: "/projects", icon: Building2 },
   { label: "Contact ARS", href: "/contact", icon: MessageSquare },

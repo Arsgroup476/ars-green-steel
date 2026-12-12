@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import { createPageMetadata } from "@/lib/site-metadata";
 import Image from "next/image";
 import Link from "next/link";
@@ -123,7 +124,7 @@ const audiences = [
     title: "Builders, Contractors & Developers",
     description:
       "Depend on consistent supply, certified quality, an extensive dealer network, and reliable performance for projects of every scale.",
-    cta: "Find an Authorised Dealer",
+    cta: dealerNetworkLabel,
     href: "/our-network",
   },
 ] as const;

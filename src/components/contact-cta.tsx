@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import { ArrowRight, Phone } from "lucide-react";
 import Link from "next/link";
 
@@ -19,7 +20,7 @@ export function ContactCta(props: ContactCtaProps) {
   const body =
     props.body ??
     "Connect with an authorised ARS dealer near you, or speak with our experts to find the right steel solution for your project.";
-  const primaryLabel = props.primaryLabel ?? "Find Nearest Dealer";
+  const primaryLabel = props.primaryLabel ?? dealerNetworkLabel;
   const primaryHref = props.primaryHref ?? "/our-network";
   const secondaryLabel = props.secondaryLabel === undefined ? "Talk to Experts" : props.secondaryLabel;
   const secondaryHref = props.secondaryHref === undefined ? "/contact" : props.secondaryHref;

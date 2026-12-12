@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import Link from "next/link";
 import { ArrowRight, FileText, MapPin, Search, ShieldCheck } from "lucide-react";
 import { cityServiceAreas } from "@/data/city-service-areas";
@@ -31,7 +32,7 @@ export default function ServiceAreasPage() {
         body="Start with a city-specific ARS product and enquiry pathway, then confirm dealer, price, stock and delivery details for the exact project location."
         primaryLabel="Choose a city"
         primaryHref="#cities"
-        secondaryLabel="Find a dealer"
+        secondaryLabel={dealerNetworkLabel}
         secondaryHref="/our-network"
         backgroundImageSrc="/ars-assets/cwv/heroes/dealer-distributor-desktop.webp"
         backgroundImageMobileSrc="/ars-assets/cwv/heroes/dealer-distributor-mobile.webp"
@@ -46,7 +47,7 @@ export default function ServiceAreasPage() {
             <h2 className="section-title mt-5">Choose a location, then share the real requirement.</h2>
           </div>
           <div className="space-y-5 text-base leading-8 text-steel-700 md:text-lg">
-            <p>Each service-area page combines ARS product information, project context, dealer discovery and a city-prefilled quotation form. It does not guarantee live stock, delivery or a specific dealer.</p>
+            <p>Each service-area page combines ARS product information, project context, dealer support and a city-prefilled quotation form. It does not guarantee live stock, delivery or a specific dealer.</p>
             <p>The structural engineer&apos;s specification remains the source of truth for product grade and bar diameter. Commercial details are confirmed after ARS receives the site location, sizes and approximate quantity.</p>
           </div>
         </div>
@@ -100,7 +101,7 @@ export default function ServiceAreasPage() {
           <div className="grid border-b border-ink-900/12 md:grid-cols-3">
             {[
               { icon: Search, title: "Review the product", body: "Compare ARS Fe 550D, CRS Fe 550D and Binders on their canonical product pages.", href: "/products", label: "Explore products" },
-              { icon: MapPin, title: "Search dealer records", body: "Use city, district, pincode or dealer name as a discovery starting point, then confirm the record.", href: "/our-network", label: "Find a dealer" },
+              { icon: MapPin, title: "Check local availability", body: "Share your city, district or PIN code with ARS for local dealer and supply information.", href: "/our-network", label: dealerNetworkLabel },
               { icon: FileText, title: "Submit the requirement", body: "Send the grade, bar sizes, approximate quantity and site locality through the quote form.", href: "/request-quote", label: "Request a quote" },
             ].map(({ icon: Icon, title, body, href, label }, index) => (
               <article key={title} className={`py-8 md:px-8 ${index < 2 ? "md:border-r md:border-ink-900/12" : ""} ${index === 0 ? "md:pl-0" : ""}`}>

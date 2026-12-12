@@ -4,6 +4,7 @@ Evidence and page-level parity are detailed in [implemented-pages-audit.md](./im
 
 | Document | Current route | Proposed route | Implementation type | Navigation placement | Content parity | SEO status | Asset status | CTA status | Dependencies | Blockers | Final status |
 |---|---|---|---|---|---:|---|---|---|---|---|---|
+| [Dealer Network](./implemented-pages-audit.md#dealer-network) | `/our-network` | Same | Temporary sales assistance | Header, footer and buying links | Search and listings paused | Original title, canonical and sitemap entry retained | Existing hero | Call sales and request a quote | `dealerLocatorEnabled` | Verify search before restoring | Approved for release |
 | Home Page | `/` | `/` | Update existing | Home | 72% | Pending | Missing hero logo; leaflet linked | Present | Home hero/assets | Mobile + SEO validation | IMPLEMENTED — ASSET GAPS |
 | Product Comparison | `/products` | `/products` | Update existing | Products | 78% | Pending | Missing leaflet/brochure | Present | Approved brochure | Brochure asset | IMPLEMENTED — ASSET GAPS |
 | ARS 550D | `/products/ars-550d` | same | Update existing | Products | Source sections present | Metadata/canonical/social present; Product schema absent | Retained local TMT/CRS visuals are low-resolution; brochure and current proof files absent | Present; brochure visibly unavailable | ARS claim and source-owner approval | Post-change mobile/manual keyboard QA; current BIS/SGS/SERC, report, approval, size/availability, and higher-resolution asset evidence | IMPLEMENTED — NOT FULLY VERIFIED |

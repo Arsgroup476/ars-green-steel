@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import { createPageMetadata } from "@/lib/site-metadata";
 import { Calculator, MapPin, Ruler, ShieldCheck } from "lucide-react";
 import { ContentBand, PageHero, ProofMetrics } from "@/components/page-sections";
@@ -82,7 +83,7 @@ export default async function RequestQuotePage({ searchParams }: { searchParams:
         cards={[
           { title: "Calculate steel", text: "Estimate quantity before submitting your quote request.", href: "/tmt-steel-calculator", icon: Calculator },
           { title: "Check rod sizes", text: "Review common rod-size use cases and weight context.", href: "/products#sizes", icon: Ruler },
-          { title: "Find dealer", text: "For urgent local supply, move to dealer discovery.", href: "/our-network", icon: MapPin },
+          { title: dealerNetworkLabel, text: "Ask ARS about local dealers and supply for your project.", href: "/our-network", icon: MapPin },
         ]}
       />
 

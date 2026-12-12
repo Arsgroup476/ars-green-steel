@@ -1,3 +1,4 @@
+import { dealerNetworkLabel } from "@/lib/dealer-network";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -115,7 +116,7 @@ export default function BridgesProjectsPage() {
 
       <MotionSection className="bg-white py-20 md:py-28"><div className="ars-container grid gap-12 lg:grid-cols-[0.38fr_0.62fr]"><div><SectionKicker>FAQs</SectionKicker><h2 className="section-title">Technical guidance for bridge and infrastructure projects</h2></div><FaqList items={faqs.map(([question, answer]) => ({ question, answer }))} /></div></MotionSection>
 
-      <ContactCta eyebrow="Infrastructure projects" headline="Build Infrastructure That Stands the Test of Time" body="Whether you're planning a bridge, flyover, or large-scale infrastructure project, ARS TMT Bars deliver the strength, quality, and reliability your structures depend on." primaryLabel="Contact Our Team" primaryHref="/request-quote" secondaryLabel="Find a dealer" secondaryHref="/our-network" />
+      <ContactCta eyebrow="Infrastructure projects" headline="Build Infrastructure That Stands the Test of Time" body="Whether you're planning a bridge, flyover, or large-scale infrastructure project, ARS TMT Bars deliver the strength, quality, and reliability your structures depend on." primaryLabel="Contact Our Team" primaryHref="/request-quote" secondaryLabel={dealerNetworkLabel} secondaryHref="/our-network" />
     </main>
   );
 }
