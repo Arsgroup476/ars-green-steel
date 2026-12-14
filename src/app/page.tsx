@@ -1,4 +1,3 @@
-import { dealerNetworkLabel } from "@/lib/dealer-network";
 import {
   ArrowRight,
   Atom,
@@ -40,8 +39,8 @@ const buyingActions = [
     icon: Calculator,
   },
   {
-    title: dealerNetworkLabel,
-    detail: "Get local dealer and distributor details from the ARS sales team.",
+    title: "Find Dealer",
+    detail: "Locate your nearest authorised ARS Green Steel dealer or distributor.",
     href: "/our-network",
     icon: MapPin,
   },
@@ -761,7 +760,7 @@ function BuyingAssistantSection() {
             <HomepageReveal delay={0.08} y={22}><h2 className="section-title section-title-light">Plan, Calculate & Buy the Right TMT Steel</h2></HomepageReveal>
             <HomepageReveal delay={0.16}>
               <p className="section-copy section-copy-light">
-                Check TMT steel prices, calculate steel requirements, get authorised dealer support, or request a customised quotation—all in one place.
+                Check TMT steel prices, calculate steel requirements, locate an authorised dealer, or request a customised quotation—all in one place.
               </p>
             </HomepageReveal>
           </div>

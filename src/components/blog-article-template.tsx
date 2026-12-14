@@ -1,4 +1,3 @@
-import { dealerNetworkLabel } from "@/lib/dealer-network";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -83,10 +82,10 @@ const topicCta = {
   "Industry insights": {
     eyebrow: "Market support",
     title: "Need today’s rate or dealer support for your next purchase?",
-    body: "Move from market context to current price guidance, local dealer support, or a direct quote.",
+    body: "Move from market context to current price guidance, nearby dealer discovery, or a direct quote.",
     primaryLabel: "Check steel price",
     primaryHref: "/tmt-steel-price-today",
-    secondaryLabel: dealerNetworkLabel,
+    secondaryLabel: "Find a dealer",
     secondaryHref: "/our-network",
   },
 } satisfies Record<BlogArchiveArticle["category"], {
@@ -529,10 +528,10 @@ export function BlogArticleTemplate({
       <ContactCta
         eyebrow="Speak with ARS"
         headline="Need product, price, or dealer support?"
-        body="Connect with ARS for steel selection, current rates, quantity planning, local dealers, or a project quote."
+        body="Connect with ARS for steel selection, current rates, quantity planning, dealer discovery, or project quote support."
         primaryLabel="Request quote"
         primaryHref="/request-quote"
-        secondaryLabel={dealerNetworkLabel}
+        secondaryLabel="Find a dealer"
         secondaryHref="/our-network"
       />
     </main>

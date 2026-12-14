@@ -1,4 +1,3 @@
-import { dealerNetworkLabel } from "@/lib/dealer-network";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -163,7 +162,7 @@ export default function BlogPage() {
         body="Connect with ARS for product guidance, steel quantity planning, current pricing, or a nearby dealer."
         primaryLabel="Talk to the ARS team"
         primaryHref="/request-quote"
-        secondaryLabel={dealerNetworkLabel}
+        secondaryLabel="Find a dealer"
         secondaryHref="/our-network"
       />
     </main>

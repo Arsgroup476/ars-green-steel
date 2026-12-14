@@ -20,12 +20,12 @@ function uniqueSorted(values: string[]) {
   return Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b));
 }
 
-function formatPhone(phone: string) {
-  if (!phone) return "";
-  if (phone.length === 10) {
-    return `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`;
-  }
-  return phone;
+function dealerPhones(value: string) {
+  // Some workbook cells contain two numbers, a country code or non-phone text.
+  return value.split("/").flatMap((part) => {
+    const match = /^(?:\+?91)?(\d{10})$/.exec(part.replace(/\s/g, ""));
+    return match ? [match[1]] : [];
+  });
 }
 
 function dealerLocation(dealer: Dealer) {
@@ -68,7 +68,9 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
 
   const hasActiveFilters = Boolean(query.trim() || city || state);
   const isFiltering = query !== deferredQuery || city !== deferredCity || state !== deferredState;
-  const visibleDealers = hasActiveFilters && !isFiltering ? filteredDealers.slice(0, visibleCount) : [];
+  const visibleDealers = hasActiveFilters && !isFiltering
+    ? filteredDealers.slice(0, visibleCount).map((dealer) => ({ dealer, phones: dealerPhones(dealer.phone) }))
+    : [];
 
   const resetFilters = () => {
     setQuery("");
@@ -93,8 +95,7 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
             <h2 className="section-title mt-5 max-w-3xl">Find ARS dealer records by location.</h2>
           </div>
           <p className="section-copy section-copy-flush max-w-2xl lg:justify-self-end">
-            Search by city, district, pincode, or dealer name. The list is loaded from the updated
-            ARS dealer sheet and can be refreshed as client data changes.
+            Search by city, district, pincode, or dealer name.
           </p>
         </motion.div>
 
@@ -110,7 +111,7 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
                   setQuery(event.target.value);
                   setVisibleCount(INITIAL_VISIBLE_COUNT);
                 }}
-                placeholder="Search city, pincode, dealer name..."
+                placeholder="City, PIN or dealer name"
                 type="search"
               />
             </label>
@@ -184,10 +185,10 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
         {hasActiveFilters ? <div className="mt-8 flex flex-col gap-3 border-b border-brand-blue/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-2xl font-bold text-ink-900">
-              {isFiltering ? "Searching dealers…" : `${filteredDealers.length.toLocaleString("en-IN")} dealer records found`}
+              {isFiltering ? "Searching dealers…" : `${filteredDealers.length.toLocaleString("en-IN")} dealer ${filteredDealers.length === 1 ? "record" : "records"} found`}
             </p>
             {!isFiltering ? <p className="mt-1 text-sm font-medium text-steel-700">
-              Showing {visibleDealers.length.toLocaleString("en-IN")} records. Contact details should be verified before final launch.
+              Showing {visibleDealers.length.toLocaleString("en-IN")} {visibleDealers.length === 1 ? "record" : "records"}.
             </p> : null}
           </div>
           <Link
@@ -200,7 +201,7 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
 
         {hasActiveFilters && !isFiltering && visibleDealers.length > 0 ? (
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {visibleDealers.map((dealer) => (
+            {visibleDealers.map(({ dealer, phones }) => (
               <article
                 className="flex min-h-[310px] flex-col rounded-[18px] border border-brand-blue/10 bg-white p-6 shadow-[var(--shadow-soft)] transition duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-[0_24px_70px_rgba(13,43,110,0.13)]"
                 key={`${dealer.code}-${dealer.phone}-${dealer.pincode}`}
@@ -213,10 +214,10 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
                 <p className="mt-4 line-clamp-3 text-sm leading-7 text-steel-700">{dealer.address}</p>
 
                 <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-2">
-                  {dealer.phone ? (
+                  {phones.length > 0 ? (
                     <a
                       className="focus-ring inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-blue px-4 text-sm font-bold text-white transition hover:bg-brand-blue-dark"
-                      href={`tel:+91${dealer.phone}`}
+                      href={`tel:+91${phones[0]}`}
                     >
                       <Phone size={16} />
                       Call
@@ -240,8 +241,10 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
                   </a>
                 </div>
 
-                {dealer.phone ? (
-                  <p className="mt-3 text-center text-xs font-semibold text-steel-700">{formatPhone(dealer.phone)}</p>
+                {phones.length > 0 ? (
+                  <p className="mt-3 text-center text-xs font-semibold text-steel-700">
+                    {phones.map((phone) => `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`).join(" / ")}
+                  </p>
                 ) : null}
               </article>
             ))}

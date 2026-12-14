@@ -1,4 +1,3 @@
-import { dealerNetworkLabel } from "@/lib/dealer-network";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -95,7 +94,7 @@ export default function ArsSteelAndhraBuyNowPage() {
                 Request a quote <ArrowRight size={16} />
               </Link>
               <Link href="/our-network" className="focus-ring inline-flex min-h-12 items-center gap-2 rounded-full border border-white/35 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-ink-900">
-                {dealerNetworkLabel} <MapPin size={16} />
+                Find a dealer <MapPin size={16} />
               </Link>
             </div>
           </div>
@@ -154,7 +153,7 @@ export default function ArsSteelAndhraBuyNowPage() {
         </div>
       </MotionSection>
 
-      <ContactCta eyebrow="ANDHRA PRADESH ENQUIRIES" headline="Ready to source ARS steel?" body="Connect with ARS for product information, buying support, or a project enquiry." primaryLabel="Request a quote" primaryHref="/request-quote" secondaryLabel={dealerNetworkLabel} secondaryHref="/our-network" />
+      <ContactCta eyebrow="ANDHRA PRADESH ENQUIRIES" headline="Ready to source ARS steel?" body="Connect with ARS for product information, buying support, or a project enquiry." primaryLabel="Request a quote" primaryHref="/request-quote" secondaryLabel="Find a dealer" secondaryHref="/our-network" />
     </main>
   );
 }

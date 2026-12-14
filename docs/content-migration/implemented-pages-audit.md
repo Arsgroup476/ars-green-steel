@@ -32,6 +32,17 @@ The library retains the report and other documents. The Billet record now links 
 
 ## Dealer Network
 
+### Dealer Locator restoration
+
+On 14 December 2026 ARS requested a staging review of the original locator. The legacy `our-network` entry describes city and PIN search. The approved design at `e8192be` adds dealer name, district, filters, call and map links. The staging change reverses only the dealer assistance edits, retains the 12 December certificate release and keeps internal review notes off the public interface. It restores the original dealer descriptions, purchasing links and city FAQs. The temporary switch described below belongs to the earlier release.
+
+- The source file still contains 1,566 records. Of these, 1,448 have a usable number format. For the 32 with two numbers, Call uses the first and both remain visible. The 112 blank and six unusable phone fields use Contact ARS. No phone ownership or current availability was verified.
+- The local build generated 201 pages. TypeScript and checks for 172 routes and 278 assets passed. Lint reported 14 existing warnings and no errors.
+- Browser checks at 390, 768 and 1440 px covered navigation, keyboard access, reduced motion, queries, filters, popular cities, no matches, reset, loading more and opening the quote form. All 1,566 cards matched their source entries and expected call or contact and directions links. No calls or enquiries were made.
+- Verified the canonical URL, original title and descriptions, one sitemap entry, the permanent redirect from `/dealer-locator`, the certificate links and all 32 visible FAQ answers against structured data across eight cities. Production publication awaits approval.
+
+### Temporary assistance on 12 December 2026
+
 Codex reviewed [the ARS network page](https://arsgroup.in/our-network) on 12 December 2026 against the legacy `our-network` entry in `src/data/legacy-pages.json` and the approved site at `e8192be`. ARS requested a temporary pause in dealer search. The preview keeps the same URL, H1, banner, quote link, sales number, help information, title, canonical, sitemap entry and existing redirect from `/dealer-locator`.
 
 The assistance page replaces search, filters and results with local dealer and availability guidance. Navigation and buying links use Dealer Network. City text and FAQs direct visitors to sales. The directory data and the dealer sign-up route are unchanged.

@@ -1,4 +1,3 @@
-import { dealerNetworkLabel } from "@/lib/dealer-network";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -438,7 +437,7 @@ export default function Ars550SmPlusPage() {
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/tmt-steel-calculator" className="focus-ring inline-flex min-h-11 items-center rounded-full bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-blue-dark">Estimate Steel Requirement</Link>
-              <Link href="/our-network" className="focus-ring inline-flex min-h-11 items-center rounded-full border border-brand-blue/20 px-5 py-2.5 text-sm font-bold text-brand-blue transition hover:border-brand-blue">{dealerNetworkLabel}</Link>
+              <Link href="/our-network" className="focus-ring inline-flex min-h-11 items-center rounded-full border border-brand-blue/20 px-5 py-2.5 text-sm font-bold text-brand-blue transition hover:border-brand-blue">Find a Dealer</Link>
             </div>
           </div>
         </div>

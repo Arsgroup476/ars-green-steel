@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Dealer Locator restoration for staging, 14 December 2026
+
+The [restoration review](docs/content-migration/implemented-pages-audit.md#dealer-locator-restoration) covers the directory, navigation, city FAQs and metadata. This branch restores the pre-pause implementation at `/our-network` and removes the temporary switch. The 12 December switch instructions apply only to the earlier release. All 1,566 source records remain unchanged. Review the Vercel preview before approving any production release. Production still uses the sales assistance page.
+
 ## Certificate renewals approved, 12 December 2026
 
 The [certificate update](docs/content-migration/certifications/implementation-qa-report.md#renewals-and-temporary-griha-withdrawal) replaces the TMT and ISO 45001 files and adds the separate Billet renewal effective 1 January 2027. Keep the FY 2024–25 report intact. Restore GRIHA claims and downloads only from a renewed certificate supplied by ARS.
