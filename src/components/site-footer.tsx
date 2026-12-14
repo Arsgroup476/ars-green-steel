@@ -1,4 +1,3 @@
-import { dealerNetworkTitle } from "@/lib/dealer-network";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
@@ -57,7 +56,7 @@ const footerGroups = [
     links: [
       { label: "Steel Price Today", href: "/tmt-steel-price-today" },
       { label: "TMT Calculator", href: "/tmt-steel-calculator" },
-      { label: dealerNetworkTitle, href: "/our-network" },
+      { label: "Dealer Locator", href: "/our-network" },
       { label: "Service Areas", href: "/service-areas" },
       { label: "Become a Distributor", href: "/become-a-steel-distributor" },
       { label: "Blog & Articles", href: "/blog" },

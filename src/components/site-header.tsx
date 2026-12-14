@@ -1,6 +1,5 @@
 "use client";
 
-import { dealerNetworkLabel, dealerNetworkTitle } from "@/lib/dealer-network";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -164,7 +163,7 @@ const megaMenus: Record<MenuKey, MegaMenuDefinition> = {
   },
   contact: {
     eyebrow: "Next step",
-    title: "Reach sales, request a quote, or get dealer support.",
+    title: "Reach sales, request a quote, or find a dealer.",
     visual: "Sales support",
     visualSrc: "/ars-assets/Contact_banner.png",
     links: [
@@ -370,7 +369,7 @@ export function SiteHeader({ showBreadcrumb = true }: { showBreadcrumb?: boolean
             href="/our-network"
             prefetch={false}
           >
-            <MapPin size={16} /> {dealerNetworkLabel}
+            <MapPin size={16} /> Find Dealer
           </Link>
           <button
             ref={quoteTriggerRef}
@@ -407,7 +406,7 @@ export function SiteHeader({ showBreadcrumb = true }: { showBreadcrumb?: boolean
                   {[
                     { label: "Steel Price", href: "/tmt-steel-price-today", icon: Search },
                     { label: "Calculator", href: "/tmt-steel-calculator", icon: Calculator },
-                    { label: dealerNetworkTitle, href: "/our-network", icon: ShieldCheck },
+                    { label: "Dealer Locator", href: "/our-network", icon: ShieldCheck },
                   ].map((item) => {
                     const Icon = item.icon;
                     return (

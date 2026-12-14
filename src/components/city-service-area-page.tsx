@@ -1,4 +1,3 @@
-import { dealerNetworkLabel } from "@/lib/dealer-network";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, CheckCircle2, FileText, MapPin, Ruler } from "lucide-react";
@@ -34,7 +33,7 @@ export function CityServiceAreaPage({ area }: { area: CityServiceArea }) {
         body={area.heroBody}
         primaryLabel="Request a quote"
         primaryHref="#enquire"
-        secondaryLabel={dealerNetworkLabel}
+        secondaryLabel="Find a dealer"
         secondaryHref="/our-network"
         backgroundImageSrc="/ars-assets/products/ProductComparission_HeroBanner-desktop.webp"
         backgroundImageMobileSrc="/ars-assets/products/ProductComparission_HeroBanner-mobile.webp"
@@ -156,7 +155,7 @@ export function CityServiceAreaPage({ area }: { area: CityServiceArea }) {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <Link href="/our-network" className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] bg-white px-6 py-3 text-sm font-bold text-brand-blue transition hover:bg-surface-50">
-              <MapPin size={17} aria-hidden="true" /> {dealerNetworkLabel}
+              <MapPin size={17} aria-hidden="true" /> Find a dealer
             </Link>
             <Link href="/tmt-steel-price-today" className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] border border-white/35 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">
               Review price guidance <ArrowRight size={17} aria-hidden="true" />
@@ -219,8 +218,8 @@ export function CityServiceAreaPage({ area }: { area: CityServiceArea }) {
       <ContactCta
         eyebrow={`${area.shortCity} PROJECT SUPPORT`}
         headline="Need help before you request a quote?"
-        body="Share your project location with ARS for help with authorised dealers and local availability."
-        primaryLabel={dealerNetworkLabel}
+        body="Use the dealer locator for current location records or contact ARS with the project context."
+        primaryLabel="Find a dealer"
         primaryHref="/our-network"
         secondaryLabel="Contact ARS"
         secondaryHref="/contact"
