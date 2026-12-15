@@ -1,0 +1,66 @@
+{
+  "slug": "concrete-mixing-ratio.html",
+  "title": "Different Types of Concrete Mixing Ratio",
+  "metaTitle": "Concrete Mix Ratio Chart: Nominal & Design Mix | ARS Steel",
+  "metaDescription": "Compare concrete mix ratios from M5 to M30, understand nominal and design mixes, and explore detailed M20, M25 and M30 concrete guides.",
+  "heroSummary": "A concrete mix ratio describes the proportions of cement, fine aggregate and coarse aggregate. Use the specified mix for your project, control water separately, and check the grade against the structural drawings.",
+  "category": "Construction knowledge",
+  "readTime": "5 min read",
+  "image": "/ars-assets/blog/december-2026/concrete-mixing-ratio-desktop.webp",
+  "mobileImage": "/ars-assets/blog/december-2026/concrete-mixing-ratio-mobile.webp",
+  "heroPosition": "68% center",
+  "imageAlt": "Fresh concrete flowing down a mixer truck’s chute into formwork at a construction site",
+  "content": [
+    "<p>A <strong>concrete mixing ratio</strong> describes the relative amounts of cement, fine aggregate such as sand, and coarse aggregate such as crushed stone. For example, <strong>1:2:4 by volume</strong> means one measure of cement, two measures of fine aggregate and four measures of coarse aggregate.</p>",
+    "<p>The mix specification controls water separately. Material proportions, water content, placement and curing all contribute to the finished concrete’s performance.</p>",
+    "<h2>Concrete mix ratio chart</h2>",
+    "<p>The table below shows common approximate nominal volume references and the design-mix approach used for M25 and M30.</p>",
+    "<div class=\"grades-table-scroll\" role=\"region\" aria-label=\"Concrete mix ratio chart\" tabindex=\"0\"><table class=\"guide-table\"><thead><tr><th scope=\"col\"><strong>Concrete grade</strong></th><th scope=\"col\"><strong>Common approximate nominal volume reference or mix approach</strong></th></tr></thead><tbody><tr><td>M5</td><td>1:5:10</td></tr><tr><td>M7.5</td><td>1:4:8</td></tr><tr><td>M10</td><td>1:3:6</td></tr><tr><td>M15</td><td>1:2:4</td></tr><tr><td>M20</td><td>1:1.5:3, where nominal mixing is permitted, or an approved design mix</td></tr><tr><td>M25</td><td>Approved design mix</td></tr><tr><td>M30</td><td>Approved design mix</td></tr></tbody></table></div>",
+    "<p>The three-part ratios follow the order <strong>cement : fine aggregate : coarse aggregate</strong>. These approximate volume references explain commonly used notation. Actual batching must follow the approved project specification, including its measurement basis and water controls. <a href=\"https://www.vssut.ac.in/lecture_notes/lecture1640072907.pdf#page=62\">VSSUT concrete materials notes</a></p>",
+    "<p>The grade number describes strength. For example, <strong>M20 specifies a characteristic compressive strength of 20 MPa at 28 days</strong>, based on a standard 150 mm cube. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=29\">IS 456, Table 2</a></p>",
+    "<h2>Nominal mix and design mix explained</h2>",
+    "<p><strong>Nominal mix</strong> uses specified proportions. IS 456 prefers design mix and permits nominal mixes for M20 or lower when design mix cannot be used and the engineer in charge allows it. Its nominal-mix provisions specify aggregate quantities by mass, so the volume references above must be read alongside the project’s batching requirements. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=35\">IS 456, Section 9</a></p>",
+    "<p><strong>Design mix</strong> establishes proportions using the materials intended for the project. The designer considers strength, workability and durability. Workability describes how easily fresh concrete can be placed and compacted.</p>",
+    "<p>For M25 and M30, take the material quantities from the approved design mix. The mix sheet identifies the quantities for the selected materials and the specified performance requirements. <a href=\"https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf#page=9\">BIS guidance on concrete mix proportioning</a></p>",
+    "<h2>Explore M20, M25 and M30 concrete in detail</h2>",
+    "<h3>M20 concrete ratio and quantity estimation</h3>",
+    "<p>M20 is commonly associated with the nominal 1:1.5:3 volume reference. Its actual use depends on the approved specification. Our dedicated article explains the notation, shows how to calculate the volume of a pour, and explains how to read material quantities from a mix sheet.</p>",
+    "<p>Read the <a href=\"/blog/m20-concrete-ratio.html\">M20 concrete ratio and quantity guide</a>.</p>",
+    "<h3>M25 concrete ratio and mix design</h3>",
+    "<p>For M25, the approved mix sheet gives the material quantities per cubic metre. Our M25 article explains what to check on that sheet, how aggregate moisture affects batching, and how to connect the concrete order with the reinforcement drawings.</p>",
+    "<p>Read the <a href=\"/blog/m25-concrete-ratio.html\">M25 concrete ratio and mix design guide</a>.</p>",
+    "<h3>M30 concrete ratio and strength calculation</h3>",
+    "<p>The M30 article explains the strength target used during mix proportioning, with a worked calculation. It also covers trial batches and the checks needed when material sources or site conditions change.</p>",
+    "<p>Read the <a href=\"/blog/m30-concrete-ratio.html\">M30 concrete ratio and strength calculation guide</a>.</p>",
+    "<h2>How to measure materials and control water</h2>",
+    "<p>Check the units before using a ratio or quantity sheet. A volume ratio uses the same volume unit for each ingredient. A mass-based mix sheet gives quantities in units such as kilograms per cubic metre. Converting between them requires the relevant material densities and moisture information. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=37\">IS 456, batching requirements</a></p>",
+    "<p>Water also needs careful measurement. The <strong>water–cement ratio</strong> compares the mass of free mixing water with the mass of cement. Where the design uses a water–binder ratio, follow the basis stated on the approved sheet.</p>",
+    "<p>Wet aggregates can carry water into the batch. The batching team accounts for that contribution when deciding how much water to add. If the concrete is difficult to place, ask the site engineer or supplier to check its workability and follow the approved adjustment procedure. Excess mixing water can reduce strength and durability. <a href=\"https://www.nrmca.org/wp-content/uploads/2021/01/26pr.pdf\">NRMCA guidance on jobsite water additions</a></p>",
+    "<h2>Which concrete mixing ratio should you use for a slab?</h2>",
+    "<p>Start with the <strong>concrete grade specified on the structural drawings</strong>. The engineer considers the slab’s design loads, exposure conditions and placement requirements when setting the specification.</p>",
+    "<p>Before ordering, confirm the grade, concrete volume and required workability with the site team. A footing, beam and slab on the same project can have different requirements. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=35\">IS 456, concrete specification requirements</a></p>",
+    "<p>For reinforced concrete, also check the steel grade, bar sizes and detailing on the reinforcement schedule. The ARS guide to <a href=\"/blog/how-to-choose-the-right-tmt-bar-grade\">choosing the right TMT bar grade</a> explains how to read those requirements before buying.</p>",
+    "<p>Where the project specifies corrosion-resistant Fe 550D reinforcement, review <a href=\"/product-crs-550d\">ARS CRS Fe 550D TMT bars</a> against the approved specification.</p>",
+    "<h2>Why curing and testing matter</h2>",
+    "<p>Plan the concrete checks before the pour. Fresh-concrete tests help assess consistency and workability. Strength testing follows the specified sampling and test procedures, with results assessed against the project’s acceptance requirements. <a href=\"https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf#page=11\">BIS overview of concrete testing</a></p>",
+    "<p>After placement, curing helps maintain the moisture and temperature needed for concrete to develop its intended properties. Follow the specified method and duration, taking account of the materials and weather conditions. <a href=\"https://www.nrmca.org/wp-content/uploads/2021/01/11pr.pdf\">NRMCA guidance on curing concrete</a></p>",
+    "<p>For an explanation of ponding, wet coverings and other approaches, see our <a href=\"/blog/types-of-curing-methods-in-concrete-construction.html\">guide to concrete curing methods</a>.</p>"
+  ],
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "question": "What does a 1:2:4 concrete mix ratio mean?",
+        "answerHtml": "When expressed by volume, it means one measure of cement, two measures of fine aggregate and four measures of coarse aggregate. Use the approved specification to determine the measurement method and water quantity for the job."
+      },
+      {
+        "question": "How many cement bags are needed for one cubic metre of concrete?",
+        "answerHtml": "Use the cement quantity in kg/m³ from the approved mix sheet. Divide that quantity by the actual bag weight to calculate bag equivalents. If purchasing whole bags, measure the specified cement mass during batching."
+      },
+      {
+        "question": "Does a higher concrete grade require a higher steel grade?",
+        "answerHtml": "The structural design specifies both materials. Check the concrete grade and reinforcement schedule together, and refer proposed substitutions to the engineer before ordering."
+      }
+    ]
+  }
+}

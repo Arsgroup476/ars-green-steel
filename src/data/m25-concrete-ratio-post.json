@@ -1,0 +1,53 @@
+{
+  "slug": "m25-concrete-ratio.html",
+  "title": "M25 Concrete Ratio: Mix Design, Strength and Steel Reinforcement",
+  "metaTitle": "M25 Concrete Ratio: Mix Design & Reinforcement | ARS Steel",
+  "metaDescription": "Learn how M25 concrete is designed, how to read material quantities per cubic metre, and where ARS TMT bars and stirrups fit in reinforced concrete.",
+  "heroSummary": "M25 concrete has a characteristic compressive strength of 25 MPa at 28 days. Use the approved design mix for material quantities and the structural drawings for the steel grade, bar sizes and stirrup details.",
+  "category": "Construction knowledge",
+  "readTime": "6 min read",
+  "image": "/ars-assets/blog/december-2026/m25-concrete-ratio-desktop.webp",
+  "mobileImage": "/ars-assets/blog/december-2026/m25-concrete-ratio-mobile.webp",
+  "imageAlt": "Fresh concrete covering part of a steel reinforcement cage in beam formwork",
+  "content": [
+    "<p>If your structural drawing specifies <strong>M25 concrete</strong>, ask for the approved <strong>design mix</strong> before ordering materials or booking a ready-mix delivery. M25 means the concrete has a specified <strong>characteristic compressive strength of 25 MPa at 28 days</strong>, measured using a standard 150 mm cube. The mix design gives you the actual proportions for the materials used on your project. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf\">IS 456, Table 2 and Section 9</a></p>",
+    "<h2>Is the M25 concrete ratio 1:1:2?</h2>",
+    "<p>You may see <strong>1:1:2</strong> written as shorthand for one part cement, one part fine aggregate and two parts coarse aggregate. Those numbers describe the relative quantities of three ingredients. <strong>For M25 concrete, use the proportions from an approved design mix.</strong> IS 456 limits nominal mix use to M20 or lower, subject to the conditions in the code. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=35\">IS 456, Section 9</a></p>",
+    "<p>Two suppliers can produce M25 using different quantities. The mix designer considers the cement, aggregate grading, water and any admixtures, along with the strength, durability and workability required for the pour. Trial batches help verify that the selected proportions meet the specification. For a comparison across grades, see our <a href=\"/blog/concrete-mixing-ratio.html\">guide to concrete mix ratios</a>. <a href=\"https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf#page=9\">BIS guidance on concrete mix proportioning</a></p>",
+    "<h2>How do you read an M25 mix sheet for 1 m³?</h2>",
+    "<p>Start by checking that the sheet identifies <strong>M25</strong>, the approved mix reference and the materials the supplier will use. Then look for quantities expressed <strong>per cubic metre of concrete</strong>. Ask the supplier to clarify the units and the moisture basis for the aggregates.</p>",
+    "<div class=\"grades-table-scroll\" role=\"region\" aria-label=\"How do you read an M25 mix sheet for 1 m³?\" tabindex=\"0\"><table class=\"guide-table\"><thead><tr><th scope=\"col\"><strong>What to look for</strong></th><th scope=\"col\"><strong>Why it matters</strong></th></tr></thead><tbody><tr><td>Cement and other cementitious materials, in kg/m³</td><td>These are the quantities specified for the approved mix. If the sheet lists cement and other materials separately, read each line separately.</td></tr><tr><td>Fine and coarse aggregate, in kg/m³</td><td>The sheet gives the design quantities. The batching team adjusts the actual weights for the moisture condition of the stockpiles.</td></tr><tr><td>Mixing water and the water–cement or water–binder ratio</td><td>The batching team uses the specified basis and accounts for water carried by the aggregates.</td></tr><tr><td>Target workability and aggregate size</td><td>These help the engineer and supplier check whether the concrete suits the placement method and reinforcement layout.</td></tr><tr><td>Trial results and approval reference</td><td>These let the site team match the proposed mix to the one reviewed for the job.</td></tr></tbody></table></div>",
+    "<p><strong>A water adjustment example.</strong> Suppose the batching team measures <strong>7 kg of free surface water</strong> in the aggregates used for 1 m³. If all other water contributions stay the same, the team reduces the water added at the mixer by <strong>7 kg</strong> and adjusts the aggregate batch weights for moisture. The figure shows how a moisture correction works. The site team uses its own measurements for each batch. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=37\">IS 456, batching and moisture control</a></p>",
+    "<h2>When is M25 specified for construction?</h2>",
+    "<p>M25 may be specified for a slab, beam, column or footing. Read the grade against the <strong>particular element</strong> on the approved drawing. The structural engineer considers the loads and the environment the concrete will face. For example, a footing in contact with soil and an indoor slab can have different durability requirements on the same project. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=30\">IS 456, durability and exposure requirements</a></p>",
+    "<div class=\"grades-table-scroll\" role=\"region\" aria-label=\"When is M25 specified for construction?\" tabindex=\"0\"><table class=\"guide-table\"><thead><tr><th scope=\"col\"><strong>Grade</strong></th><th scope=\"col\"><strong>Characteristic compressive strength at 28 days</strong></th></tr></thead><tbody><tr><td>M20</td><td>20 MPa</td></tr><tr><td>M25</td><td>25 MPa</td></tr><tr><td>M30</td><td>30 MPa</td></tr></tbody></table></div>",
+    "<p>These values let you compare the concrete grades. For ordering, follow the specified grade for the element and refer any proposed substitution to the structural engineer. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=29\">IS 456, Table 2</a></p>",
+    "<h2>Which ARS Steel products fit an M25 RCC project?</h2>",
+    "<p><strong>M25 and Fe 550D describe different materials.</strong> M25 refers to concrete compressive strength. In Fe 550D, <strong>550</strong> refers to the steel grade’s minimum yield stress or 0.2% proof stress in N/mm². The <strong>D</strong> designation carries enhanced minimum elongation requirements compared with the corresponding grade without D. The structural drawings specify the concrete and reinforcement for each element. <a href=\"https://law.resource.org/pub/in/bis/S03/is.1786.2008.pdf\">IS 1786, reinforcement grades and mechanical properties</a></p>",
+    "<div class=\"grades-table-scroll\" role=\"region\" aria-label=\"Which ARS Steel products fit an M25 RCC project?\" tabindex=\"0\"><table class=\"guide-table\"><thead><tr><th scope=\"col\"><strong>ARS product</strong></th><th scope=\"col\"><strong>When to consider it</strong></th></tr></thead><tbody><tr><td><a href=\"/product-550d\">ARS Fe 550D TMT bars</a></td><td>Where the structural drawings specify Fe 550D reinforcement. Match the bar diameters, quantities and lengths to the approved bar schedule.</td></tr><tr><td><a href=\"/product-crs-550d\">ARS CRS Fe 550D TMT bars</a></td><td>Where the project specifies corrosion-resistant Fe 550D reinforcement. Follow the specified concrete cover and other durability requirements for the exposure conditions.</td></tr><tr><td><a href=\"/ars-binders\">ARS Binders — factory-made TMT stirrups</a></td><td>Where the approved reinforcement details call for stirrups that match the product. Verify the steel grade, diameter, shape, dimensions and hook details against the drawing. Install them at the specified spacing.</td></tr></tbody></table></div>",
+    "<p>For example, if a beam drawing calls for <strong>M25 concrete, Fe 550D main bars and separate stirrup details</strong>, order the concrete against its approved mix reference. Use the bar schedule to select the main bars and confirm the stirrup details separately before ordering binders.</p>",
+    "<h2>What should you check when the concrete arrives?</h2>",
+    "<ol>",
+    "<li><strong>Match the delivery to the order.</strong> Check the ready-mix delivery ticket for the grade or mix description, quantity, target workability and loading time. Match the delivery to the approved mix reference used on your project. <a href=\"https://law.resource.org/pub/in/bis/S03/is.4926.2003.pdf\">IS 4926, ready-mix delivery ticket information</a></li>",
+    "<li><strong>Check fresh concrete and record the samples.</strong> A slump test indicates the consistency of fresh concrete. Compressive strength is assessed separately using the specified cube tests and acceptance criteria. Record which pour the samples represent. <a href=\"https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf#page=11\">BIS overview of concrete testing</a></li>",
+    "<li><strong>Follow the curing plan.</strong> Confirm who will start curing and maintain it for the specified duration. Curing helps maintain the moisture and temperature needed for the concrete to develop strength and durability. <a href=\"https://www.nrmca.org/wp-content/uploads/2021/01/11pr.pdf\">NRMCA guidance on curing concrete</a></li>",
+    "</ol>"
+  ],
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "question": "How many cement bags are needed for 1 m³ of M25 concrete?",
+        "answerHtml": "Read the cement quantity in <strong>kg/m³</strong> on the approved mix sheet and divide it by the actual bag weight. If you round up for purchasing, weigh the specified cement mass when batching."
+      },
+      {
+        "question": "Does M25 concrete require Fe 550D TMT bars?",
+        "answerHtml": "Use the reinforcement grade specified in the structural drawings. If they call for Fe 550D, order that grade in the listed bar sizes. Refer any change of grade or bar size to the structural engineer for approval."
+      },
+      {
+        "question": "Can I use the same M25 mix if the sand source changes?",
+        "answerHtml": "Ask the supplier or mix designer to review the change. Sand from a different source can have different particle sizes, absorption and moisture. These can affect the mix proportions and workability."
+      }
+    ]
+  }
+}

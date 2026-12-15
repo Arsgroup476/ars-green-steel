@@ -1,0 +1,57 @@
+{
+  "slug": "m30-concrete-ratio.html",
+  "title": "M30 Concrete Ratio: Mix Design and Strength Calculation",
+  "metaTitle": "M30 Concrete Ratio: Mix Design & Strength | ARS Steel",
+  "metaDescription": "Learn what M30 concrete means, how to calculate its target mean strength, and what to check in trial mixes before approving the mix for a pour.",
+  "heroSummary": "M30 specifies a characteristic compressive strength of 30 MPa at 28 days. The approved design mix sets the material quantities. Trial mixes help verify strength and workability before production.",
+  "category": "Construction knowledge",
+  "readTime": "5 min read",
+  "image": "/ars-assets/blog/december-2026/m30-concrete-ratio-desktop.webp",
+  "mobileImage": "/ars-assets/blog/december-2026/m30-concrete-ratio-mobile.webp",
+  "heroPosition": "80% center",
+  "imageAlt": "Concrete test cubes on a workbench and a fourth cube between the plates of a compression testing machine",
+  "content": [
+    "<p>The <strong>M30 concrete ratio comes from an approved design mix</strong>. The grade specifies a <strong>characteristic compressive strength of 30 MPa at 28 days</strong>, based on a standard 150 mm cube. The mix design sets the quantities of cementitious materials, water, fine aggregate, coarse aggregate and any admixtures used for the project. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf\">IS 456, Table 2 and Section 9</a></p>",
+    "<h2>How are M30 mix proportions decided?</h2>",
+    "<p>M30 uses a design mix. The designer starts with the required strength, the exposure conditions, and how the concrete will be placed. The choice of cement, aggregate size and grading, and any admixtures affects the proportions. For example, concrete that needs to flow around closely spaced reinforcement may have different placement requirements from concrete for an open footing.</p>",
+    "<p>The resulting mix sheet gives the quantities for the approved materials. For an overview of nominal proportions and design mixes across grades, read our <a href=\"/blog/concrete-mixing-ratio.html\">guide to concrete mix ratios</a>. <a href=\"https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf#page=9\">BIS guidance on concrete mix proportioning</a></p>",
+    "<h2>How do you calculate the target mean strength for M30?</h2>",
+    "<p>Concrete strength varies between batches. The mix designer therefore works with a <strong>target mean strength</strong> above the characteristic strength. Under the IS 10262:2019 method, the designer calculates two values and uses the higher one.</p>",
+    "<p>In this example, the characteristic strength is <strong>30 MPa</strong>. The initial standard deviation is assumed to be <strong>5 MPa</strong>, the value for M30 under good site control when sufficient production test data are unavailable. The grade factor <strong>X</strong> is <strong>6.5 MPa</strong>.</p>",
+    "<div class=\"grades-table-scroll\" role=\"region\" aria-label=\"How do you calculate the target mean strength for M30?\" tabindex=\"0\"><table class=\"guide-table\"><thead><tr><th scope=\"col\"><strong>Calculation</strong></th><th scope=\"col\"><strong>Result</strong></th></tr></thead><tbody><tr><td>Characteristic strength + 1.65 × standard deviation</td><td>30 + (1.65 × 5) = <strong>38.25 MPa</strong></td></tr><tr><td>Characteristic strength + grade factor X</td><td>30 + 6.5 = <strong>36.5 MPa</strong></td></tr></tbody></table></div>",
+    "<p>The higher value, <strong>38.25 MPa</strong>, is the target mean strength for these assumptions. The mix designer uses the applicable standard deviation for the project, based on production results when sufficient data are available. <a href=\"https://iricen.gov.in/iricen/books_jquery/Concrete%20Technology10-03-2025.pdf#page=78\">Indian Railways IRICEN Concrete Technology handbook, pp. 64–65</a></p>",
+    "<p>Keep three figures and decisions separate. <strong>30 MPa</strong> defines the concrete grade. <strong>38.25 MPa</strong> is the design target in this example. To accept concrete supplied to the project, the site team evaluates production test results under the specified sampling and acceptance rules. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=42\">IS 456, sampling and acceptance criteria</a></p>",
+    "<h2>What happens during an M30 trial mix?</h2>",
+    "<ol>",
+    "<li><strong>Start with the proposed materials.</strong> The mix designer records the cementitious materials, aggregates and any admixtures, then calculates initial quantities against the project requirements.</li>",
+    "<li><strong>Check the fresh concrete.</strong> A trial batch shows how the proposed mix behaves. A slump test measures consistency, and the team checks the result against the specified workability for placement.</li>",
+    "<li><strong>Check strength and adjust the mix.</strong> The team prepares and tests specimens. If the trial results call for an adjustment, the mix designer revises the proportions and verifies the revised mix.</li>",
+    "<li><strong>Record the approved mix.</strong> The final record should identify the material sources, quantities per cubic metre and supporting test results. The production team uses that record for batching.</li>",
+    "</ol>",
+    "<p><a href=\"https://iricen.gov.in/iricen/books_jquery/Concrete%20Technology10-03-2025.pdf#page=87\">IRICEN guidance on trial mixes</a> · <a href=\"https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf#page=11\">BIS overview of fresh and hardened concrete tests</a></p>",
+    "<h2>What if materials or site conditions change?</h2>",
+    "<p>A wet stockpile and a new aggregate supplier call for different checks. Moisture correction accounts for water carried into the batch by the existing materials. A material substitution can change the performance of the approved mix and calls for review and testing.</p>",
+    "<div class=\"grades-table-scroll\" role=\"region\" aria-label=\"What if materials or site conditions change?\" tabindex=\"0\"><table class=\"guide-table\"><thead><tr><th scope=\"col\"><strong>What changed</strong></th><th scope=\"col\"><strong>What to check</strong></th></tr></thead><tbody><tr><td>Rain increased the moisture in the sand or stone</td><td>Measure the moisture and correct both the aggregate batch weights and the water added at the mixer.</td></tr><tr><td>The supplier changed the sand source, cement type or admixture</td><td>Ask the mix designer to review the substitution and verify the revised mix before use.</td></tr><tr><td>The concrete is harder to place than expected</td><td>Check the specified workability with the site engineer or supplier. Use the approved adjustment procedure and record any change to the batch.</td></tr></tbody></table></div>",
+    "<p>After placement, follow the specified <a href=\"/blog/types-of-curing-methods-in-concrete-construction.html\">concrete curing methods</a> and duration for the project. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=37\">IS 456, batching and material substitutions</a> · <a href=\"https://www.nrmca.org/wp-content/uploads/2021/01/26pr.pdf\">NRMCA guidance on jobsite water additions</a></p>",
+    "<h2>Where is M30 used, and how does reinforcement fit in?</h2>",
+    "<p>M30 can be specified for reinforced concrete beams, slabs, columns or foundations. Check the grade for the particular element on the approved drawings. The engineer selects it based on the design and exposure requirements.</p>",
+    "<p>Use the reinforcement schedule to confirm the steel grade, bar diameters, spacing and cover. Where the drawings specify <strong>Fe 550D reinforcement</strong>, see <a href=\"/product-550d\">ARS Fe 550D TMT bars</a> for product details. The ARS guide to <a href=\"/blog/how-to-choose-the-right-tmt-bar-grade\">choosing the right TMT bar grade</a> explains how to read the steel specification before ordering.</p>"
+  ],
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "question": "How much cement is needed for 1 m³ of M30 concrete?",
+        "answerHtml": "Read the cement quantity in <strong>kg/m³</strong> on the approved mix sheet. That figure gives the cement mass for 1 m³ of that mix. If the sheet lists other cementitious materials separately, use their listed quantities as separate inputs."
+      },
+      {
+        "question": "What is the water–cement ratio for M30?",
+        "answerHtml": "Use the approved free water–cement or water–binder ratio for the project. The mix designer checks the ratio against strength and durability requirements. The batching team accounts for the moisture in the aggregates when determining how much water to add."
+      },
+      {
+        "question": "What is the difference between M25 and M30?",
+        "answerHtml": "M25 specifies <strong>25 MPa</strong> characteristic compressive strength at 28 days, and M30 specifies <strong>30 MPa</strong>. Both use design mixes. Follow the grade shown for the structural element and refer any proposed change to the engineer."
+      }
+    ]
+  }
+}

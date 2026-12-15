@@ -19,9 +19,15 @@ export type EditorialBlogPost = {
   readTime: string;
   guideLabel: string;
   guideHeadingIds?: string[];
+  guideFromH2?: boolean;
+  heroSummary?: string;
+  quickTakeaway?: string;
+  faqs?: { question: string; answerHtml: string }[];
   publishedAt?: string;
+  modifiedAt?: string;
   image: string;
   mobileImage: string;
+  heroPosition?: string;
   imageAlt: string;
   bodyHtml: string;
 };

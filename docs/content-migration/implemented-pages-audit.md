@@ -1,5 +1,11 @@
 # Implemented-page evidence audit
 
+## December 2026 blog guides
+
+[Review and rollout checks](./december-2026-blog-import.md) cover the approved TMT full form and concrete mixing ratio rewrites and new M20, M25 and M30 articles. The source archive, existing URL histories, cross-links, responsive tables, FAQ text, metadata and release boundaries were checked locally. Production sign-off is pending.
+
+## Earlier migration evidence
+
 **Method.** Compared the complete supplied DOCX text with the route implementation, its shared components, `legacy-pages.json` where applicable, the global header/footer, literal assets in `public/`, and local metadata declarations. Content parity is a section-coverage estimate, not a word-count match. The live mobile pass is **not verified**: browser access to the testing deployment was blocked by enterprise policy. Code has responsive Tailwind breakpoints, but physical-device/production validation remains required.
 
 **Shared evidence.** All reviewed routes use `SiteHeader`; all except the home and audience-guide routes visibly import `SiteFooter`. Header/footer links are defined in `src/components/site-header.tsx` and `src/components/site-footer.tsx`. Root metadata is in `src/app/layout.tsx`; the reviewed page files define titles/descriptions but no page-level canonical, Open Graph, or Twitter overrides. The testing environment previously returned `index, follow` on the home page, so page SEO cannot be signed off. The header/footer and page links must be regression-tested after the global route check is corrected.
