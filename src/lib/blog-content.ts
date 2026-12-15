@@ -1,7 +1,7 @@
 import type { LegacyPage } from "@/lib/legacy-content";
 import { getLegacyBlogPages } from "@/lib/legacy-content";
 import { getBlogMigrationEntry } from "@/lib/blog-migration";
-import { editorialBlogPosts } from "@/lib/editorial-blog";
+import { editorialBlogPosts, type EditorialBlogPost } from "@/lib/editorial-blog";
 
 export const blogCategories = [
   "All topics",
@@ -186,8 +186,19 @@ function getReadTime(page: LegacyPage) {
   return `${match?.[1] ?? "4"} min read`;
 }
 
-export function getBlogArchiveArticles(): BlogArchiveArticle[] {
+export function formatBlogDate(date: string) {
+  return new Date(date).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function getBlogArchiveArticles(releases: EditorialBlogPost[] = []): BlogArchiveArticle[] {
+  const replaced = new Set(releases.map((post) => `/blog/${post.slug}`));
   const migratedArticles = getLegacyBlogPages()
+    .filter((page) => !replaced.has(page.path))
     .map((page) => {
       const category = getCategory(page);
       const date = getDate(page);
@@ -209,27 +220,22 @@ export function getBlogArchiveArticles(): BlogArchiveArticle[] {
     })
     .sort((a, b) => b.dateValue - a.dateValue || a.title.localeCompare(b.title));
 
-  const editorialArticles: BlogArchiveArticle[] = editorialBlogPosts.map((post) => ({
+  return [...releases.map(toEditorialArticle), ...editorialBlogPosts.map(toEditorialArticle), ...migratedArticles];
+}
+
+export function toEditorialArticle(post: EditorialBlogPost): BlogArchiveArticle {
+  return {
     slug: post.slug,
     href: `/blog/${post.slug}`,
     title: post.title,
     excerpt: post.metaDescription,
     category: post.category,
-    dateLabel: post.publishedAt
-      ? new Date(`${post.publishedAt}T00:00:00Z`).toLocaleDateString("en-IN", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-          timeZone: "UTC",
-        })
-      : null,
+    dateLabel: post.publishedAt ? formatBlogDate(post.publishedAt) : null,
     dateValue: post.publishedAt ? Date.parse(`${post.publishedAt}T00:00:00Z`) : 0,
     readTime: post.readTime,
     image: post.image,
     imageAlt: post.imageAlt,
-  }));
-
-  return [...editorialArticles, ...migratedArticles];
+  };
 }
 
 export function getBlogArchiveArticle(slug: string) {

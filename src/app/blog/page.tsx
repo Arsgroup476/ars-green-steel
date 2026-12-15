@@ -7,6 +7,7 @@ import { ContactCta } from "@/components/contact-cta";
 import { SectionKicker } from "@/components/section-kicker";
 import { SiteHeader } from "@/components/site-header";
 import { getBlogArchiveArticles, type BlogArchiveArticle } from "@/lib/blog-content";
+import { getBlogPublication } from "@/lib/blog-publication";
 import { defaultSocialImage, getSeoMetadata, isIndexingEnabled, toProductionUrl } from "@/lib/site-metadata";
 
 const seo = getSeoMetadata("/blog.html");
@@ -69,8 +70,9 @@ const featuredSlugs = [
   "factors-affecting-tmt-bar-price",
 ];
 
-export default function BlogPage() {
-  const articles = getBlogArchiveArticles();
+export default async function BlogPage() {
+  const { posts } = await getBlogPublication();
+  const articles = getBlogArchiveArticles(posts);
   const featuredArticles = featuredSlugs
     .map((slug) => articles.find((article) => article.slug === slug))
     .filter((article): article is BlogArchiveArticle => Boolean(article));

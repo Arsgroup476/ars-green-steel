@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Five December blog posts in staging, 15 December 2026
+
+The [December blog release plan](docs/content-migration/december-2026-blog-import.md) covers two revisions and three new guides. Vercel previews show all five. Production approval is pending. Before merging to ARS, align `launchDay` in `src/lib/blog-publication.ts` with the actual release date in India and recheck the calendar.
+
 ## Dealer Locator restoration for staging, 14 December 2026
 
 The [restoration review](docs/content-migration/implemented-pages-audit.md#dealer-locator-restoration) covers the directory, navigation, city FAQs and metadata. This branch restores the pre-pause implementation at `/our-network` and removes the temporary switch. The 12 December switch instructions apply only to the earlier release. All 1,566 source records remain unchanged. Review the Vercel preview before approving any production release. Production still uses the sales assistance page.

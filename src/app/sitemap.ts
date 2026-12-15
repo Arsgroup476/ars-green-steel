@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getBlogMigrationRegistry } from "@/lib/blog-migration";
+import { getBlogPublication } from "@/lib/blog-publication";
 import { editorialBlogPosts } from "@/lib/editorial-blog";
 import { getLegacyTopLevelPages } from "@/lib/legacy-content";
 import { productionDomain } from "@/lib/site-metadata";
@@ -55,8 +56,12 @@ const staticRoutes = [
 // be advertised to search engines in the sitemap.
 const excludedRoutes = new Set(["/blog.html"]);
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seen = new Set<string>();
+  const { posts, interim } = await getBlogPublication();
+  const articles = [...posts, ...editorialBlogPosts];
 
   const approvedBlogRoutes = getBlogMigrationRegistry()
     .filter((entry) => entry.migrationStatus === "Migrated — approved")
@@ -67,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cityServiceAreaPaths,
     ...getLegacyTopLevelPages().map((page) => page.path),
     ...approvedBlogRoutes,
-    ...editorialBlogPosts.map((post) => `/blog/${post.slug}`),
+    ...articles.map((post) => `/blog/${post.slug}`),
   ]
     .filter((route) => {
       const normalized = route || "/";
@@ -77,12 +82,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return true;
     })
     .map((route) => {
-      const publishedAt = editorialBlogPosts.find((post) => route === `/blog/${post.slug}`)?.publishedAt;
+      const post = articles.find((item) => route === `/blog/${item.slug}`);
+      const lastModified = interim && route === `/blog/${interim.slug}`
+        ? interim.modifiedAt
+        : post?.modifiedAt ?? post?.publishedAt;
       return {
         url: `${productionDomain}${route === "/" ? "" : route}`,
         changeFrequency: route.includes("/blog/") ? "monthly" as const : "weekly" as const,
         priority: route === "/" ? 1 : route.includes("/blog/") ? 0.55 : 0.75,
-        ...(publishedAt ? { lastModified: publishedAt } : {}),
+        ...(lastModified ? { lastModified } : {}),
       };
     });
 }

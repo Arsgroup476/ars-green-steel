@@ -1,0 +1,59 @@
+{
+  "slug": "m20-concrete-ratio.html",
+  "title": "M20 Concrete Ratio: Mix Proportions, Strength and Quantity",
+  "metaTitle": "M20 Concrete Ratio: Mix, Strength & Quantity | ARS Steel",
+  "metaDescription": "Learn what the M20 concrete ratio of 1:1.5:3 means, how M20 strength is specified, and how to estimate a 1 m³ pour from an approved mix sheet.",
+  "heroSummary": "M20 concrete has a characteristic compressive strength of 20 MPa at 28 days. The familiar 1:1.5:3 ratio is a nominal volume reference. Use the approved mix sheet for actual material and water quantities.",
+  "category": "Construction knowledge",
+  "readTime": "6 min read",
+  "image": "/ars-assets/blog/december-2026/m20-concrete-ratio-desktop.webp",
+  "mobileImage": "/ars-assets/blog/december-2026/m20-concrete-ratio-mobile.webp",
+  "imageAlt": "Cement, sand and coarse aggregate beside a mixer and a sample of fresh concrete",
+  "content": [
+    "<p>The commonly quoted <strong>M20 concrete ratio is 1:1.5:3 by volume</strong>. Read it as one part cement, one and a half parts fine aggregate such as sand, and three parts coarse aggregate such as crushed stone. This is a conventional nominal proportion. The approved mix specifies how much water to use and how to measure the materials for the job. <a href=\"https://www.vssut.ac.in/lecture_notes/lecture1640072907.pdf#page=62\">VSSUT concrete materials notes</a></p>",
+    "<h2>What does M20 mean in concrete?</h2>",
+    "<p>The <strong>M</strong> stands for mix. The <strong>20</strong> refers to a specified characteristic compressive strength of <strong>20 megapascals (MPa)</strong>, equivalent to <strong>20 N/mm²</strong>, for a 150 mm concrete cube at 28 days. That number identifies the grade. An approved mix design sets the material quantities and targets a higher average strength to account for variation between batches. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf\">IS 456, Table 2 and Section 9</a></p>",
+    "<p>A volume ratio uses the same unit for each ingredient. If you are reading a 1:1.5:3 proportion, a “part” represents the same volume each time. A batch sheet in kilograms uses mass. Check which basis the specification uses before converting any quantities.</p>",
+    "<h2>When can you use the 1:1.5:3 ratio?</h2>",
+    "<p>IS 456 prefers a <strong>design mix</strong>. It allows a <strong>nominal mix</strong> for M20 or lower when design mix cannot be used and the engineer in charge permits it. Where nominal mixing is permitted, follow the specified material quantities and batching controls. The nominal mix table in IS 456 sets aggregate quantities by mass. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=35\">IS 456, Sections 9.1 and 9.3</a></p>",
+    "<p>An M20 design mix uses the actual cement, aggregates and other materials intended for the job. The proportions are selected for strength, durability and workability, which is how easily fresh concrete can be placed and compacted. Two approved M20 mixes can therefore have different quantities per cubic metre. For the wider comparison, see the ARS <a href=\"/blog/concrete-mixing-ratio.html\">guide to concrete mix ratios</a>. <a href=\"https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf#page=9\">BIS guidance on concrete mix proportioning</a></p>",
+    "<h2>How much material do you need for 1 m³ of M20 concrete?</h2>",
+    "<p><strong>First, calculate the volume of concrete the pour requires.</strong> For an illustrative rectangular pour measuring 2 m by 2 m by 250 mm, convert 250 mm to 0.25 m.</p>",
+    "<p><strong>2 m × 2 m × 0.25 m = 1.00 m³ of concrete</strong></p>",
+    "<p>Use the dimensions on the approved drawing for your own estimate. This calculation gives the geometric volume. Confirm the final order quantity with the site team, including any agreed allowance.</p>",
+    "<p><strong>Next, read the approved mix sheet.</strong> If the mix sheet lists quantities per cubic metre, use those figures directly for 1 m³. For another volume, multiply each per-cubic-metre figure by the volume you need.</p>",
+    "<div class=\"grades-table-scroll\" role=\"region\" aria-label=\"How much material do you need for 1 m³ of M20 concrete?\" tabindex=\"0\"><table class=\"guide-table\"><thead><tr><th scope=\"col\"><strong>What you need to estimate</strong></th><th scope=\"col\"><strong>How to calculate it</strong></th></tr></thead><tbody><tr><td>Cement mass</td><td>Approved cement quantity in kg/m³ × concrete volume in m³</td></tr><tr><td>Cement bag equivalents</td><td>Total cement mass ÷ actual mass per bag</td></tr><tr><td>Fine and coarse aggregate</td><td>Multiply each approved quantity in kg/m³ by the concrete volume, then apply the site’s batching corrections</td></tr><tr><td>Water to add at batching</td><td>Follow the approved mix and account for aggregate moisture</td></tr></tbody></table></div>",
+    "<p>For example, <strong>if an approved sheet lists 320 kg of cement per m³</strong>, a 1 m³ pour requires 320 kg. With 50 kg bags, that is <strong>6.4 bag equivalents</strong>. If purchasing only whole bags for that pour, buy seven and measure the specified 320 kg. The 320 kg figure illustrates how to read the sheet. The actual cement content comes from your approved mix.</p>",
+    "<p>If you are ordering ready-mix concrete, give the supplier the concrete grade, volume, placement method and workability requirements from the project specification. For site batching, use the approved material quantities and measurement method.</p>",
+    "<h2>How much water should you add to M20 concrete?</h2>",
+    "<p>The <strong>water–cement ratio</strong> is the mass of free mixing water divided by the mass of cement. The permitted value comes from the approved mix and project requirements. The three numbers in 1:1.5:3 describe the solid ingredients.</p>",
+    "<p>Aggregate moisture affects how much water must be added. For example, wet sand can bring surface water into a batch. If the crew adds the same amount of water as it would with drier sand, the total mixing water can exceed the approved amount. Adjust the water and aggregate batch quantities using the site’s moisture measurements. If concrete is difficult to place, ask the site engineer or supplier to check it before adjusting the mix. Excess mixing water can reduce strength and durability. <a href=\"https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf#page=37\">IS 456, Section 10</a> · <a href=\"https://www.nrmca.org/wp-content/uploads/2021/01/26pr.pdf\">NRMCA guidance on water added at the jobsite</a></p>",
+    "<h2>Can you use M20 for a slab, beam or footing?</h2>",
+    "<p>Use M20 wherever the approved structural drawings and specifications call for it. Check the grade against the particular element you are pouring. A footing in contact with soil and an internal slab may have different exposure and design requirements, even on the same project.</p>",
+    "<p>For reinforced concrete, check the bar grade, sizes and detailing on the drawings separately. The M20 designation describes the concrete strength. The reinforcement schedule tells you which steel to order. See the <a href=\"/blog/difference-between-pcc-and-rcc.html\">difference between PCC and RCC</a> and the ARS guide to <a href=\"/blog/how-to-choose-the-right-tmt-bar-grade\">choosing a TMT bar grade</a>.</p>",
+    "<h2>How do you check M20 concrete on site?</h2>",
+    "<ul>",
+    "<li><strong>Before the pour</strong>, confirm the specified grade, approved mix and workability requirements with the site team.</li>",
+    "<li><strong>During the pour</strong>, use the required fresh concrete checks. A slump test indicates the consistency of fresh concrete. Compressive strength is checked separately through the specified sampling and cube tests. <a href=\"https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf#page=11\">BIS overview of concrete testing</a></li>",
+    "<li><strong>After placement</strong>, follow the specified curing method and duration. Curing helps maintain the moisture and temperature concrete needs as it gains strength. Review common <a href=\"/blog/types-of-curing-methods-in-concrete-construction.html\">concrete curing methods</a>. <a href=\"https://www.nrmca.org/wp-content/uploads/2021/01/11pr.pdf\">NRMCA guidance on curing concrete</a></li>",
+    "</ul>",
+    "<p>Review the cube results against the project’s acceptance criteria. The 28-day strength designation describes the grade, while decisions about removing supports or loading the element depend on the project requirements and the engineer’s assessment.</p>"
+  ],
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "question": "Is M20 stronger than M15?",
+        "answerHtml": "M20 specifies a higher characteristic compressive strength at 28 days: 20 MPa compared with 15 MPa for M15. Use the grade specified for the element."
+      },
+      {
+        "question": "Is M20 the same as M25?",
+        "answerHtml": "M20 and M25 are different grades. Their characteristic compressive strengths at 28 days are 20 MPa and 25 MPa, respectively. M25 requires a design mix. Refer any proposed substitution to the structural engineer."
+      },
+      {
+        "question": "Can I use the same mix sheet if the sand source changes?",
+        "answerHtml": "Ask the site engineer or mix supplier to review the change. Sand from another source can differ in grading and moisture, which can affect how much water the mix needs and how it behaves during placement."
+      }
+    ]
+  }
+}

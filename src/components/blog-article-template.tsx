@@ -21,7 +21,7 @@ import {
   tmtSteelBarWeightFaqs,
   tmtSteelBarWeightHeadings,
 } from "@/components/tmt-steel-bar-weight-guide";
-import { getBlogArchiveArticles, type BlogArchiveArticle } from "@/lib/blog-content";
+import { formatBlogDate, getBlogArchiveArticles, type BlogArchiveArticle } from "@/lib/blog-content";
 import { getBlogMigrationEntry } from "@/lib/blog-migration";
 import type { EditorialBlogPost } from "@/lib/editorial-blog";
 import type { LegacyPage } from "@/lib/legacy-content";
@@ -180,7 +180,7 @@ function decodeHeadingText(value: string) {
     .trim();
 }
 
-function prepareArticleHtml(html: string) {
+function prepareArticleHtml(html: string, guideFromH2 = false) {
   const headings: ArticleHeading[] = [];
   const idCounts = new Map<string, number>();
   const headingPattern = /<h([23])([^>]*)>([\s\S]*?)<\/h\1>/gi;
@@ -196,7 +196,9 @@ function prepareArticleHtml(html: string) {
     const attributesWithoutId = attributes.replace(/\s+id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
 
     idCounts.set(baseId, occurrence);
-    headings.push({ id, title: sentenceCaseTitle(title) });
+    if (!guideFromH2 || level === "2") {
+      headings.push({ id, title: guideFromH2 ? title : sentenceCaseTitle(title) });
+    }
 
     return `<h${level}${attributesWithoutId} id="${id}">${content}</h${level}>`;
   });
@@ -246,10 +248,12 @@ export function BlogArticleTemplate({
   page,
   article,
   editorialPost,
+  interim,
 }: {
   page?: LegacyPage;
   article: BlogArchiveArticle;
   editorialPost?: EditorialBlogPost;
+  interim?: { bodyHtml: string; modifiedAt?: string };
 }) {
   const sections = page ? getArticleSections(page) : [];
   const relatedArticles = getRelatedArticles(article);
@@ -262,15 +266,16 @@ export function BlogArticleTemplate({
   const fallbackSections = sections.length
     ? sections
     : [{ id: "overview", title: "Overview", body: article.excerpt }];
-  const articleHtml = editorialPost?.bodyHtml || registryEntry?.fullContentHtml;
+  const articleHtml = editorialPost?.bodyHtml || interim?.bodyHtml || registryEntry?.fullContentHtml;
+  const modifiedAt = editorialPost?.modifiedAt ?? interim?.modifiedAt;
   const preparedArticle = articleHtml
-    ? prepareArticleHtml(articleHtml)
+    ? prepareArticleHtml(articleHtml, editorialPost?.guideFromH2)
     : null;
   const isTmtSteelBarWeightGuide = article.href === "/blog/tmt-steel-bar-weight.html";
   const articleHeadings = preparedArticle?.headings ?? fallbackSections;
   const visibleArticleHeadings = isTmtSteelBarWeightGuide
     ? tmtSteelBarWeightHeadings
-    : editorialPost
+    : editorialPost && !editorialPost.guideFromH2
       ? editorialPost.guideHeadingIds?.length
         ? articleHeadings.filter((heading) => editorialPost.guideHeadingIds?.includes(heading.id))
         : articleHeadings.filter((heading) => /^(?:[1-9]|10)\.\s/.test(heading.title)).slice(0, 10)
@@ -303,6 +308,7 @@ export function BlogArticleTemplate({
     url: articleUrl,
     datePublished: editorialPost?.publishedAt || registryEntry?.publishDate?.slice(0, 10) || article.dateLabel || undefined,
     dateModified:
+      modifiedAt ||
       editorialPost?.publishedAt ||
       registryEntry?.modifiedDate?.slice(0, 10) ||
       registryEntry?.publishDate?.slice(0, 10) ||
@@ -310,11 +316,17 @@ export function BlogArticleTemplate({
       undefined,
   };
   const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
-  const faqJsonLdString = isTmtSteelBarWeightGuide
+  const faqs = isTmtSteelBarWeightGuide
+    ? tmtSteelBarWeightFaqs
+    : editorialPost?.faqs?.map(({ question, answerHtml }) => ({
+        question,
+        answer: decodeHeadingText(answerHtml.replace(/<[^>]*>/g, "")),
+      }));
+  const faqJsonLdString = faqs?.length
     ? JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: tmtSteelBarWeightFaqs.map((item) => ({
+        mainEntity: faqs.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {
@@ -339,11 +351,12 @@ export function BlogArticleTemplate({
         />
       ) : null}
 
-      <section className="ars-page-hero min-h-[560px] md:min-h-[600px] lg:h-[680px] lg:min-h-[680px] lg:max-h-[680px] relative overflow-hidden bg-bg-dark text-white">
+      <section className={`ars-page-hero min-h-[560px] md:min-h-[600px] lg:h-[680px] lg:min-h-[680px] lg:max-h-[680px] relative overflow-hidden bg-bg-dark text-white${editorialPost?.heroSummary ? " blog-guide-hero" : ""}`}>
         <ResponsiveHeroImage
           desktopSrc={articleImage}
           mobileSrc={editorialPost?.mobileImage || getBlogHeroMobileSrc(article.slug)}
           alt={articleImageAlt}
+          style={editorialPost?.heroPosition ? { objectPosition: editorialPost.heroPosition } : undefined}
           className="object-cover opacity-85"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,13,30,0.66)_0%,rgba(6,13,30,0.48)_48%,rgba(6,13,30,0.18)_100%)]" />
@@ -361,13 +374,13 @@ export function BlogArticleTemplate({
                   <TopicIcon size={15} aria-hidden="true" />
                   {article.category}
                 </span>
-                <ArticleMeta article={article} light />
+                <ArticleMeta article={article} light modifiedAt={modifiedAt !== editorialPost?.publishedAt ? modifiedAt : undefined} />
               </div>
               <h1 className={`mt-6 max-w-5xl font-display text-[clamp(2.65rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-normal text-white${editorialPost ? " blog-editorial-title" : ""}`}>
                 {articleTitle}
               </h1>
               <p className="mt-6 max-w-3xl text-base leading-8 text-white/74 md:text-lg">
-                {article.excerpt}
+                {editorialPost?.heroSummary ?? article.excerpt}
               </p>
             </div>
 
@@ -454,7 +467,7 @@ export function BlogArticleTemplate({
                 </span>
                 <div>
                   <p className="font-display text-xl font-bold text-ink-900">Quick takeaway</p>
-                  <p className="mt-2 text-base leading-7 text-steel-700">{article.excerpt}</p>
+                  <p className="mt-2 text-base leading-7 text-steel-700">{editorialPost?.quickTakeaway ?? editorialPost?.heroSummary ?? article.excerpt}</p>
                 </div>
               </div>
             </div>
@@ -462,7 +475,10 @@ export function BlogArticleTemplate({
             {isTmtSteelBarWeightGuide ? (
               <TmtSteelBarWeightGuide />
             ) : preparedArticle ? (
-              <div className="blog-source-content" dangerouslySetInnerHTML={{ __html: preparedArticle.contentHtml }} />
+              <div
+                className={editorialPost?.guideFromH2 ? "blog-source-content blog-guide-content" : "blog-source-content"}
+                dangerouslySetInnerHTML={{ __html: preparedArticle.contentHtml }}
+              />
             ) : fallbackSections.map((section, index) => (
               <section
                 key={section.id}
@@ -540,9 +556,11 @@ export function BlogArticleTemplate({
 
 function ArticleMeta({
   article,
+  modifiedAt,
   light = false,
 }: {
   article: BlogArchiveArticle;
+  modifiedAt?: string;
   light?: boolean;
 }) {
   const textColor = light ? "text-white/64" : "text-grey-600";
@@ -564,7 +582,7 @@ function ArticleMeta({
       </span>
       <span className="inline-flex items-center gap-1.5">
         <Clock3 size={14} aria-hidden="true" />
-        Updated for ARS readers
+        {modifiedAt ? <time dateTime={modifiedAt}>Updated {formatBlogDate(modifiedAt)}</time> : "Updated for ARS readers"}
       </span>
     </div>
   );
