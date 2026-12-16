@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { EnquiryPhoneInput, MarketingConsent } from "@/components/enquiry-contact-fields";
+import { readEnquiryContact } from "@/lib/enquiry-contact";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Phone } from "lucide-react";
 import { FormEvent, useState } from "react";
@@ -49,9 +51,7 @@ export function SteelTestingEnquiryForm() {
     const form = event.currentTarget;
     const data = new FormData(form);
     const fullName = String(data.get("fullName") ?? "").trim();
-    const phoneInput = String(data.get("phone") ?? "");
-    const phoneDigits = phoneInput.replace(/\D/g, "");
-    const localPhone = phoneDigits.startsWith("91") && phoneDigits.length === 12 ? phoneDigits.slice(2) : phoneDigits;
+    const { phone, marketingConsent } = readEnquiryContact(data);
     const projectType = String(data.get("projectType") ?? "");
     const area = String(data.get("area") ?? "").trim();
     const city = String(data.get("city") ?? "").trim();
@@ -61,7 +61,7 @@ export function SteelTestingEnquiryForm() {
 
     if (fullName.length < 2) nextErrors.fullName = "Please enter your full name.";
     else if (fullName.length > 100) nextErrors.fullName = "Full name must be 100 characters or fewer.";
-    if (!/^[6-9]\d{9}$/.test(localPhone)) nextErrors.phone = "Please enter a valid Indian mobile number.";
+    if (!phone) nextErrors.phone = "Please enter a valid Indian mobile number.";
     if (!projectTypes.includes(projectType as (typeof projectTypes)[number])) nextErrors.projectType = "Please select a project type.";
     if (area.length < 2) nextErrors.area = "Please enter the project area.";
     else if (area.length > 120) nextErrors.area = "Project area must be 120 characters or fewer.";
@@ -87,7 +87,7 @@ export function SteelTestingEnquiryForm() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          fullName, phone: phoneInput, projectType, area, city, state, description,
+          fullName, phone, marketingConsent, projectType, area, city, state, description,
           sourcePage: "/steel-testing", website: String(data.get("website") ?? ""), submissionId,
         }),
       });
@@ -129,7 +129,7 @@ export function SteelTestingEnquiryForm() {
       <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="steel-testing-website">Website</label><input id="steel-testing-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="grid gap-5 md:grid-cols-2">
         <label className={labelClass} htmlFor="steel-testing-fullName"><RequiredLabel>Name</RequiredLabel><input id="steel-testing-fullName" name="fullName" autoComplete="name" required maxLength={100} className={`${controlClass} ${errors.fullName ? "border-brand-red" : "border-ink-900/12"}`} aria-invalid={Boolean(errors.fullName)} aria-describedby={describedBy("fullName")} onChange={() => clearFieldError("fullName")} />{errorMessage("fullName")}</label>
-        <label className={labelClass} htmlFor="steel-testing-phone"><RequiredLabel>Phone</RequiredLabel><input id="steel-testing-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="+91 98765 43210" className={`${controlClass} ${errors.phone ? "border-brand-red" : "border-ink-900/12"}`} aria-invalid={Boolean(errors.phone)} aria-describedby={describedBy("phone")} onChange={() => clearFieldError("phone")} />{errorMessage("phone")}</label>
+        <label className={labelClass} htmlFor="steel-testing-phone"><RequiredLabel>Phone</RequiredLabel><EnquiryPhoneInput id="steel-testing-phone" className={`${controlClass} ${errors.phone ? "border-brand-red" : "border-ink-900/12"}`} aria-invalid={Boolean(errors.phone)} aria-describedby={describedBy("phone")} onChange={() => clearFieldError("phone")} />{errorMessage("phone")}</label>
       </div>
       <label className={labelClass} htmlFor="steel-testing-projectType"><RequiredLabel>Project Type</RequiredLabel><select id="steel-testing-projectType" name="projectType" defaultValue="" required className={`${controlClass} ${errors.projectType ? "border-brand-red" : "border-ink-900/12"}`} aria-invalid={Boolean(errors.projectType)} aria-describedby={describedBy("projectType")} onChange={() => clearFieldError("projectType")}><option value="" disabled>Select project type</option>{projectTypes.map((type) => <option key={type} value={type}>{type}</option>)}</select>{errorMessage("projectType")}</label>
       <div className="grid gap-5 md:grid-cols-3">
@@ -139,6 +139,7 @@ export function SteelTestingEnquiryForm() {
       </div>
       <label className={labelClass} htmlFor="steel-testing-description"><RequiredLabel>Description</RequiredLabel><textarea id="steel-testing-description" name="description" required maxLength={1000} className={`focus-ring min-h-36 w-full min-w-0 max-w-full rounded-[6px] border bg-[#f8f9fb] px-4 py-3 text-base font-normal outline-none transition focus:border-brand-blue ${errors.description ? "border-brand-red" : "border-ink-900/12"}`} placeholder="Tell us about the steel testing requirement." aria-invalid={Boolean(errors.description)} aria-describedby={describedBy("description")} onChange={() => clearFieldError("description")} />{errorMessage("description")}</label>
       <p className="text-sm leading-6 text-steel-700">By submitting this form, you agree to be contacted by ARS Green Steel regarding your enquiry. View our <Link href="/privacy-policy" className="focus-ring font-bold text-brand-blue underline decoration-brand-blue/30 underline-offset-4 hover:text-brand-red">Privacy Policy</Link>.</p>
+      <MarketingConsent />
       <button type="submit" disabled={isSubmitting} className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] bg-brand-red px-6 py-3 text-sm font-bold text-white transition hover:bg-[#c90f16] disabled:cursor-wait disabled:opacity-65">{isSubmitting ? "Submitting…" : "Request Testing"}{!isSubmitting && <ArrowRight size={16} aria-hidden="true" />}</button>
       <div aria-live="polite" aria-atomic="true">{status.message && <p className={`text-sm font-semibold leading-6 ${status.tone === "success" ? "text-brand-blue" : "text-brand-red"}`}>{status.message}</p>}</div>
       <a className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] border border-ink-900/12 px-5 text-sm font-bold text-ink-900 transition hover:border-brand-blue hover:text-brand-blue sm:w-fit" href={`tel:${phoneHref}`}><Phone size={17} aria-hidden="true" /> Call {verifiedContactDetails.mobile}</a>

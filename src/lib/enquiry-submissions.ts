@@ -2,11 +2,13 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 import { createPool, type Pool, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
+import { marketingConsentText, normalizeIndianMobile } from "@/lib/enquiry-contact";
 import { enquiryErrorCode, EnquiryWriteRejected } from "@/lib/enquiry-delivery-error";
 import type { MetaDeliveryStatus } from "@/lib/meta-conversions";
 
 export type EnquiryDetails = {
   phone: string;
+  marketingConsent: boolean;
   email?: string;
   sourcePage: string;
   submittedDate: string;
@@ -83,8 +85,13 @@ export function getEnquiryPool() {
   }
 }
 
-function payloadHash(enquiry: EnquiryDetails) {
+function payloadHash(enquiry: EnquiryDetails, legacy = false) {
   const timestampFields = ["submittedDate", "submittedTime", "timezone", "isoTimestamp"];
+  // A retry from an older page must still match the original, pre-consent submission.
+  if (legacy) {
+    timestampFields.push("marketingConsent");
+    enquiry = { ...enquiry, phone: `+91${enquiry.phone}` };
+  }
   const fields = Object.keys(enquiry).filter((key) => !timestampFields.includes(key)).sort();
   return createHash("sha256").update(JSON.stringify(enquiry, fields)).digest("hex");
 }
@@ -150,9 +157,10 @@ export async function deliverEnquiryWithMySql<T extends EnquiryDetails>(
   const { submissionId, formType, enquiry, saveToSalesforce, saveToSheets, trackLead } = delivery;
   const hash = payloadHash(enquiry);
   await pool.execute(
-    `INSERT INTO enquiry_submissions (submission_id, form_type, payload_hash, payload_json)
-     VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE submission_id = submission_id`,
-    [submissionId, formType, hash, JSON.stringify(enquiry)],
+    `INSERT INTO enquiry_submissions
+       (submission_id, form_type, payload_hash, payload_json, marketing_consent, consent_notice, source_page)
+     VALUES (?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE submission_id = submission_id`,
+    [submissionId, formType, hash, JSON.stringify(enquiry), enquiry.marketingConsent, marketingConsentText, enquiry.sourcePage],
   );
 
   const [[submission]] = await pool.execute<SubmissionRow[]>(
@@ -162,7 +170,10 @@ export async function deliverEnquiryWithMySql<T extends EnquiryDetails>(
     [submissionId],
   );
   if (!submission) throw new Error("ENQUIRY_SUBMISSION_MISSING");
-  if (submission.form_type !== formType || submission.payload_hash !== hash) return "conflict";
+  if (submission.form_type !== formType) return "conflict";
+  if (submission.payload_hash !== hash && (enquiry.marketingConsent || submission.payload_hash !== payloadHash(enquiry, true))) {
+    return "conflict";
+  }
   if (submission.phase === "completed") return "replayed";
   if (submission.phase === "salesforce_review" || submission.phase === "sheets_review") return "review";
   if (submission.phase === "salesforce_sending" || submission.phase === "sheets_sending") {
@@ -171,6 +182,8 @@ export async function deliverEnquiryWithMySql<T extends EnquiryDetails>(
   if (!submission.payload_json) throw new Error("ENQUIRY_PAYLOAD_MISSING");
 
   const savedEnquiry = JSON.parse(submission.payload_json) as T;
+  savedEnquiry.phone = normalizeIndianMobile(savedEnquiry.phone);
+  if (!savedEnquiry.phone) throw new Error("ENQUIRY_PHONE_INVALID");
   if (submission.phase === "salesforce_pending") {
     const result = await deliverStep(pool, submissionId, salesforceStep, () => saveToSalesforce(savedEnquiry));
     if (result !== "sent") return result;

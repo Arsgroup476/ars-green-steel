@@ -1,6 +1,7 @@
 import "server-only";
 
-import { appendGoogleSheetRow } from "@/lib/google-sheets";
+import { validateEnquiryContact } from "@/lib/enquiry-contact";
+import { appendEnquiryRow } from "@/lib/google-sheets";
 
 export const STEEL_TESTING_PROJECT_TYPES = ["Residential", "Commercial"] as const;
 
@@ -9,6 +10,7 @@ type SteelTestingProjectType = (typeof STEEL_TESTING_PROJECT_TYPES)[number];
 export type SteelTestingEnquiry = {
   fullName: string;
   phone: string;
+  marketingConsent: boolean;
   projectType: SteelTestingProjectType;
   area: string;
   city: string;
@@ -26,7 +28,7 @@ export type SteelTestingEnquiryValidationResult =
   | { ok: false; errors: Record<string, string> };
 
 const allowedRequestKeys = new Set([
-  "fullName", "phone", "projectType", "area", "city", "state", "description",
+  "fullName", "phone", "marketingConsent", "projectType", "area", "city", "state", "description",
   "sourcePage", "website", "submissionId",
 ]);
 const indiaTimeZone = "Asia/Kolkata" as const;
@@ -37,12 +39,6 @@ function cleanText(value: unknown) {
 
 function cleanMultilineText(value: unknown) {
   return typeof value === "string" ? value.trim().replace(/\r\n?/g, "\n") : "";
-}
-
-function normalizeIndianPhone(value: unknown) {
-  const digits = typeof value === "string" ? value.replace(/\D/g, "") : "";
-  const localNumber = digits.startsWith("91") && digits.length === 12 ? digits.slice(2) : digits;
-  return /^[6-9]\d{9}$/.test(localNumber) ? `+91${localNumber}` : "";
 }
 
 function formatIndiaDateTime(date: Date) {
@@ -75,7 +71,6 @@ export function validateSteelTestingEnquiry(value: unknown, now = new Date()): S
 
   const errors: Record<string, string> = {};
   const fullName = cleanText(record.fullName);
-  const phone = normalizeIndianPhone(record.phone);
   const projectType = cleanText(record.projectType);
   const area = cleanText(record.area);
   const city = cleanText(record.city);
@@ -87,7 +82,7 @@ export function validateSteelTestingEnquiry(value: unknown, now = new Date()): S
 
   if (fullName.length < 2) errors.fullName = "Please enter your full name.";
   else if (fullName.length > 100) errors.fullName = "Full name must be 100 characters or fewer.";
-  if (!phone) errors.phone = "Please enter a valid Indian mobile number.";
+  const { phone, marketingConsent } = validateEnquiryContact(record, errors);
   if (!STEEL_TESTING_PROJECT_TYPES.includes(projectType as SteelTestingProjectType)) errors.projectType = "Please select a project type.";
   if (area.length < 2) errors.area = "Please enter the project area.";
   else if (area.length > 120) errors.area = "Project area must be 120 characters or fewer.";
@@ -110,6 +105,7 @@ export function validateSteelTestingEnquiry(value: unknown, now = new Date()): S
     enquiry: {
       fullName,
       phone,
+      marketingConsent,
       projectType: projectType as SteelTestingProjectType,
       area,
       city,
@@ -128,9 +124,10 @@ export async function appendSteelTestingEnquiryToGoogleSheets(enquiry: SteelTest
   const sheetName = process.env.GOOGLE_SHEETS_QUOTE_REQUESTS_SHEET_NAME?.trim();
   if (!sheetName) throw new Error("GOOGLE_SHEETS_NOT_CONFIGURED");
 
-  await appendGoogleSheetRow({
+  await appendEnquiryRow({
+    marketingConsent: enquiry.marketingConsent,
     sheetName,
-    rangeColumns: "A:M",
+    rangeColumns: "A:O",
     values: [
       enquiry.fullName,
       enquiry.phone,

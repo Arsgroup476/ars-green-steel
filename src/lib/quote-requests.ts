@@ -1,6 +1,7 @@
 import "server-only";
 
-import { appendGoogleSheetRow } from "@/lib/google-sheets";
+import { validateEnquiryContact } from "@/lib/enquiry-contact";
+import { appendEnquiryRow } from "@/lib/google-sheets";
 import {
   QUOTE_PRODUCT_TYPES,
   QUOTE_PROJECT_TYPES,
@@ -17,6 +18,7 @@ export { QUOTE_PRODUCT_TYPES, QUOTE_PROJECT_TYPES, QUOTE_REQUEST_STATES } from "
 export type QuoteRequest = {
   fullName: string;
   phone: string;
+  marketingConsent: boolean;
   email: string;
   state: QuoteRequestState;
   city: string;
@@ -35,7 +37,7 @@ export type QuoteRequestValidationResult =
   | { ok: false; errors: Record<string, string> };
 
 const allowedRequestKeys = new Set([
-  "fullName", "phone", "email", "state", "city", "projectType", "productType",
+  "fullName", "phone", "marketingConsent", "email", "state", "city", "projectType", "productType",
   "requirement", "sourcePage", "website", "submissionId",
 ]);
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -54,12 +56,6 @@ function cleanText(value: unknown) {
 
 function cleanMultilineText(value: unknown) {
   return typeof value === "string" ? value.trim().replace(/\r\n?/g, "\n") : "";
-}
-
-function normalizeIndianPhone(value: unknown) {
-  const digits = typeof value === "string" ? value.replace(/\D/g, "") : "";
-  const localNumber = digits.startsWith("91") && digits.length === 12 ? digits.slice(2) : digits;
-  return /^[6-9]\d{9}$/.test(localNumber) ? `+91${localNumber}` : "";
 }
 
 function isAllowed<T extends readonly string[]>(values: T, value: string): value is T[number] {
@@ -100,7 +96,6 @@ export function validateQuoteRequest(value: unknown, now = new Date()): QuoteReq
 
   const errors: Record<string, string> = {};
   const fullName = cleanText(record.fullName);
-  const phone = normalizeIndianPhone(record.phone);
   const email = cleanText(record.email).toLowerCase();
   const state = cleanText(record.state);
   const city = cleanText(record.city);
@@ -113,7 +108,7 @@ export function validateQuoteRequest(value: unknown, now = new Date()): QuoteReq
 
   if (fullName.length < 2) errors.fullName = "Please enter your full name.";
   else if (fullName.length > 100) errors.fullName = "Full name must be 100 characters or fewer.";
-  if (!phone) errors.phone = "Please enter a valid Indian mobile number.";
+  const { phone, marketingConsent } = validateEnquiryContact(record, errors);
   if (!emailPattern.test(email) || email.length > 254) errors.email = "Please enter a valid email address.";
   if (!isAllowed(QUOTE_REQUEST_STATES, state)) errors.state = "Please select an approved state.";
   if (city.length < 2) errors.city = "Please enter the city or project location.";
@@ -134,6 +129,7 @@ export function validateQuoteRequest(value: unknown, now = new Date()): QuoteReq
     quoteRequest: {
       fullName,
       phone,
+      marketingConsent,
       email,
       state: state as QuoteRequestState,
       city,
@@ -153,9 +149,10 @@ export async function appendQuoteRequestToGoogleSheets(quoteRequest: QuoteReques
   const sheetName = process.env.GOOGLE_SHEETS_QUOTE_REQUESTS_SHEET_NAME?.trim();
   if (!sheetName) throw new Error("GOOGLE_SHEETS_NOT_CONFIGURED");
 
-  await appendGoogleSheetRow({
+  await appendEnquiryRow({
+    marketingConsent: quoteRequest.marketingConsent,
     sheetName,
-    rangeColumns: "A:M",
+    rangeColumns: "A:O",
     values: [
       quoteRequest.fullName, quoteRequest.phone, quoteRequest.email, quoteRequest.state,
       quoteRequest.city, quoteRequest.projectType, quoteRequest.productType, quoteRequest.requirement,

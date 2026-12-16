@@ -102,6 +102,14 @@ function safeSheetCell(value: string) {
   return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
 }
 
+export function appendEnquiryRow({
+  marketingConsent, values, ...options
+}: AppendGoogleSheetRowOptions & { marketingConsent: boolean }) {
+  // Leave the existing Lead Feedback cell for sales. Pre-release pending rows have no choice on file.
+  const choice = marketingConsent === true ? "Yes" : marketingConsent === false ? "No" : "";
+  return appendGoogleSheetRow({ ...options, values: [...values, "", choice] });
+}
+
 export async function appendGoogleSheetRow({ sheetName, rangeColumns, values }: AppendGoogleSheetRowOptions) {
   const normalizedSheetName = sheetName.trim();
 

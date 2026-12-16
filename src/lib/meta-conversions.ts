@@ -61,7 +61,8 @@ export async function sendMetaLeadEvent(request: Request, lead: MetaLeadInput): 
 
   const userData = {
     ...(lead.email ? { em: [hash(lead.email)] } : {}),
-    ph: [hash(lead.phone.replace(/\D/g, ""))],
+    // Website enquiries use ten local digits. Preserve the country code for Meta matching.
+    ph: [hash(`91${lead.phone}`)],
     ...(fbp ? { fbp } : {}),
     ...(fbc ? { fbc } : {}),
     ...(clientIp ? { client_ip_address: clientIp } : {}),
