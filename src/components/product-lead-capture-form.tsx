@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { EnquiryPhoneInput, MarketingConsent } from "@/components/enquiry-contact-fields";
+import { readEnquiryContact } from "@/lib/enquiry-contact";
 import { useRouter } from "next/navigation";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { FormEvent, useState } from "react";
@@ -61,9 +63,7 @@ export function ProductLeadCaptureForm({ product, trustItems, showCallSales = tr
     const data = new FormData(form);
     const nextErrors: Record<string, string> = {};
     const fullName = String(data.get("fullName") ?? "").trim();
-    const phoneInput = String(data.get("phone") ?? "");
-    const phoneDigits = phoneInput.replace(/\D/g, "");
-    const localPhone = phoneDigits.startsWith("91") && phoneDigits.length === 12 ? phoneDigits.slice(2) : phoneDigits;
+    const { phone, marketingConsent } = readEnquiryContact(data);
     const email = String(data.get("email") ?? "").trim().toLowerCase();
     const state = String(data.get("state") ?? "");
     const city = String(data.get("city") ?? "").trim();
@@ -71,7 +71,7 @@ export function ProductLeadCaptureForm({ product, trustItems, showCallSales = tr
 
     if (fullName.length < 2) nextErrors.fullName = "Please enter your full name.";
     else if (fullName.length > 100) nextErrors.fullName = "Full name must be 100 characters or fewer.";
-    if (!/^[6-9]\d{9}$/.test(localPhone)) nextErrors.phone = "Please enter a valid Indian mobile number.";
+    if (!phone) nextErrors.phone = "Please enter a valid Indian mobile number.";
     if (!emailPattern.test(email) || email.length > 254) nextErrors.email = "Please enter a valid email address.";
     if (!states.includes(state)) nextErrors.state = "Please select a state.";
     if (city.length < 2) nextErrors.city = "Please enter the city or project location.";
@@ -93,7 +93,7 @@ export function ProductLeadCaptureForm({ product, trustItems, showCallSales = tr
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          fullName, phone: phoneInput, email, state, city, requirement, product,
+          fullName, phone, marketingConsent, email, state, city, requirement, product,
           sourcePage: sourcePages[product], website: String(data.get("website") ?? ""), submissionId,
         }),
       });
@@ -165,7 +165,7 @@ export function ProductLeadCaptureForm({ product, trustItems, showCallSales = tr
 
               <div className="grid gap-5 md:grid-cols-2">
                 <label className={labelClass} htmlFor={`${fieldId}-fullName`}><RequiredLabel>Full Name</RequiredLabel><input id={`${fieldId}-fullName`} name="fullName" autoComplete="name" required maxLength={100} className={`${controlClass} ${errors.fullName ? "border-brand-red" : "border-ink-900/12"}`} aria-invalid={Boolean(errors.fullName)} aria-describedby={describedBy("fullName")} onChange={() => clearFieldError("fullName")} />{errorMessage("fullName")}</label>
-                <label className={labelClass} htmlFor={`${fieldId}-phone`}><RequiredLabel>Phone</RequiredLabel><input id={`${fieldId}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="+91 98765 43210" className={`${controlClass} ${errors.phone ? "border-brand-red" : "border-ink-900/12"}`} aria-invalid={Boolean(errors.phone)} aria-describedby={describedBy("phone")} onChange={() => clearFieldError("phone")} />{errorMessage("phone")}</label>
+                <label className={labelClass} htmlFor={`${fieldId}-phone`}><RequiredLabel>Phone</RequiredLabel><EnquiryPhoneInput id={`${fieldId}-phone`} className={`${controlClass} ${errors.phone ? "border-brand-red" : "border-ink-900/12"}`} aria-invalid={Boolean(errors.phone)} aria-describedby={describedBy("phone")} onChange={() => clearFieldError("phone")} />{errorMessage("phone")}</label>
               </div>
 
               <label className={labelClass} htmlFor={`${fieldId}-email`}><RequiredLabel>Email</RequiredLabel><input id={`${fieldId}-email`} name="email" type="email" inputMode="email" autoComplete="email" required maxLength={254} className={`${controlClass} ${errors.email ? "border-brand-red" : "border-ink-900/12"}`} aria-invalid={Boolean(errors.email)} aria-describedby={describedBy("email")} onChange={() => clearFieldError("email")} />{errorMessage("email")}</label>
@@ -178,6 +178,7 @@ export function ProductLeadCaptureForm({ product, trustItems, showCallSales = tr
               <label className={labelClass} htmlFor={`${fieldId}-requirement`}>Requirement <span className="font-normal text-steel-700">(optional)</span><textarea id={`${fieldId}-requirement`} name="requirement" maxLength={1000} className={`focus-ring min-h-32 w-full min-w-0 max-w-full rounded-[6px] border bg-[#f8f9fb] px-4 py-3 text-base font-normal outline-none transition focus:border-brand-blue ${errors.requirement ? "border-brand-red" : "border-ink-900/12"}`} placeholder="Size, quantity, delivery location, or project stage" aria-invalid={Boolean(errors.requirement)} aria-describedby={describedBy("requirement")} onChange={() => clearFieldError("requirement")} />{errorMessage("requirement")}</label>
 
               <p className="text-sm leading-6 text-steel-700">By submitting this form, you agree to be contacted by ARS Green Steel regarding your enquiry. View our <Link href="/privacy-policy" className="focus-ring font-bold text-brand-blue underline decoration-brand-blue/30 underline-offset-4 hover:text-brand-red">Privacy Policy</Link>.</p>
+              <MarketingConsent />
               <button type="submit" disabled={isSubmitting} className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] bg-brand-red px-6 py-3 text-sm font-bold text-white transition hover:bg-[#c90f16] disabled:cursor-wait disabled:opacity-65">{isSubmitting ? "Submitting…" : "Get a Quote"} {!isSubmitting && <ArrowRight size={16} aria-hidden="true" />}</button>
               <div aria-live="polite" aria-atomic="true">{status.message && <p className={`text-sm font-semibold leading-6 ${status.tone === "success" ? "text-brand-blue" : "text-brand-red"}`}>{status.message}</p>}</div>
             </form>

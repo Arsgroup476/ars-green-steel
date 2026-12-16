@@ -1,5 +1,9 @@
 # Implemented-page evidence audit
 
+## Optional marketing consent, 16 December 2026
+
+Compared production against the [staging build](../enquiry-delivery.md#staging-checks-on-16-december) on the six sales form pages. Existing enquiry text, headings, links, metadata, canonical URLs and structured data were preserved. All six now have an optional checkbox and a ten-digit phone example. The Privacy Policy adds an explanation of choice and withdrawal, with a matching section link. Careers and public contact numbers remain unchanged. ARS approved the new consent records and phone formatting after staging review.
+
 ## December 2026 blog guides
 
 [Review and rollout checks](./december-2026-blog-import.md) cover the approved TMT full form and concrete mixing ratio rewrites and new M20, M25 and M30 articles. The source archive, existing URL histories, cross-links, responsive tables, FAQ text, metadata and release boundaries were checked locally. Production sign-off is pending.

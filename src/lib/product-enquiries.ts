@@ -1,6 +1,7 @@
 import "server-only";
 
-import { appendGoogleSheetRow } from "@/lib/google-sheets";
+import { validateEnquiryContact } from "@/lib/enquiry-contact";
+import { appendEnquiryRow } from "@/lib/google-sheets";
 
 export const PRODUCT_SOURCE_PAGES = {
   "ARS CRS Fe 550D": "/product-crs-550d",
@@ -17,6 +18,7 @@ export type ProductEnquiryState = (typeof PRODUCT_ENQUIRY_STATES)[number];
 export type ProductEnquiry = {
   fullName: string;
   phone: string;
+  marketingConsent: boolean;
   email: string;
   state: ProductEnquiryState;
   city: string;
@@ -34,7 +36,7 @@ export type ProductEnquiryValidationResult =
   | { ok: false; errors: Record<string, string> };
 
 const allowedRequestKeys = new Set([
-  "fullName", "phone", "email", "state", "city", "requirement",
+  "fullName", "phone", "marketingConsent", "email", "state", "city", "requirement",
   "product", "sourcePage", "website", "submissionId",
 ]);
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -53,12 +55,6 @@ function cleanText(value: unknown) {
 
 function cleanMultilineText(value: unknown) {
   return typeof value === "string" ? value.trim().replace(/\r\n?/g, "\n") : "";
-}
-
-function normalizeIndianPhone(value: unknown) {
-  const digits = typeof value === "string" ? value.replace(/\D/g, "") : "";
-  const localNumber = digits.startsWith("91") && digits.length === 12 ? digits.slice(2) : digits;
-  return /^[6-9]\d{9}$/.test(localNumber) ? `+91${localNumber}` : "";
 }
 
 function isProductName(value: string): value is ProductName {
@@ -104,7 +100,6 @@ export function validateProductEnquiry(value: unknown, now = new Date()): Produc
 
   const errors: Record<string, string> = {};
   const fullName = cleanText(record.fullName);
-  const phone = normalizeIndianPhone(record.phone);
   const email = cleanText(record.email).toLowerCase();
   const state = cleanText(record.state);
   const city = cleanText(record.city);
@@ -116,7 +111,7 @@ export function validateProductEnquiry(value: unknown, now = new Date()): Produc
 
   if (fullName.length < 2) errors.fullName = "Please enter your full name.";
   else if (fullName.length > 100) errors.fullName = "Full name must be 100 characters or fewer.";
-  if (!phone) errors.phone = "Please enter a valid Indian mobile number.";
+  const { phone, marketingConsent } = validateEnquiryContact(record, errors);
   if (!emailPattern.test(email) || email.length > 254) errors.email = "Please enter a valid email address.";
   if (!isProductEnquiryState(state)) errors.state = "Please select an approved state.";
   if (city.length < 2) errors.city = "Please enter the city or project location.";
@@ -136,6 +131,7 @@ export function validateProductEnquiry(value: unknown, now = new Date()): Produc
     enquiry: {
       fullName,
       phone,
+      marketingConsent,
       email,
       state: state as ProductEnquiryState,
       city,
@@ -157,9 +153,10 @@ function getProductEnquiriesSheetName() {
 }
 
 export async function appendProductEnquiryToGoogleSheets(enquiry: ProductEnquiry) {
-  await appendGoogleSheetRow({
+  await appendEnquiryRow({
+    marketingConsent: enquiry.marketingConsent,
     sheetName: getProductEnquiriesSheetName(),
-    rangeColumns: "A:L",
+    rangeColumns: "A:N",
     values: [
       enquiry.fullName, enquiry.phone, enquiry.email, enquiry.state, enquiry.city, enquiry.requirement,
       enquiry.product, enquiry.sourcePage, enquiry.submittedDate, enquiry.submittedTime,

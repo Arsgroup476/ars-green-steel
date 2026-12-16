@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Enquiry consent release, 16 December 2026
+
+All six sales forms passed the [staging checks](docs/enquiry-delivery.md#staging-checks-on-16-december). ARS approved deployment. Migration 002 and the four worksheet headers are in place. Preserve the new columns on rollback. Follow the [release checklist](docs/enquiry-delivery.md#release-checklist) to verify live delivery.
+
 ## Five December blog posts in staging, 15 December 2026
 
 The [December blog release plan](docs/content-migration/december-2026-blog-import.md) covers two revisions and three new guides. Vercel previews show all five. Production approval is pending. Before merging to ARS, align `launchDay` in `src/lib/blog-publication.ts` with the actual release date in India and recheck the calendar.

@@ -2,6 +2,8 @@
 
 import { type FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
+import { EnquiryPhoneInput, MarketingConsent } from "@/components/enquiry-contact-fields";
+import { readEnquiryContact } from "@/lib/enquiry-contact";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, Calculator, ChevronDown } from "lucide-react";
 import {
@@ -51,14 +53,12 @@ export function SteelPriceLookup() {
     const form = event.currentTarget;
     const data = new FormData(form);
     const fullName = String(data.get("fullName") ?? "").trim();
-    const phone = String(data.get("phone") ?? "").trim();
+    const { phone, marketingConsent } = readEnquiryContact(data);
     const quantity = String(data.get("quantity") ?? "").trim();
     const unit = String(data.get("unit") ?? "");
-    const phoneDigits = phone.replace(/\D/g, "");
-    const localPhone = phoneDigits.startsWith("91") && phoneDigits.length === 12 ? phoneDigits.slice(2) : phoneDigits;
     const nextErrors: Record<string, string> = {};
     if (fullName.length < 2 || fullName.length > 100) nextErrors.fullName = "Enter a name between 2 and 100 characters.";
-    if (!/^[6-9]\d{9}$/.test(localPhone)) nextErrors.phone = "Enter a valid Indian mobile number.";
+    if (!phone) nextErrors.phone = "Enter a valid Indian mobile number.";
     if (!/^\d+(?:\.\d{1,3})?$/.test(quantity) || Number(quantity) <= 0 || Number(quantity) > 1_000_000_000) {
       nextErrors.quantity = "Enter a quantity greater than zero, with up to 3 decimal places.";
     }
@@ -80,7 +80,7 @@ export function SteelPriceLookup() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          fullName, phone, region, city, product, size: selected.size, quantity, unit,
+          fullName, phone, marketingConsent, region, city, product, size: selected.size, quantity, unit,
           sourcePage: pathname === "/steel-price-today" ? pathname : "/tmt-steel-price-today",
           website: String(data.get("website") ?? ""), submissionId,
         }),
@@ -260,10 +260,11 @@ export function SteelPriceLookup() {
                   {errors.fullName ? <span id="price-fullName-error" className="text-xs text-white">{errors.fullName}</span> : null}
                 </label>
                 <label className="grid gap-1.5 text-sm font-semibold" htmlFor="price-phone">Phone
-                  <input id="price-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" required className={`${priceFieldFocus} focus-ring h-12 min-w-0 w-full rounded-md border border-white/30 bg-white px-3.5 text-base font-normal text-ink-900 placeholder:text-steel-700/55`} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "price-phone-error" : undefined} onChange={() => setErrors((current) => ({ ...current, phone: "" }))} />
+                  <EnquiryPhoneInput id="price-phone" className={`${priceFieldFocus} focus-ring h-12 min-w-0 w-full rounded-md border border-white/30 bg-white px-3.5 text-base font-normal text-ink-900 placeholder:text-steel-700/55`} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "price-phone-error" : undefined} onChange={() => setErrors((current) => ({ ...current, phone: "" }))} />
                   {errors.phone ? <span id="price-phone-error" className="text-xs text-white">{errors.phone}</span> : null}
                 </label>
                 <p className="text-xs leading-5 text-white/75">ARS will use these details to respond to your price enquiry. See our <Link href="/privacy-policy" className="focus-ring font-semibold text-white underline underline-offset-2">Privacy Policy</Link>.</p>
+                <MarketingConsent />
                 <button type="submit" disabled={isSubmitting} className="focus-ring inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-bold text-brand-blue transition-colors hover:bg-surface-50 disabled:cursor-wait disabled:opacity-65">{isSubmitting ? "Sending…" : "Request Confirmed Price"} {!isSubmitting ? <ArrowRight size={16} aria-hidden="true" /> : null}</button>
                 <p className="text-sm font-medium leading-6 text-white" role="status" aria-live="polite">{status}</p>
               </form>

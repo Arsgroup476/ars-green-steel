@@ -25,6 +25,10 @@ const sections: LegalSection[] = [
     body: "Information shared through the website may be used to respond to enquiries, provide product or project support, process quote requests, improve the website experience, and communicate with you about the request you submitted.",
   },
   {
+    title: "Optional marketing communications",
+    body: "You can choose to receive promotional and marketing communications from ARS Green Steel by ticking the optional box on an enquiry form. We record your choice with the form, page, date and time. You can submit an enquiry without opting in. To withdraw your consent, contact ARS through the contact details on this website.",
+  },
+  {
     title: "Scope of this policy",
     body: [
       "This Privacy Policy applies to information shared with ARS Group through our website, advertisements, social media platforms, online enquiry forms and other digital communication channels.",

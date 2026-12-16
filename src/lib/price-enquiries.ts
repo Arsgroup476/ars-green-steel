@@ -1,6 +1,7 @@
 import "server-only";
 
-import { appendGoogleSheetRow } from "@/lib/google-sheets";
+import { validateEnquiryContact } from "@/lib/enquiry-contact";
+import { appendEnquiryRow } from "@/lib/google-sheets";
 import {
   calculatorBars,
   calculatorCities,
@@ -13,7 +14,7 @@ import {
 } from "@/data/tmt-calculator";
 
 const allowedKeys = new Set([
-  "fullName", "phone", "region", "city", "product", "size", "quantity", "unit",
+  "fullName", "phone", "marketingConsent", "region", "city", "product", "size", "quantity", "unit",
   "sourcePage", "website", "submissionId",
 ]);
 const sourcePages = ["/tmt-steel-price-today", "/steel-price-today"] as const;
@@ -23,6 +24,7 @@ type QuantityUnit = (typeof units)[number];
 export type PriceEnquiry = {
   fullName: string;
   phone: string;
+  marketingConsent: boolean;
   region: CalculatorRegion;
   city: string;
   product: CalculatorProduct;
@@ -42,12 +44,6 @@ export type PriceEnquiryValidation =
 
 function cleanText(value: unknown) {
   return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
-}
-
-function normalizeIndianPhone(value: unknown) {
-  const digits = typeof value === "string" ? value.replace(/\D/g, "") : "";
-  const localNumber = digits.startsWith("91") && digits.length === 12 ? digits.slice(2) : digits;
-  return /^[6-9]\d{9}$/.test(localNumber) ? `+91${localNumber}` : "";
 }
 
 function formatIndiaDateTime(date: Date) {
@@ -70,7 +66,6 @@ export function validatePriceEnquiry(value: unknown, now = new Date()): PriceEnq
   }
 
   const fullName = cleanText(record.fullName);
-  const phone = normalizeIndianPhone(record.phone);
   const region = cleanText(record.region);
   const city = cleanText(record.city);
   const product = cleanText(record.product);
@@ -84,7 +79,7 @@ export function validatePriceEnquiry(value: unknown, now = new Date()): PriceEnq
   const errors: Record<string, string> = {};
 
   if (fullName.length < 2 || fullName.length > 100) errors.fullName = "Enter a name between 2 and 100 characters.";
-  if (!phone) errors.phone = "Enter a valid Indian mobile number.";
+  const { phone, marketingConsent } = validateEnquiryContact(record, errors);
   if (!calculatorRegions.some((item) => item === region)) errors.region = "Select a valid region.";
   if (!calculatorProducts.some((item) => item === product)) errors.product = "Select a valid product.";
   if (!calculatorBars.some((item) => item.size === size)) errors.size = "Select a valid diameter.";
@@ -105,7 +100,7 @@ export function validatePriceEnquiry(value: unknown, now = new Date()): PriceEnq
     submissionId,
     isHoneypot: Boolean(website),
     enquiry: {
-      fullName, phone, region: region as CalculatorRegion, city,
+      fullName, phone, marketingConsent, region: region as CalculatorRegion, city,
       product: product as CalculatorProduct, size: size as CalculatorBar["size"],
       quantity, unit: unit as QuantityUnit,
       sourcePage: sourcePage as PriceEnquiry["sourcePage"],
@@ -123,9 +118,10 @@ export async function appendPriceEnquiryToGoogleSheets(enquiry: PriceEnquiry) {
   const sheetName = process.env.GOOGLE_SHEETS_QUOTE_REQUESTS_SHEET_NAME?.trim();
   if (!sheetName) throw new Error("GOOGLE_SHEETS_NOT_CONFIGURED");
 
-  await appendGoogleSheetRow({
+  await appendEnquiryRow({
+    marketingConsent: enquiry.marketingConsent,
     sheetName,
-    rangeColumns: "A:M",
+    rangeColumns: "A:O",
     values: [
       enquiry.fullName, enquiry.phone, "", enquiry.region, enquiry.city, "",
       enquiry.product, priceEnquiryRequirement(enquiry), enquiry.sourcePage,

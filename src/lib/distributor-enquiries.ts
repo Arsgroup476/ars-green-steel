@@ -1,6 +1,7 @@
 import "server-only";
 
-import { appendGoogleSheetRow } from "@/lib/google-sheets";
+import { validateEnquiryContact } from "@/lib/enquiry-contact";
+import { appendEnquiryRow } from "@/lib/google-sheets";
 
 export const DISTRIBUTOR_ENQUIRY_STATES = ["Tamil Nadu", "Kerala", "Karnataka", "Andhra Pradesh"] as const;
 export const DISTRIBUTOR_USER_TYPES = [
@@ -19,6 +20,7 @@ export type DistributorEnquiryType = (typeof DISTRIBUTOR_ENQUIRY_TYPES)[number];
 export type DistributorEnquiry = {
   fullName: string;
   phone: string;
+  marketingConsent: boolean;
   email: string;
   state: DistributorState;
   district: string;
@@ -38,7 +40,7 @@ export type DistributorEnquiryValidationResult =
   | { ok: false; errors: Record<string, string> };
 
 const allowedRequestKeys = new Set([
-  "fullName", "phone", "email", "state", "district", "pincode", "userType",
+  "fullName", "phone", "marketingConsent", "email", "state", "district", "pincode", "userType",
   "enquiryType", "enquiryDetails", "sourcePage", "website", "submissionId",
 ]);
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,12 +52,6 @@ function cleanText(value: unknown) {
 
 function cleanMultilineText(value: unknown) {
   return typeof value === "string" ? value.trim().replace(/\r\n?/g, "\n") : "";
-}
-
-function normalizeIndianPhone(value: unknown) {
-  const digits = typeof value === "string" ? value.replace(/\D/g, "") : "";
-  const localNumber = digits.startsWith("91") && digits.length === 12 ? digits.slice(2) : digits;
-  return /^[6-9]\d{9}$/.test(localNumber) ? `+91${localNumber}` : "";
 }
 
 function normalizePincode(value: unknown) {
@@ -97,7 +93,6 @@ export function validateDistributorEnquiry(value: unknown, now = new Date()): Di
 
   const errors: Record<string, string> = {};
   const fullName = cleanText(record.fullName);
-  const phone = normalizeIndianPhone(record.phone);
   const email = cleanText(record.email).toLowerCase();
   const state = cleanText(record.state);
   const district = cleanText(record.district);
@@ -111,7 +106,7 @@ export function validateDistributorEnquiry(value: unknown, now = new Date()): Di
 
   if (fullName.length < 2) errors.fullName = "Please enter your full name.";
   else if (fullName.length > 100) errors.fullName = "Full name must be 100 characters or fewer.";
-  if (!phone) errors.phone = "Please enter a valid Indian mobile number.";
+  const { phone, marketingConsent } = validateEnquiryContact(record, errors);
   if (!emailPattern.test(email) || email.length > 254) errors.email = "Please enter a valid email address.";
   if (!isAllowed(DISTRIBUTOR_ENQUIRY_STATES, state)) errors.state = "Please select an approved state.";
   if (district.length < 2) errors.district = "Please enter your district.";
@@ -134,6 +129,7 @@ export function validateDistributorEnquiry(value: unknown, now = new Date()): Di
     enquiry: {
       fullName,
       phone,
+      marketingConsent,
       email,
       state: state as DistributorState,
       district,
@@ -154,9 +150,10 @@ export async function appendDistributorEnquiryToGoogleSheets(enquiry: Distributo
   const sheetName = process.env.GOOGLE_SHEETS_DISTRIBUTOR_ENQUIRIES_SHEET_NAME?.trim();
   if (!sheetName) throw new Error("GOOGLE_SHEETS_NOT_CONFIGURED");
 
-  await appendGoogleSheetRow({
+  await appendEnquiryRow({
+    marketingConsent: enquiry.marketingConsent,
     sheetName,
-    rangeColumns: "A:N",
+    rangeColumns: "A:P",
     values: [
       enquiry.fullName, enquiry.phone, enquiry.email, enquiry.state, enquiry.district,
       enquiry.pincode, enquiry.userType, enquiry.enquiryType, enquiry.enquiryDetails,

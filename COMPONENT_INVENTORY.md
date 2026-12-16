@@ -19,6 +19,8 @@ After creating or materially changing a reusable component, update this file in 
 
 The six sales enquiry forms redirect completed submissions to the shared Thank You page. A completed retry redirects to the same page, and browser conversion events fire on the initial success response.
 
+`EnquiryPhoneInput` and `MarketingConsent` in `src/components/enquiry-contact-fields.tsx` serve product, quote, contact, distributor, steel testing and price enquiries. Use `readEnquiryContact` for the ten-digit mobile and optional, initially unchecked marketing choice. Keep the enquiry notice and Privacy Policy link available regardless of that choice. Careers uses its own fields.
+
 | Component | File | Purpose | Variants / Notes | Current Usage |
 |---|---|---|---|---|
 | `YoutubeFilm` | `src/components/youtube-film.tsx` | Click-to-load YouTube film with a responsive poster | Shared/Codex-owned; accepts video ID and descriptive title, loads privacy-enhanced iframe only on activation, moves focus to player, and avoids autoplay. Consumers provide a persistent YouTube fallback link. Reuse for future campaign films. | `/tv-commercials` |
