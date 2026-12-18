@@ -5,7 +5,7 @@ import { FaqList, type FaqItem } from "@/components/faq-list";
 
 type WeightRow = {
   size: string;
-  perMetre: string;
+  kgPerMetre: number;
   barWeight: string;
   minimumWeight: string;
   maximumWeight: string;
@@ -27,13 +27,13 @@ export const tmtSteelBarWeightHeadings = [
 ] as const;
 
 const weightRows: readonly WeightRow[] = [
-  { size: "8mm", perMetre: "0.395 kg/m", barWeight: "4.819 kg", minimumWeight: "4.477 kg", maximumWeight: "5.161 kg", piecesPerBundle: 10, bundleWeight: "48.190 kg", barsPerTonne: 208, safetyNote: "The use of an 8mm bar in any structural element must follow drawings and specifications approved by a qualified structural engineer." },
-  { size: "10mm", perMetre: "0.617 kg/m", barWeight: "7.527 kg", minimumWeight: "7.003 kg", maximumWeight: "8.052 kg", piecesPerBundle: 7, bundleWeight: "52.692 kg", barsPerTonne: 133, safetyNote: "Bar diameter and placement must follow the structural drawings for the project." },
-  { size: "12mm", perMetre: "0.888 kg/m", barWeight: "10.834 kg", minimumWeight: "10.297 kg", maximumWeight: "11.370 kg", piecesPerBundle: 5, bundleWeight: "54.168 kg", barsPerTonne: 92, safetyNote: "The suitability of a 12mm bar for a beam, slab, column or other structural element must be determined by a qualified structural engineer." },
-  { size: "16mm", perMetre: "1.580 kg/m", barWeight: "19.276 kg", minimumWeight: "18.312 kg", maximumWeight: "20.240 kg", piecesPerBundle: 3, bundleWeight: "57.828 kg", barsPerTonne: 52, safetyNote: "A structural engineer must determine where 16mm reinforcement is required based on the design and expected loads." },
-  { size: "20mm", perMetre: "2.470 kg/m", barWeight: "30.134 kg", minimumWeight: "29.231 kg", maximumWeight: "31.037 kg", piecesPerBundle: 2, bundleWeight: "60.268 kg", barsPerTonne: 33 },
-  { size: "25mm", perMetre: "3.850 kg/m", barWeight: "46.970 kg", minimumWeight: "45.555 kg", maximumWeight: "48.373 kg", piecesPerBundle: 1, bundleWeight: "46.970 kg", barsPerTonne: 21 },
-  { size: "32mm", perMetre: "6.310 kg/m", barWeight: "76.982 kg", minimumWeight: "74.676 kg", maximumWeight: "79.288 kg", piecesPerBundle: 1, bundleWeight: "76.982 kg", barsPerTonne: 13 },
+  { size: "8mm", kgPerMetre: 0.395, barWeight: "4.819 kg", minimumWeight: "4.477 kg", maximumWeight: "5.161 kg", piecesPerBundle: 10, bundleWeight: "48.190 kg", barsPerTonne: 208, safetyNote: "The use of an 8mm bar in any structural element must follow drawings and specifications approved by a qualified structural engineer." },
+  { size: "10mm", kgPerMetre: 0.617, barWeight: "7.527 kg", minimumWeight: "7.003 kg", maximumWeight: "8.052 kg", piecesPerBundle: 7, bundleWeight: "52.692 kg", barsPerTonne: 133, safetyNote: "Bar diameter and placement must follow the structural drawings for the project." },
+  { size: "12mm", kgPerMetre: 0.888, barWeight: "10.834 kg", minimumWeight: "10.297 kg", maximumWeight: "11.370 kg", piecesPerBundle: 5, bundleWeight: "54.168 kg", barsPerTonne: 92, safetyNote: "The suitability of a 12mm bar for a beam, slab, column or other structural element must be determined by a qualified structural engineer." },
+  { size: "16mm", kgPerMetre: 1.58, barWeight: "19.276 kg", minimumWeight: "18.312 kg", maximumWeight: "20.240 kg", piecesPerBundle: 3, bundleWeight: "57.828 kg", barsPerTonne: 52, safetyNote: "A structural engineer must determine where 16mm reinforcement is required based on the design and expected loads." },
+  { size: "20mm", kgPerMetre: 2.47, barWeight: "30.134 kg", minimumWeight: "29.231 kg", maximumWeight: "31.037 kg", piecesPerBundle: 2, bundleWeight: "60.268 kg", barsPerTonne: 33 },
+  { size: "25mm", kgPerMetre: 3.85, barWeight: "46.970 kg", minimumWeight: "45.555 kg", maximumWeight: "48.373 kg", piecesPerBundle: 1, bundleWeight: "46.970 kg", barsPerTonne: 21 },
+  { size: "32mm", kgPerMetre: 6.31, barWeight: "76.982 kg", minimumWeight: "74.676 kg", maximumWeight: "79.288 kg", piecesPerBundle: 1, bundleWeight: "76.982 kg", barsPerTonne: 13 },
 ] as const;
 
 export const tmtSteelBarWeightFaqs = [
@@ -79,13 +79,17 @@ function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-function WeightSpecification({ row }: { row: WeightRow }) {
-  const guide = row.size === "8mm"
-    ? { href: "/8-mm-steel-rod", label: "Read the ARS 8mm rod weight guide" }
-    : row.size === "12mm"
-      ? { href: "/blog/12mm-rod-weight-chart.html", label: "Read the ARS 12mm rod weight guide" }
-      : null;
+const weightLinks: Record<string, { href: string; label: string }[]> = {
+  "8mm": [
+    { href: "/blog/8-mm-rod-weight.html", label: "Read the ARS 8mm rod weight guide" },
+    { href: "/8-mm-steel-rod", label: "View 8mm steel rod specifications" },
+  ],
+  "12mm": [
+    { href: "/blog/12mm-rod-weight-chart.html", label: "Read the ARS 12mm rod weight guide" },
+  ],
+};
 
+function WeightSpecification({ row }: { row: WeightRow }) {
   return (
     <section id={`${row.size}-steel-rod-weight`} className="scroll-mt-28 border-t border-brand-blue/12 pt-8 first:border-t-0 first:pt-0">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,1fr)] lg:gap-10">
@@ -95,13 +99,13 @@ function WeightSpecification({ row }: { row: WeightRow }) {
             {row.size} Steel Rod Weight
           </h3>
           <p className="mt-4 text-base leading-8 text-steel-700">
-            The nominal weight for a {row.size} ARS TMT bar is {row.perMetre.replace("/m", " per metre")}. The nominal weight of one approximately 40 ft bar is {row.barWeight}.
+            The nominal weight for a {row.size} ARS TMT bar is {row.kgPerMetre.toFixed(3)} kg per metre. The nominal weight of one approximately 40 ft bar is {row.barWeight}.
           </p>
-          {guide ? (
-            <Link href={guide.href} className="focus-ring mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-blue transition hover:text-brand-red">
-              {guide.label} <ArrowRight size={16} aria-hidden="true" />
+          {weightLinks[row.size]?.map(({ href, label }) => (
+            <Link key={href} href={href} className="focus-ring mt-2 flex min-h-11 w-fit items-center gap-2 text-sm font-bold text-brand-blue transition first-of-type:mt-5 hover:text-brand-red">
+              {label} <ArrowRight size={16} aria-hidden="true" />
             </Link>
-          ) : null}
+          ))}
           {row.safetyNote ? <p className="mt-5 text-sm leading-7 text-steel-700">{row.safetyNote}</p> : null}
         </div>
 
@@ -146,35 +150,38 @@ export function TmtSteelBarWeightGuide() {
         <div className="mt-6 overflow-hidden rounded-[10px] border border-brand-blue/15 bg-white shadow-[0_18px_48px_rgba(13,43,110,0.08)]">
           <div className="flex items-center gap-3 border-b border-white/10 bg-ink-950 px-5 py-4 text-white sm:px-6">
             <Ruler size={19} aria-hidden="true" className="text-brand-red" />
-            <p className="font-technical text-xs font-bold uppercase tracking-[0.15em]">Nominal ARS 40 ft bar and bundle values</p>
+            <p className="font-technical text-xs font-bold uppercase tracking-[0.15em]">Nominal TMT bar weights by length and ARS bundle sizes</p>
           </div>
           <p className="border-b border-brand-blue/10 bg-surface-50 px-5 py-3 text-xs font-semibold text-brand-blue sm:hidden">
             Swipe horizontally to view all columns.
           </p>
+          {/* At 360px the sticky diameter fits with the three weights at the start or the three quantity columns at the end. */}
           <div className="overflow-x-auto" tabIndex={0} aria-label="Scrollable ARS TMT bar weight comparison table">
-            <table className="w-full min-w-[860px] border-collapse text-left text-sm">
-              <caption className="sr-only">ARS TMT steel bar nominal weight, bundle and bars-per-tonne comparison</caption>
-              <thead className="bg-surface-50 font-technical text-[0.67rem] font-bold uppercase leading-5 tracking-[0.08em] text-brand-blue">
+            <table className="w-full min-w-[558px] table-fixed border-collapse text-right text-xs sm:min-w-[740px] sm:table-auto sm:text-sm">
+              <caption className="sr-only">Nominal TMT bar weights by length and ARS bundle sizes</caption>
+              <thead className="bg-surface-50 font-technical text-[0.65rem] font-bold uppercase leading-4 tracking-wide text-brand-blue sm:text-[0.67rem] sm:leading-5">
                 <tr>
-                  <th scope="col" className="sticky left-0 z-10 border-r border-brand-blue/12 bg-surface-50 px-5 py-4">TMT bar size</th>
-                  <th scope="col" className="px-4 py-4">Nominal weight per metre</th>
-                  <th scope="col" className="px-4 py-4">Nominal 40 ft bar weight</th>
-                  <th scope="col" className="px-4 py-4">Pieces per ARS bundle</th>
-                  <th scope="col" className="px-4 py-4">Nominal bundle weight</th>
-                  <th scope="col" className="px-4 py-4">Approx. bars per tonne</th>
+                  <th scope="col" className="sticky left-0 z-10 border-r border-brand-blue/12 bg-surface-50 px-1 py-4 text-left whitespace-nowrap max-sm:w-[70px] sm:px-4">Diameter</th>
+                  <th scope="col" className="px-1 py-4 max-sm:w-[80px] sm:px-3">Nominal kg/m</th>
+                  <th scope="col" className="whitespace-nowrap px-1 py-4 max-sm:w-[76px] sm:px-3">12 m (kg)</th>
+                  <th scope="col" className="px-1 py-4 max-sm:w-[86px] sm:px-3">Approx. <span className="whitespace-nowrap">40 ft (kg)</span></th>
+                  <th scope="col" className="px-1 py-4 sm:px-3">Pieces per ARS bundle</th>
+                  <th scope="col" className="px-1 py-4 sm:px-3">Nominal bundle weight</th>
+                  <th scope="col" className="px-1 py-4 sm:px-3">Approx. bars per tonne</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="whitespace-nowrap font-medium tabular-nums">
                 {weightRows.map((row, index) => (
                   <tr key={row.size} className={`border-t border-brand-blue/10 ${index % 2 === 0 ? "bg-white" : "bg-surface-50/70"}`}>
-                    <th scope="row" className={`sticky left-0 z-10 border-r border-brand-blue/12 px-5 py-4 font-display text-base font-bold text-ink-900 ${index % 2 === 0 ? "bg-white" : "bg-[#F9FBFD]"}`}>
+                    <th scope="row" className={`sticky left-0 z-10 border-r border-brand-blue/12 px-1 py-4 text-left font-display text-sm font-bold text-ink-900 sm:px-4 sm:text-base ${index % 2 === 0 ? "bg-white" : "bg-[#F9FBFD]"}`}>
                       {row.size}
                     </th>
-                    <td className="px-4 py-4 font-medium tabular-nums">{row.perMetre}</td>
-                    <td className="px-4 py-4 font-medium tabular-nums">{row.barWeight}</td>
-                    <td className="px-4 py-4 font-medium tabular-nums">{row.piecesPerBundle}</td>
-                    <td className="px-4 py-4 font-medium tabular-nums">{row.bundleWeight}</td>
-                    <td className="px-4 py-4 font-bold tabular-nums text-brand-blue">{row.barsPerTonne}</td>
+                    <td className="px-1 py-4 sm:px-3">{row.kgPerMetre.toFixed(3)} kg/m</td>
+                    <td className="px-1 py-4 sm:px-3">{(row.kgPerMetre * 12).toFixed(3)} kg</td>
+                    <td className="px-1 py-4 sm:px-3">{row.barWeight}</td>
+                    <td className="px-1 py-4 sm:px-3">{row.piecesPerBundle}</td>
+                    <td className="px-1 py-4 sm:px-3">{row.bundleWeight}</td>
+                    <td className="px-1 py-4 font-bold text-brand-blue sm:px-3">{row.barsPerTonne}</td>
                   </tr>
                 ))}
               </tbody>
@@ -182,6 +189,9 @@ export function TmtSteelBarWeightGuide() {
           </div>
         </div>
 
+        <p className="mt-4 text-sm leading-7 text-steel-700">
+          The 40 ft column uses 12.2 m. Bundle weights and bars per tonne use that same length. The 12 m column shows one bar only.
+        </p>
         <p className="mt-4 text-sm leading-7 text-steel-700">
           The bars-per-tonne figures are approximate calculations based on nominal ARS bar weight. Actual quantities and delivery weights may vary within the applicable tolerance.
         </p>

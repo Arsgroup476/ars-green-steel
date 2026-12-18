@@ -1,5 +1,9 @@
 # Implemented-page evidence audit
 
+## Steel weight guides and product pages, Phase 1
+
+The [W1–W5 comparison](steel-weight-phase-one.md) records the approved corrections against the migrated content and current public pages. The 8 mm guide retains its two article links and heading ID. The 12 mm guide keeps the previous worked example. Both product pages use size-specific answers for the accordion and FAQPage. Pricing and calculator behaviour remain outside this staging change.
+
 ## Optional marketing consent, 16 December 2026
 
 Compared production against the [staging build](../enquiry-delivery.md#staging-checks-on-16-december) on the six sales form pages. Existing enquiry text, headings, links, metadata, canonical URLs and structured data were preserved. All six now have an optional checkbox and a ten-digit phone example. The Privacy Policy adds an explanation of choice and withdrawal, with a matching section link. Careers and public contact numbers remain unchanged. ARS approved the new consent records and phone formatting after staging review.

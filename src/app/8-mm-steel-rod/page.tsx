@@ -47,10 +47,10 @@ const benefits = [
 
 const faqs = [
   ["What is the weight of an 8mm steel rod per metre?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
-  ["How is the 8mm TMT bar weight useful in residential construction?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
-  ["Can an 8mm steel rod be used for decorative purposes?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
-  ["What are the benefits of using 8mm TMT bars for highway projects?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
-  ["Why should I choose ARS CRS Fe 550D TMT bars for my construction needs?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
+  ["How do I estimate the weight of 8 mm bars for my order?", "Multiply the number of bars by the length of each bar in metres and by 0.395 kg/m. For example, ten 12 m bars have a nominal total weight of 47.40 kg."],
+  ["How many 8 mm bars are in an ARS bundle?", "The ARS weight chart lists ten 8 mm bars per bundle. For bars approximately 40 ft long, the nominal bundle weight is 48.190 kg. Check the supplied length on your quotation."],
+  ["Why does the 8 mm price per rod use a different weight?", "The weight chart uses nominal kilograms per metre. The ARS price calculator uses the mean weight for a 12 m rod. Use the calculator for a cost estimate and your quotation for the confirmed rate."],
+  ["What details should I give ARS for an 8 mm steel quotation?", "Specify the 8 mm diameter, the grade on your order, the bar length, the quantity and the delivery location. Ask for any transport and handling charges to be listed separately."],
 ] as const;
 
 export default function EightMmSteelRodPage() {

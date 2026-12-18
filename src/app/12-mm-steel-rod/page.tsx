@@ -28,8 +28,8 @@ const facts = [
 ];
 
 const benefits = [
-  { title: "Commitment to ‘D’ Quality Expertise", body: "At ARS Steels, our dedication to superior craftsmanship is embodied in our ‘D’ Quality expertise, setting a high standard in the steel manufacturing industry. Each 8MM TMT bar is crafted with meticulous attention to detail, ensuring it meets rigorous strength, durability, and flexibility criteria. These properties are critical for both residential and commercial construction, providing the foundational strength that every builder and engineer relies upon." },
-  { title: "SGS Certified Assurance", body: "ARS Steels takes pride in the quality and reliability of our products, confirmed through our SGS certification. This globally recognised certification provides confidence that every 8MM steel rod is rigorously tested for safety and excellence." },
+  { title: "Commitment to ‘D’ Quality Expertise", body: "At ARS Steels, our dedication to superior craftsmanship is embodied in our ‘D’ Quality expertise, setting a high standard in the steel manufacturing industry. For 12 mm TMT bars, check the grade and diameter on your quotation against the project specification." },
+  { title: "SGS Certified Assurance", body: "ARS Steels takes pride in the quality and reliability of our products, confirmed through our SGS certification. Ask ARS for the test documentation that applies to your 12 mm steel order." },
 ];
 
 const applications = [
@@ -39,13 +39,12 @@ const applications = [
   "Ornamental and light structural frameworks",
 ];
 
-// The approved XML supplies this FAQ set verbatim, including its 8mm wording.
 const faqs = [
-  ["What is the weight of an 8mm steel rod per metre?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
-  ["How is the 8mm TMT bar weight useful in residential construction?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
-  ["Can an 8mm steel rod be used for decorative purposes?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
-  ["What are the benefits of using 8mm TMT bars for highway projects?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
-  ["Why should I choose ARS CRS Fe 550D TMT bars for my construction needs?", "The weight of an 8mm steel rod per metre is approximately 0.395 kg. This standard measurement helps in precise calculation and budgeting in construction projects, ensuring efficient use of materials."],
+  ["What is the nominal weight of a 12 mm TMT bar?", "The ARS weight chart lists 0.888 kg per metre, or about 0.89 kg per metre when rounded to two decimal places."],
+  ["How much does a 12 m long, 12 mm bar weigh?", "Using the nominal chart value, 0.888 kg/m × 12 m gives 10.656 kg, or about 10.66 kg per bar."],
+  ["How many 12 mm bars are in an ARS bundle?", "The ARS chart lists five bars. For bars approximately 40 ft long, the nominal bundle weight is 54.168 kg. ARS calculates the total before rounding the weight of each bar."],
+  ["Why does the estimated price use a different rod weight?", "The price table uses the mean weight of a 12 m rod from the ARS pricing workbook. The nominal chart is a separate reference for estimating quantities."],
+  ["How do I compare two quotations for 12 mm TMT bars?", "Match the grade, length, quantity and delivery location. Check whether the quoted rates include GST and whether freight, loading and unloading are charged separately."],
 ] as const;
 
 export default function TwelveMmSteelRodPage() {

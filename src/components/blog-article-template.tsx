@@ -261,6 +261,8 @@ export function BlogArticleTemplate({
   const cta = topicCta[article.category];
   const registryEntry = getBlogMigrationEntry(article.slug);
   const articleTitle = editorialPost?.title || registryEntry?.renderedH1 || registryEntry?.sourceH1 || registryEntry?.title || article.title;
+  const heroSummary = editorialPost?.heroSummary ?? registryEntry?.heroSummary ?? article.excerpt;
+  const quickTakeaway = editorialPost?.quickTakeaway ?? registryEntry?.quickTakeaway ?? heroSummary;
   const articleImage = editorialPost?.image || registryEntry?.featuredImage?.url || article.image;
   const articleImageAlt = editorialPost?.imageAlt || registryEntry?.featuredImage?.alt || article.imageAlt;
   const fallbackSections = sections.length
@@ -380,7 +382,7 @@ export function BlogArticleTemplate({
                 {articleTitle}
               </h1>
               <p className="mt-6 max-w-3xl text-base leading-8 text-white/74 md:text-lg">
-                {editorialPost?.heroSummary ?? article.excerpt}
+                {heroSummary}
               </p>
             </div>
 
@@ -467,7 +469,7 @@ export function BlogArticleTemplate({
                 </span>
                 <div>
                   <p className="font-display text-xl font-bold text-ink-900">Quick takeaway</p>
-                  <p className="mt-2 text-base leading-7 text-steel-700">{editorialPost?.quickTakeaway ?? editorialPost?.heroSummary ?? article.excerpt}</p>
+                  <p className="mt-2 text-base leading-7 text-steel-700">{quickTakeaway}</p>
                 </div>
               </div>
             </div>

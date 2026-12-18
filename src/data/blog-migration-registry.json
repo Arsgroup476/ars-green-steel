@@ -38,7 +38,8 @@
     "sanitizationNotes": [],
     "approvedChanges": [
       "2026-10-21 COR01: SEO-team Revision 3 approved the exact replacement of the calculation block below the 12 mm weight chart; corrected kg/m units, distinguished the 0.888 kg/m table nominal value from the 0.889 kg/m formula estimate, and removed the blanket tolerance percentage. All surrounding article content, table, URL, metadata, links, and design remain unchanged.",
-      "2026-10-23 COR05: SEO-team confirmed a single contextual link directly below the existing chart to the broader TMT steel bar weight guide. The COR01 calculation and surrounding article content remain unchanged."
+      "2026-10-23 COR05: SEO-team confirmed a single contextual link directly below the existing chart to the broader TMT steel bar weight guide. The COR01 calculation and surrounding article content remain unchanged.",
+      "P1 W3 replaces the two truncated previews. The article body, chart and worked example remain unchanged."
     ],
     "notes": "Source-of-truth values extracted from WordPress XML. Do not approve parity until the rendered article is compared section by section.",
     "reviewedAt": "2026-07-22T06:03:28.483871+00:00",
@@ -63,7 +64,9 @@
     "approvalNotes": [
       "ARS owner authorized implementation of ARS_Developer_Confirmed_Correction_v3.docx COR01 on 2026-10-21; earlier Revision 2 changes remain paused."
     ],
-    "issueDetails": []
+    "issueDetails": [],
+    "heroSummary": "A 12 mm TMT bar has a nominal weight of 0.888 kg per metre. One 12 m bar weighs about 10.66 kg.",
+    "quickTakeaway": "The ARS chart shows 10.834 kg for a 12 mm bar approximately 40 ft long. A 12 m bar is slightly shorter and weighs 10.656 kg on the same nominal basis."
   },
   {
     "originalUrl": "https://arsgroup.in/blog/5-benefits-of-choosing-ars-steel-tmt-bar-in-building-your-dream-home.html",
@@ -198,7 +201,7 @@
       "Uncategorized"
     ],
     "tags": [],
-    "fullContentHtml": "<img src=\"/ars-assets/blog-banners/inline/success-300x143.webp\" alt=\"\" width=\"668\" height=\"318\">\n\nIn the phases of creation of any construction project, every little detail matters.\n\nFrom the foundation to the finishing touches, each component plays a crucial role in ensuring the structural integrity and longevity of a building. Among these components, the weight of 8 mm TMT bar holds significant importance. Let's delve deeper into why understanding the <strong><a href=\"https://arsgroup.in/blog/tmt-steel-bar-weight.html\" target=\"_blank\" rel=\"noopener noreferrer\">weight of 8 mm TMT bars </a></strong>is essential in construction projects.\n\nWhen it comes to constructing buildings, bridges, or any infrastructure, the choice of materials is paramount. TMT bars, also known as Thermo-Mechanically Treated bars, are widely used in construction due to their superior strength, durability, and resistance to corrosion. Among the various sizes available, the 8 mm TMT bar is commonly used in smaller-scale construction projects, such as residential buildings, stir ups, beam, footings, and small structures.\n\nOne of the critical factors to consider when using 8 mm TMT bars is their weight. The 8 mm rod weight directly impacts the overall structural stability and load-bearing capacity of the construction. Specifically, this will help align the column and the beam’s main bars to withstand any sharp shear forces. Therefore, it is crucial to understand and calculate the 8mm TMT bar weight accurately.\n<h2>what is the weight of 8mm TMT rod?</h2>\nThe 8 mm TMT bar weight varies depending on its length and density. Typically, the weight of an 8 mm TMT bar ranges from 0.375 kilograms to 0.400 kilograms er meter. Knowing the weight of 8 mm TMT bars allows engineers and architects to make informed decisions regarding the design and construction of the project.\n\nIn construction projects, every gram matters. Even a slight variation in the weight of 8 mm TMT bars can have significant implications for the structural integrity of the building. Therefore, it is essential to use high-quality TMT bars with accurate weight specifications to ensure the safety and stability of the structure.\n\nMoreover, understanding the weight of 8 mm TMT bars is crucial for optimizing material usage and minimizing wastage. By calculating the precise weight of TMT bars required for a project, construction companies can streamline their procurement process, reduce costs, and improve efficiency.\n\nIn addition to structural considerations, the weight of 8 mm TMT bars also impacts transportation and handling logistics during construction. Heavy TMT bars can pose challenges in terms of transportation, loading, and unloading, leading to increased labour costs and delays in project timelines. Therefore, <strong><a href=\"https://arsgroup.in/blog/5-benefits-of-choosing-ars-steel-tmt-bar-in-building-your-dream-home.html\" target=\"_blank\" rel=\"noopener noreferrer\">choosing TMT bars </a></strong>with an optimal weight-to-strength ratio is essential for smooth project execution.\n\nIn conclusion, the weight of 8 mm TMT bars plays a pivotal role in construction projects. By understanding and accurately calculating the weight of these essential building materials, engineers, architects, and construction professionals can ensure the structural integrity, safety, and efficiency of their projects. As the foundation of any construction endeavour, the weight of 8 mm TMT bars should never be underestimated.",
+    "fullContentHtml": "<img src=\"/ars-assets/blog-banners/inline/success-300x143.webp\" alt=\"\" width=\"668\" height=\"318\">\n\nIn the phases of creation of any construction project, every little detail matters.\n\nFrom the foundation to the finishing touches, each component plays a crucial role in ensuring the structural integrity and longevity of a building. Among these components, the weight of 8 mm TMT bar holds significant importance. Let's delve deeper into why understanding the <strong><a href=\"https://arsgroup.in/blog/tmt-steel-bar-weight.html\" target=\"_blank\" rel=\"noopener noreferrer\">weight of 8 mm TMT bars </a></strong>is essential in construction projects.\n\nWhen it comes to constructing buildings, bridges, or any infrastructure, the choice of materials is paramount. TMT bars, also known as Thermo-Mechanically Treated bars, are widely used in construction due to their superior strength, durability, and resistance to corrosion. Among the various sizes available, the 8 mm TMT bar is commonly used in smaller-scale construction projects, such as residential buildings, stir ups, beam, footings, and small structures.\n\nOne of the critical factors to consider when using 8 mm TMT bars is their weight. The 8 mm rod weight directly impacts the overall structural stability and load-bearing capacity of the construction. Specifically, this will help align the column and the beam’s main bars to withstand any sharp shear forces. Therefore, it is crucial to understand and calculate the 8mm TMT bar weight accurately.\n<h2>what is the weight of 8mm TMT rod?</h2>\nMultiply the bar length in metres by 0.395 kg/m. An 8 mm bar weighs 4.740 kg at 12 m and 4.819 kg at 12.2 m, the length used for approximately 40 ft in the ARS chart.\n\nIn construction projects, every gram matters. Even a slight variation in the weight of 8 mm TMT bars can have significant implications for the structural integrity of the building. Therefore, it is essential to use high-quality TMT bars with accurate weight specifications to ensure the safety and stability of the structure.\n\nMoreover, understanding the weight of 8 mm TMT bars is crucial for optimizing material usage and minimizing wastage. By calculating the precise weight of TMT bars required for a project, construction companies can streamline their procurement process, reduce costs, and improve efficiency.\n\nIn addition to structural considerations, the weight of 8 mm TMT bars also impacts transportation and handling logistics during construction. Heavy TMT bars can pose challenges in terms of transportation, loading, and unloading, leading to increased labour costs and delays in project timelines. Therefore, <strong><a href=\"https://arsgroup.in/blog/5-benefits-of-choosing-ars-steel-tmt-bar-in-building-your-dream-home.html\" target=\"_blank\" rel=\"noopener noreferrer\">choosing TMT bars </a></strong>with an optimal weight-to-strength ratio is essential for smooth project execution.\n\nIn conclusion, the weight of 8 mm TMT bars plays a pivotal role in construction projects. By understanding and accurately calculating the weight of these essential building materials, engineers, architects, and construction professionals can ensure the structural integrity, safety, and efficiency of their projects. As the foundation of any construction endeavour, the weight of 8 mm TMT bars should never be underestimated.",
     "excerptHtml": "",
     "images": [
       {
@@ -216,12 +219,14 @@
     "yoastMetaDescription": "Discover the weight per meter of 8mm rods and learn steel bar weight calculation techniques. The tmt rod weight can be calculated using a rods density and length.",
     "focusKeyword": "8 mm rod weight, 8 mm tmt bar weight, weight of 8 mm tmt bar",
     "migrationStatus": "Migrated — approved",
-    "contentParityStatus": "Exact match",
+    "contentParityStatus": "Approved editorial improvement",
     "seoParityStatus": "Exact match",
     "redirectStatus": "Exact route required",
     "htmlSanitizationStatus": "Passed",
     "sanitizationNotes": [],
-    "approvedChanges": [],
+    "approvedChanges": [
+      "P1 W2 corrects the 8 mm nominal weights in the hero, takeaway and weight paragraph. The original heading and both contextual links remain."
+    ],
     "notes": "Source-of-truth values extracted from WordPress XML. Do not approve parity until the rendered article is compared section by section.",
     "reviewedAt": "2026-07-22T06:03:28.483871+00:00",
     "reviewedBy": "Codex XML parity review",
@@ -243,7 +248,9 @@
       "structuredData": "Article JSON-LD generated from XML-backed title, description, image, author, canonical, and dates in src/components/blog-article-template.tsx."
     },
     "approvalNotes": [],
-    "issueDetails": []
+    "issueDetails": [],
+    "heroSummary": "An 8 mm TMT bar weighs 0.395 kg per metre on the ARS nominal weight chart. One 12 m bar weighs 4.74 kg.",
+    "quickTakeaway": "Check the length before counting rods. Ten 12 m bars weigh about 47.40 kg in total. The ARS chart lists 48.190 kg for a bundle of ten bars approximately 40 ft long."
   },
   {
     "originalUrl": "https://arsgroup.in/blog/average-house-construction-cost-in-india-per-square-feet.html",
@@ -4202,7 +4209,8 @@
     "approvedChanges": [
       "2026-09-19 HCV-supplied content update replaces the visible article with the approved 8mm–32mm weight chart, diameter sections, calculation guidance, tolerance explanation, FAQs and conclusion while preserving the existing URL.",
       "Updated the SEO title, meta description, visible H1, archive title, excerpt, reading time, internal links and modified date.",
-      "Added a responsive semantic comparison table, accessible FAQ disclosures, curated section navigation and contextual calculator action."
+      "Added a responsive semantic comparison table, accessible FAQ disclosures, curated section navigation and contextual calculator action.",
+      "P1 W1 adds the nominal 12 m comparison, length note and separate 8 mm guide and product links. Only the takeaway changes in the shared article header."
     ],
     "notes": "The XML-backed fullContentHtml remains preserved as historical migration evidence. The approved HCV editorial replacement is rendered by src/components/tmt-steel-bar-weight-guide.tsx through the shared article template.",
     "reviewedAt": "2026-09-19T18:06:41+05:30",
@@ -4229,7 +4237,8 @@
       "All supplied nominal, minimum, maximum, bundle and bars-per-tonne figures were implemented without changing their values.",
       "The 40 ft calculation basis remains approximately 12.2 metres as stated in the supplied content."
     ],
-    "issueDetails": []
+    "issueDetails": [],
+    "quickTakeaway": "A 12 mm TMT bar weighs about 10.66 kg at 12 m and 10.83 kg at approximately 40 ft. Check the length on your quotation before estimating the total weight of your order."
   },
   {
     "originalUrl": "https://arsgroup.in/blog/top-key-factors-that-affect-tmt-steel-bar-price-in-india.html",

@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Steel weights, Phase 1 staging
+
+[W1–W5 review](docs/content-migration/steel-weight-phase-one.md) covers the three weight guides and two product pages. The 12 mm product stats remain at 0.890 kg/m. Keep R1 and R2 on hold pending verified pricing records. Production requires separate approval.
+
 ## Enquiry consent release, 16 December 2026
 
 All six sales forms passed the [staging checks](docs/enquiry-delivery.md#staging-checks-on-16-december). ARS approved deployment. Migration 002 and the four worksheet headers are in place. Preserve the new columns on rollback. Follow the [release checklist](docs/enquiry-delivery.md#release-checklist) to verify live delivery.
