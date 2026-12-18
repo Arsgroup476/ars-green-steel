@@ -9,6 +9,8 @@ export type BlogMigrationEntry = {
   renderedH1?: string;
   archiveTitle?: string;
   excerpt?: string;
+  heroSummary?: string;
+  quickTakeaway?: string;
   readTime?: string;
   publishDate: string;
   modifiedDate: string;
