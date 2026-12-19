@@ -390,13 +390,15 @@ export function BlogArticleTemplate({
               <p className="font-technical text-xs font-medium uppercase tracking-[0.2em] text-white/54">
                 Article guide
               </p>
-              <div className="mt-5 grid grid-cols-2 gap-6">
-                <div>
-                  <strong className="block font-display text-3xl font-bold text-white">
-                    {visibleArticleHeadings.length}
-                  </strong>
-                  <span className="mt-1 block text-sm text-white/58">{editorialPost?.guideLabel ?? "Sections"}</span>
-                </div>
+              <div className={hasArticleNavigation ? "mt-5 grid grid-cols-2 gap-6" : "mt-5"}>
+                {hasArticleNavigation ? (
+                  <div>
+                    <strong className="block font-display text-3xl font-bold text-white">
+                      {visibleArticleHeadings.length}
+                    </strong>
+                    <span className="mt-1 block text-sm text-white/58">{editorialPost?.guideLabel ?? "Sections"}</span>
+                  </div>
+                ) : null}
                 <div>
                   <strong className="block font-display text-3xl font-bold text-white">
                     {article.readTime.replace(" min read", "")}
@@ -615,7 +617,9 @@ function RelatedArticleCard({ article }: { article: BlogArchiveArticle }) {
             {article.title}
           </Link>
         </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-7 text-steel-700">{article.excerpt}</p>
+        <p className={`mt-3 text-sm leading-7 text-steel-700${article.showFullExcerpt ? "" : " line-clamp-3"}`}>
+          {article.excerpt}
+        </p>
         <Link
           href={article.href}
           className="focus-ring mt-auto inline-flex min-h-11 items-end gap-2 pt-5 text-sm font-bold text-brand-blue transition hover:text-brand-red"

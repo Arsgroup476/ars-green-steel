@@ -11,6 +11,7 @@ const staticRoutes = [
   "/about-us",
   "/ars-binders",
   "/become-a-steel-distributor",
+  "/blog",
   "/bridges-projects-tmt-steel-bars",
   "/clients",
   "/contact",

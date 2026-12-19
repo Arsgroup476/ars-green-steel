@@ -4,20 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
+import { archivePath, articlesPerPage } from "@/lib/blog-pagination";
 import {
   blogCategories,
   type BlogArchiveArticle,
 } from "@/lib/blog-content";
 
-const INITIAL_ARTICLE_COUNT = 12;
-const LOAD_MORE_COUNT = 9;
+const paginationStyle =
+  "focus-ring inline-flex min-h-12 items-center justify-center rounded-[8px] border border-brand-blue px-6 text-sm font-bold text-brand-blue transition hover:bg-brand-blue hover:text-white";
 
 type ActiveCategory = (typeof blogCategories)[number];
 
-export function BlogArchive({ articles }: { articles: BlogArchiveArticle[] }) {
+export function BlogArchive({ articles, page }: { articles: BlogArchiveArticle[]; page: number }) {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<ActiveCategory>("All topics");
-  const [visibleCount, setVisibleCount] = useState(INITIAL_ARTICLE_COUNT);
+  const [visibleCount, setVisibleCount] = useState(articlesPerPage);
 
   const filteredArticles = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -35,17 +36,26 @@ export function BlogArchive({ articles }: { articles: BlogArchiveArticle[] }) {
     });
   }, [activeCategory, articles, query]);
 
-  const visibleArticles = filteredArticles.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredArticles.length;
+  // The server and hydration use the requested slice. Search always spans the full library.
+  const filtering = Boolean(query.trim()) || activeCategory !== "All topics";
+  const start = filtering ? 0 : (page - 1) * articlesPerPage;
+  const visibleArticles = filteredArticles.slice(start, start + visibleCount);
+  const end = start + visibleArticles.length;
+  const hasMore = end < filteredArticles.length;
+  const nextPage = page + visibleCount / articlesPerPage;
+
+  function loadMore() {
+    setVisibleCount((count) => count + articlesPerPage);
+  }
 
   function selectCategory(category: ActiveCategory) {
     setActiveCategory(category);
-    setVisibleCount(INITIAL_ARTICLE_COUNT);
+    setVisibleCount(articlesPerPage);
   }
 
   function clearSearch() {
     setQuery("");
-    setVisibleCount(INITIAL_ARTICLE_COUNT);
+    setVisibleCount(articlesPerPage);
   }
 
   return (
@@ -74,7 +84,7 @@ export function BlogArchive({ articles }: { articles: BlogArchiveArticle[] }) {
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
-                setVisibleCount(INITIAL_ARTICLE_COUNT);
+                setVisibleCount(articlesPerPage);
               }}
               placeholder="Search articles or topics"
               className="min-w-0 flex-1 bg-transparent text-base text-ink-900 outline-none placeholder:text-grey-600"
@@ -120,7 +130,7 @@ export function BlogArchive({ articles }: { articles: BlogArchiveArticle[] }) {
 
         <div className="mt-8 flex items-center justify-between gap-4">
           <p className="text-sm font-medium text-grey-600" aria-live="polite">
-            Showing {Math.min(visibleArticles.length, filteredArticles.length)} of{" "}
+            Showing {start ? `${start + 1}–${end}` : end} of{" "}
             {filteredArticles.length} articles
           </p>
           {(query || activeCategory !== "All topics") && (
@@ -164,16 +174,37 @@ export function BlogArchive({ articles }: { articles: BlogArchiveArticle[] }) {
           </div>
         )}
 
-        {hasMore ? (
-          <div className="mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setVisibleCount((count) => count + LOAD_MORE_COUNT)}
-              className="focus-ring inline-flex min-h-12 items-center justify-center rounded-[8px] border border-brand-blue px-6 text-sm font-bold text-brand-blue transition hover:bg-brand-blue hover:text-white"
-            >
-              Load more articles
-            </button>
-          </div>
+        {filtering ? (
+          hasMore ? (
+            <div className="mt-10 flex justify-center">
+              <button type="button" onClick={loadMore} className={paginationStyle}>
+                Load more articles
+              </button>
+            </div>
+          ) : null
+        ) : hasMore || page > 1 ? (
+          <nav aria-label="Article pages" className="mt-10 flex flex-wrap justify-center gap-4">
+            {page > 1 ? (
+              <a href={archivePath(page - 1)} rel="prev" className={paginationStyle}>
+                Previous articles
+              </a>
+            ) : null}
+            {hasMore ? (
+              <a
+                href={archivePath(nextPage)}
+                rel="next"
+                className={paginationStyle}
+                onClick={(event) => {
+                  // Enhance only page one's ordinary click. New tabs and plain HTML follow the link.
+                  if (page !== 1 || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  loadMore();
+                }}
+              >
+                {page === 1 ? "Load more articles" : "Next articles"}
+              </a>
+            ) : null}
+          </nav>
         ) : null}
       </div>
     </section>
@@ -216,7 +247,9 @@ function ArticleCard({ article }: { article: BlogArchiveArticle }) {
             {article.title}
           </Link>
         </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-7 text-steel-700">{article.excerpt}</p>
+        <p className={`mt-3 text-sm leading-7 text-steel-700${article.showFullExcerpt ? "" : " line-clamp-3"}`}>
+          {article.excerpt}
+        </p>
 
         <Link
           href={article.href}

@@ -19,6 +19,7 @@ export type BlogArchiveArticle = {
   href: string;
   title: string;
   excerpt: string;
+  showFullExcerpt?: boolean;
   category: BlogCategory;
   dateLabel: string | null;
   dateValue: number;
@@ -211,6 +212,7 @@ export function getBlogArchiveArticles(releases: EditorialBlogPost[] = []): Blog
         href: page.path,
         title,
         excerpt: migrationEntry?.excerpt || getBlogExcerpt(page, title),
+        showFullExcerpt: migrationEntry?.showFullExcerpt,
         category,
         ...date,
         readTime: migrationEntry?.readTime || getReadTime(page),
@@ -218,7 +220,9 @@ export function getBlogArchiveArticles(releases: EditorialBlogPost[] = []): Blog
         imageAlt: featuredImage?.alt ?? `${category} guide from ARS Green Steel`,
       };
     })
-    .sort((a, b) => b.dateValue - a.dateValue || a.title.localeCompare(b.title));
+    .sort((a, b) =>
+      b.dateValue - a.dateValue || a.title.localeCompare(b.title) || a.slug.localeCompare(b.slug),
+    );
 
   return [...releases.map(toEditorialArticle), ...editorialBlogPosts.map(toEditorialArticle), ...migratedArticles];
 }
