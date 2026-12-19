@@ -19,7 +19,7 @@ import { SectionKicker } from "@/components/section-kicker";
 import { ResponsiveHeroImage } from "@/components/responsive-hero-image";
 import { SiteHeader } from "@/components/site-header";
 import { ProductLeadCaptureForm } from "@/components/product-lead-capture-form";
-import { FaqList } from "@/components/faq-list";
+import { FaqListWithSchema } from "@/components/faq-schema";
 import { PhysicalChemicalPropertiesTable } from "@/components/physical-chemical-properties-table";
 import { createProductPageWebPageJsonLd, serializeJsonLd } from "@/lib/product-page-schema";
 
@@ -236,7 +236,7 @@ export default function Ars550DPage() {
       </MotionSection>
 
       <MotionSection className="bg-white py-20 md:py-24">
-        <div className="ars-container max-w-5xl"><h2 className="text-center font-display text-[clamp(2rem,3.4vw,2.25rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink-900">FAQs</h2><FaqList className="mt-10 rounded-2xl border border-surface-100 bg-white px-6" items={faqs.map(([question, answer]) => ({ question, answer }))} /></div>
+        <div className="ars-container max-w-5xl"><h2 className="text-center font-display text-[clamp(2rem,3.4vw,2.25rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink-900">FAQs</h2><FaqListWithSchema className="mt-10 rounded-2xl border border-surface-100 bg-white px-6" items={faqs.map(([question, answer]) => ({ question, answer }))} /></div>
       </MotionSection>
 
       <MotionSection className="relative overflow-hidden bg-brand-blue py-20"><div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 15% 50%, rgba(222,18,26,0.7) 0%, transparent 55%)" }} /><div className="ars-container relative z-10"><SectionKicker variant="light">READY TO BUILD</SectionKicker><h2 className="mt-5 font-display text-[clamp(2rem,3.4vw,2.25rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white">Choose ARS Fe 550D for Your Next Project</h2><p className="mt-3 max-w-[540px] text-[14px] leading-[1.7] text-white/75">Get a Quote for ARS Fe 550D</p></div></MotionSection>

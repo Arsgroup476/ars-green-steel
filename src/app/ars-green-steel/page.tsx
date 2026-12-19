@@ -14,7 +14,7 @@ import {
   GreenSteelRoadmap,
   GreenSteelVideoReveal,
 } from "@/components/ars-green-steel-section-motion";
-import { FaqList } from "@/components/faq-list";
+import { FaqListWithSchema } from "@/components/faq-schema";
 import { SectionKicker } from "@/components/section-kicker";
 import { ResponsiveHeroImage } from "@/components/responsive-hero-image";
 import { SiteHeader } from "@/components/site-header";
@@ -421,7 +421,7 @@ export default function ArsGreenSteelPage() {
       </section>
 
       <section className="bg-[#F6F8F1] py-20 lg:py-28">
-        <div className="ars-container max-w-4xl"><GreenSteelReveal><SectionKicker>FAQs</SectionKicker><h2 className="section-title">Green Steel Questions, Answered.</h2><div className="mt-10"><FaqList items={faqs.map(([question, answer]) => ({ question, answer }))} /></div></GreenSteelReveal></div>
+        <div className="ars-container max-w-4xl"><GreenSteelReveal><SectionKicker>FAQs</SectionKicker><h2 className="section-title">Green Steel Questions, Answered.</h2><div className="mt-10"><FaqListWithSchema items={faqs.map(([question, answer]) => ({ question, answer }))} /></div></GreenSteelReveal></div>
       </section>
 
       <GreenSteelReveal className="[&>section]:!bg-[#123D2B]"><ContactCta eyebrow="BUILD GREENER" headline="Ready to Build Smarter with ARS Green Steel?" body="Talk to our team about choosing the right certified green steel solution for your next project. Get product guidance, technical support, and certification documentation." primaryLabel="Request Quote" primaryHref="/request-quote" secondaryLabel="Talk to Experts" secondaryHref="/contact" tone="solid" /></GreenSteelReveal>

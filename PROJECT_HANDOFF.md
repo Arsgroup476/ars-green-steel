@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## FAQ schema staging review, 19 December 2026
+
+[23 pages with 146 existing FAQ pairs](docs/content-migration/faq-schema-23.md) now publish FAQPage on the preview branch. Check all 49 pages against the live text before release. Production remains at ARS `664a1378` from the approved December P1 blog release. R1 and R2 remain on hold.
+
 ## December P1 blog changes in preview
 
 [Review P1-01 through P1-06](docs/content-migration/december-p1-blog.md) before release. ARS technical approval, sources, reviewer and dates remain outstanding for the four technical articles. Keep their incoming links with the corresponding articles. This branch has no production approval. R1 and R2 remain on hold.

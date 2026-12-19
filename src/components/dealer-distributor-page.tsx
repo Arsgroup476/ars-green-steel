@@ -6,7 +6,7 @@ import { ContactCta } from "@/components/contact-cta";
 import { SectionKicker } from "@/components/section-kicker";
 import { ResponsiveHeroImage } from "@/components/responsive-hero-image";
 import { SiteHeader } from "@/components/site-header";
-import { FaqList } from "@/components/faq-list";
+import { FaqListWithSchema } from "@/components/faq-schema";
 
 const products = [
   { title: "ARS CRS Fe 550D TMT Bars", body: "A corrosion-resistant TMT solution for projects exposed to moisture, salinity, high TDS, and demanding environments.", href: "/product-crs-550d", label: "Explore ARS CRS Fe 550D", image: "/ars-assets/logos/ARSCRS550D.png" },
@@ -96,7 +96,7 @@ export function DealerDistributorPage() {
       </section>
 
       <section className="bg-[#F4F7FF] py-20 lg:py-24">
-        <div className="ars-container max-w-4xl"><SectionKicker>FAQS</SectionKicker><FaqList className="mt-8" items={faqs.map(([question, answer]) => ({ question, answer }))} /></div>
+        <div className="ars-container max-w-4xl"><SectionKicker>FAQS</SectionKicker><FaqListWithSchema className="mt-8" items={faqs.map(([question, answer]) => ({ question, answer }))} /></div>
       </section>
 
       <ContactCta eyebrow="DEALER & DISTRIBUTOR ENQUIRY" headline="Build a stronger supply partnership with ARS." body="Connect with the ARS team to discuss your dealer or distributor enquiry, product requirements, and next steps." primaryLabel="Become a Dealer" primaryHref="/become-a-steel-distributor" primaryClassName="bg-brand-blue hover:bg-brand-blue-dark" secondaryLabel="Explore our network" secondaryHref="/our-network" />

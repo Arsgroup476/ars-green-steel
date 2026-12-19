@@ -13,7 +13,7 @@ import {
   Gauge,
 } from "lucide-react";
 import { MotionSection } from "@/components/motion-section";
-import { FaqList } from "@/components/faq-list";
+import { FaqListWithSchema } from "@/components/faq-schema";
 import { QualityDocumentGallery } from "@/components/quality-document-gallery";
 import { SectionKicker } from "@/components/section-kicker";
 import { ResponsiveHeroImage } from "@/components/responsive-hero-image";
@@ -390,7 +390,7 @@ export default function OurQualityPage() {
               <SectionKicker variant="brand">ARS Quality Policy</SectionKicker>
               <h2 className="section-title">Frequently Asked Questions</h2>
             </div>
-            <FaqList items={faqs.map(({ question, answer }) => ({ question, answer }))} />
+            <FaqListWithSchema items={faqs.map(({ question, answer }) => ({ question, answer }))} />
           </div>
         </div>
       </MotionSection>
