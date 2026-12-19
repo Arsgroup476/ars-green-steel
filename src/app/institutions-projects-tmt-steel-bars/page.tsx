@@ -14,7 +14,7 @@ import {
 import { ContactCta } from "@/components/contact-cta";
 import { ProjectSectionMotion as MotionSection } from "@/components/project-motion";
 import { SectionKicker } from "@/components/section-kicker";
-import { FaqList } from "@/components/faq-list";
+import { FaqListWithSchema } from "@/components/faq-schema";
 import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
@@ -123,7 +123,7 @@ export default function InstitutionsProjectsPage() {
       </MotionSection>
 
       <MotionSection className="bg-white py-20 md:py-28">
-        <div className="ars-container grid gap-12 lg:grid-cols-[0.34fr_0.66fr]"><div><SectionKicker>Frequently asked questions</SectionKicker><h2 className="section-title">Institutional-project questions, answered.</h2></div><FaqList items={faqs.map(([question, answer]) => ({ question, answer }))} /></div>
+        <div className="ars-container grid gap-12 lg:grid-cols-[0.34fr_0.66fr]"><div><SectionKicker>Frequently asked questions</SectionKicker><h2 className="section-title">Institutional-project questions, answered.</h2></div><FaqListWithSchema items={faqs.map(([question, answer]) => ({ question, answer }))} /></div>
       </MotionSection>
 
       <ContactCta eyebrow="Institutional projects" headline="Build with Confidence. Build with ARS." body="Whether you’re planning a new institutional project or specifying reinforcement for long-term performance, our team is here to help." primaryLabel="Contact Our Team" primaryHref="/contact" secondaryLabel="Find a Dealer" secondaryHref="/our-network" />

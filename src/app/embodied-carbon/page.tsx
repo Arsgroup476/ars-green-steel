@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Factory, FileCheck2, Recycle, Zap } from "lucide-react";
 import { MotionSection } from "@/components/motion-section";
 import { SectionKicker } from "@/components/section-kicker";
-import { FaqList } from "@/components/faq-list";
+import { FaqListWithSchema } from "@/components/faq-schema";
 import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
@@ -86,7 +86,7 @@ export default function EmbodiedCarbonPage() {
         </dl>
       </div>
     </MotionSection>
-    <MotionSection className="bg-surface-50 py-20 lg:py-24"><div className="ars-container max-w-4xl"><SectionKicker>FAQs</SectionKicker><FaqList className="mt-8" items={faqs.map(([question, answer]) => ({ question, answer }))} /></div></MotionSection>
+    <MotionSection className="bg-surface-50 py-20 lg:py-24"><div className="ars-container max-w-4xl"><SectionKicker>FAQs</SectionKicker><FaqListWithSchema className="mt-8" items={faqs.map(([question, answer]) => ({ question, answer }))} /></div></MotionSection>
     <MotionSection className="bg-brand-blue py-20 text-white lg:py-24"><div className="ars-container grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"><div className="max-w-3xl"><SectionKicker variant="light">BUILD RESPONSIBLY</SectionKicker><h2 className="mt-5 font-display text-[clamp(2rem,3.4vw,2.8rem)] font-bold leading-[1.08]">Reduce the Carbon Footprint of Your Next Project</h2><p className="mt-6 max-w-3xl text-base leading-8 text-white/75 lg:text-lg">Choose certified green steel backed by independently verified environmental performance. Talk to our team to find the right solution for your next residential, commercial, or infrastructure project.</p></div><div className="flex flex-wrap gap-3 lg:justify-end"><Link href="/ars-green-steel" className="focus-ring inline-flex h-12 items-center gap-2 rounded-[6px] bg-brand-red px-6 text-sm font-bold text-white transition hover:bg-brand-red-dark">Explore ARS Green Steel <ArrowRight size={16} /></Link><Link href="/green-certifications" className="focus-ring inline-flex h-12 items-center gap-2 rounded-[6px] border border-white/30 px-6 text-sm font-bold text-white transition hover:bg-white hover:text-ink-900">View Certificates <ArrowRight size={16} /></Link></div></div></MotionSection>
     </main>;
 }

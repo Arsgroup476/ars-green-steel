@@ -1,5 +1,9 @@
 # Implemented-page evidence audit
 
+## FAQ structured data, 19 December 2026
+
+[FAQ parity checks](faq-schema-23.md) cover the 15 accordion pages and eight editorial articles that previously lacked FAQPage. All 272 pairs on the 49 FAQ pages matched the production text in the local build. Other structured data and published article content were preserved. Staging only.
+
 ## December P1 blog preview
 
 [Article and archive checks](december-p1-blog.md) cover seven revised articles, four incoming links, six related cards and nine archive pages. The public weight chart and product pages are unchanged. Keep the technical changes and dependent links in preview pending ARS review.

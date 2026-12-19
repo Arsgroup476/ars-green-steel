@@ -17,7 +17,7 @@ import { ProductDetailReveal, ProductDetailSectionMotion as MotionSection } from
 import { SectionKicker } from "@/components/section-kicker";
 import { SiteHeader } from "@/components/site-header";
 import { ProductLeadCaptureForm } from "@/components/product-lead-capture-form";
-import { FaqList } from "@/components/faq-list";
+import { FaqListWithSchema } from "@/components/faq-schema";
 import { createProductPageWebPageJsonLd, serializeJsonLd } from "@/lib/product-page-schema";
 
 export const metadata = createPageMetadata({
@@ -321,7 +321,7 @@ export default function ArsBindersPage() {
       <MotionSection className="bg-surface-50 py-20 md:py-24">
         <div className="ars-container max-w-5xl">
           <h2 className="text-center font-display text-[clamp(2rem,3.4vw,2.25rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink-900">FAQs</h2>
-          <FaqList className="mt-10 rounded-[8px] border border-surface-100 bg-white px-6" items={faqs.map(([question, answer]) => ({ question, answer }))} />
+          <FaqListWithSchema className="mt-10 rounded-[8px] border border-surface-100 bg-white px-6" items={faqs.map(([question, answer]) => ({ question, answer }))} />
         </div>
       </MotionSection>
 

@@ -6,6 +6,7 @@ import { ContactCta } from "@/components/contact-cta";
 import { SectionKicker } from "@/components/section-kicker";
 import { SiteHeader } from "@/components/site-header";
 import { FaqList } from "@/components/faq-list";
+import { FaqJsonLd } from "@/components/faq-schema";
 import { ProjectSectionMotion } from "@/components/project-motion";
 
 type ProjectTypePageProps = {
@@ -23,6 +24,7 @@ type ProjectTypePageProps = {
   relatedLinks: { label: string; href: string }[];
   faqSection: { eyebrow: string; title: string };
   faq: { question: string; answer: string }[];
+  includeFaqSchema?: boolean;
   projectMotion?: boolean;
 };
 
@@ -45,6 +47,7 @@ export function ProjectTypePage({
   relatedLinks,
   faqSection,
   faq,
+  includeFaqSchema = false,
   projectMotion = false,
 }: ProjectTypePageProps) {
   const Section = projectMotion ? ProjectSectionMotion : "section";
@@ -52,6 +55,7 @@ export function ProjectTypePage({
     <main className="min-h-screen bg-surface-50 text-ink-900">
       {projectMotion ? <noscript><style>{"[data-project-motion] { opacity: 1 !important; transform: none !important; }"}</style></noscript> : null}
       <SiteHeader />
+      {includeFaqSchema ? <FaqJsonLd items={faq} /> : null}
 
       <Section className="ars-page-hero min-h-[560px] md:min-h-[600px] lg:h-[680px] lg:min-h-[680px] lg:max-h-[680px] relative isolate flex items-center overflow-hidden bg-ink-950 py-20 text-white md:py-28">
         <div className="steel-grid absolute inset-0 opacity-35" aria-hidden="true" />

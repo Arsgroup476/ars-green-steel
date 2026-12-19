@@ -12,6 +12,7 @@ import {
   SearchCheck,
   ShieldCheck,
 } from "lucide-react";
+import { FaqJsonLd } from "@/components/faq-schema";
 import { ContactCta } from "@/components/contact-cta";
 import { ResponsiveHeroImage } from "@/components/responsive-hero-image";
 import { SectionKicker } from "@/components/section-kicker";
@@ -180,6 +181,35 @@ function decodeHeadingText(value: string) {
     .trim();
 }
 
+// The older editorial posts keep their FAQs in the same HTML as the article.
+// Strip inline formatting without separating split words or punctuation.
+function editorialFaqText(html: string) {
+  return decodeHeadingText(html.replace(/<\/p>|<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, ""));
+}
+
+function editorialFaqs(post: EditorialBlogPost) {
+  if (post.faqs) {
+    return post.faqs.map(({ question, answerHtml }) => ({
+      question,
+      answer: editorialFaqText(answerHtml),
+    }));
+  }
+
+  // Only read H3s under an explicit FAQ heading, stopping at the next H2.
+  const section = post.bodyHtml.split(/<h2\b[^>]*>/i).slice(1).find((part) => {
+    const [heading] = part.split(/<\/h2>/i, 1);
+    return /^(?:FAQs?|Frequently asked questions)\b/i.test(editorialFaqText(heading));
+  });
+
+  if (!section) return [];
+  return section.split(/<h3\b[^>]*>/i).slice(1).flatMap((part) => {
+    const [title, body] = part.split(/<\/h3>/i);
+    const question = editorialFaqText(title);
+    const answer = editorialFaqText(body ?? "");
+    return question && answer ? [{ question, answer }] : [];
+  });
+}
+
 function prepareArticleHtml(html: string, guideFromH2 = false) {
   const headings: ArticleHeading[] = [];
   const idCounts = new Map<string, number>();
@@ -320,24 +350,7 @@ export function BlogArticleTemplate({
   const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
   const faqs = isTmtSteelBarWeightGuide
     ? tmtSteelBarWeightFaqs
-    : editorialPost?.faqs?.map(({ question, answerHtml }) => ({
-        question,
-        answer: decodeHeadingText(answerHtml.replace(/<[^>]*>/g, "")),
-      }));
-  const faqJsonLdString = faqs?.length
-    ? JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      }).replace(/</g, "\\u003c")
-    : null;
+    : editorialPost ? editorialFaqs(editorialPost) : [];
 
   return (
     <main id="main-content" className="min-h-screen overflow-x-clip bg-white text-ink-900">
@@ -346,12 +359,7 @@ export function BlogArticleTemplate({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString }}
       />
-      {faqJsonLdString ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: faqJsonLdString }}
-        />
-      ) : null}
+      <FaqJsonLd items={faqs} />
 
       <section className={`ars-page-hero min-h-[560px] md:min-h-[600px] lg:h-[680px] lg:min-h-[680px] lg:max-h-[680px] relative overflow-hidden bg-bg-dark text-white${editorialPost?.heroSummary ? " blog-guide-hero" : ""}`}>
         <ResponsiveHeroImage
