@@ -1,5 +1,9 @@
 # Implemented-page evidence audit
 
+## December P1 blog preview
+
+[Article and archive checks](december-p1-blog.md) cover seven revised articles, four incoming links, six related cards and nine archive pages. The public weight chart and product pages are unchanged. Keep the technical changes and dependent links in preview pending ARS review.
+
 ## Steel weight guides and product pages, Phase 1
 
 The [W1–W5 comparison](steel-weight-phase-one.md) records the approved corrections against the migrated content and current public pages. The 8 mm guide retains its two article links and heading ID. The 12 mm guide keeps the previous worked example. Both product pages use size-specific answers for the accordion and FAQPage. Pricing and calculator behaviour remain outside this staging change.

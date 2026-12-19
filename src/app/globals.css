@@ -608,6 +608,7 @@ main h1.blog-editorial-title {
 .blog-source-content .guide-table { display: table; width: 100%; margin: 0; line-height: 1.6; }
 .blog-source-content .guide-table :is(th, td) { vertical-align: top; overflow-wrap: anywhere; }
 .blog-source-content .guide-table :is(th, td):first-child { width: 36%; }
+.blog-source-content .concrete-comparison :is(th, td):first-child { width: 50%; }
 .blog-source-content .guide-table th { background: var(--brand-blue); color: white; }
 .blog-source-content .guide-table tbody tr:nth-child(even) { background: var(--surface-50); }
 .ars-page-hero.blog-guide-hero { display: grid; height: auto; max-height: none; }

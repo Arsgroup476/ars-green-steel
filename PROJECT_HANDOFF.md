@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## December P1 blog changes in preview
+
+[Review P1-01 through P1-06](docs/content-migration/december-p1-blog.md) before release. ARS technical approval, sources, reviewer and dates remain outstanding for the four technical articles. Keep their incoming links with the corresponding articles. This branch has no production approval. R1 and R2 remain on hold.
+
 ## Steel weights, Phase 1 staging
 
 [W1–W5 review](docs/content-migration/steel-weight-phase-one.md) covers the three weight guides and two product pages. The 12 mm product stats remain at 0.890 kg/m. Keep R1 and R2 on hold pending verified pricing records. Production requires separate approval.

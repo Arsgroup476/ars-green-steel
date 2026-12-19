@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
+import { cache } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, BookOpen, CalendarDays } from "lucide-react";
@@ -7,17 +9,37 @@ import { ContactCta } from "@/components/contact-cta";
 import { SectionKicker } from "@/components/section-kicker";
 import { SiteHeader } from "@/components/site-header";
 import { getBlogArchiveArticles, type BlogArchiveArticle } from "@/lib/blog-content";
+import { archivePath, articlesPerPage } from "@/lib/blog-pagination";
 import { getBlogPublication } from "@/lib/blog-publication";
 import { defaultSocialImage, getSeoMetadata, isIndexingEnabled, toProductionUrl } from "@/lib/site-metadata";
 
 const seo = getSeoMetadata("/blog.html");
-const blogUrl = toProductionUrl("/blog");
+
+type ArchiveProps = {
+  searchParams: Promise<{ page?: string | string[] }>;
+};
+
+const getArchive = cache(async (value: string | string[] | undefined) => {
+  if (value === "1") permanentRedirect("/blog");
+  if (value !== undefined && (typeof value !== "string" || !/^[1-9]\d*$/.test(value))) {
+    notFound();
+  }
+
+  const page = Number(value ?? 1);
+  const { posts } = await getBlogPublication();
+  const seen = new Set<string>();
+  const articles = getBlogArchiveArticles(posts).filter(({ slug }) => {
+    if (seen.has(slug)) return false;
+    seen.add(slug);
+    return true;
+  });
+  if (page > Math.ceil(articles.length / articlesPerPage)) notFound();
+  return { page, articles, url: toProductionUrl(archivePath(page)) };
+});
 
 const blogCollectionJsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": `${blogUrl}#webpage`,
-  url: blogUrl,
   name: "Blog | ARS Group",
   description:
     "Explore the latest blogs from ARS Group covering TMT bars, steel manufacturing, construction techniques, green steel, engineering insights and industry trends.",
@@ -40,29 +62,30 @@ const blogCollectionJsonLd = {
   ],
 };
 
-const blogCollectionJsonLdString = JSON.stringify(blogCollectionJsonLd).replace(/</g, "\\u003c");
-
-export const metadata: Metadata = {
-  title: seo?.title ?? "Steel and Construction Knowledge Center | ARS Green Steel",
-  description: seo?.description ?? "Explore ARS guides on TMT steel, construction planning, product quality, green steel, manufacturing, and industry developments.",
-  robots: { index: isIndexingEnabled, follow: isIndexingEnabled },
-  alternates: {
-    canonical: blogUrl,
-  },
-  openGraph: {
-    title: seo?.title ?? "Steel and Construction Knowledge Center | ARS Green Steel",
-    description: seo?.description ?? "Practical guidance for better steel selection, safer construction, and more confident project decisions.",
-    url: blogUrl,
-    type: "website",
-    images: [{ url: toProductionUrl(defaultSocialImage) }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: seo?.title ?? "Steel and Construction Knowledge Center | ARS Green Steel",
-    description: seo?.description ?? "Practical guidance for better steel selection, safer construction, and more confident project decisions.",
-    images: [toProductionUrl(defaultSocialImage)],
-  },
-};
+export async function generateMetadata({ searchParams }: ArchiveProps): Promise<Metadata> {
+  const { url } = await getArchive((await searchParams).page);
+  return {
+    title: { absolute: "TMT Steel and Construction Guides | ARS Green Steel" },
+    description: seo?.description ?? "Explore ARS guides on TMT steel, construction planning, product quality, green steel, manufacturing, and industry developments.",
+    robots: { index: isIndexingEnabled, follow: isIndexingEnabled },
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title: seo?.title ?? "Steel and Construction Knowledge Center | ARS Green Steel",
+      description: seo?.description ?? "Practical guidance for better steel selection, safer construction, and more confident project decisions.",
+      url,
+      type: "website",
+      images: [{ url: toProductionUrl(defaultSocialImage) }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo?.title ?? "Steel and Construction Knowledge Center | ARS Green Steel",
+      description: seo?.description ?? "Practical guidance for better steel selection, safer construction, and more confident project decisions.",
+      images: [toProductionUrl(defaultSocialImage)],
+    },
+  };
+}
 
 const featuredSlugs = [
   "tmt-bar-grades-fe-500-fe-500d-fe-550-fe-550d",
@@ -70,9 +93,13 @@ const featuredSlugs = [
   "factors-affecting-tmt-bar-price",
 ];
 
-export default async function BlogPage() {
-  const { posts } = await getBlogPublication();
-  const articles = getBlogArchiveArticles(posts);
+export default async function BlogPage({ searchParams }: ArchiveProps) {
+  const { page, articles, url } = await getArchive((await searchParams).page);
+  const blogCollectionJsonLdString = JSON.stringify({
+    ...blogCollectionJsonLd,
+    "@id": `${url}#webpage`,
+    url,
+  }).replace(/</g, "\\u003c");
   const featuredArticles = featuredSlugs
     .map((slug) => articles.find((article) => article.slug === slug))
     .filter((article): article is BlogArchiveArticle => Boolean(article));
@@ -132,31 +159,33 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-24">
-        <div className="ars-container">
-          <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.62fr)]">
-            <div>
-              <SectionKicker>Featured guides</SectionKicker>
-              <h2 className="section-title">Start with the decisions that matter now.</h2>
+      {page === 1 ? (
+        <section className="bg-white py-20 lg:py-24">
+          <div className="ars-container">
+            <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.62fr)]">
+              <div>
+                <SectionKicker>Featured guides</SectionKicker>
+                <h2 className="section-title">Start with the decisions that matter now.</h2>
+              </div>
+              <p className="section-copy section-copy-flush lg:justify-self-end">
+                Practical starting points for choosing a TMT grade, checking bar quality before
+                purchase, and understanding what shapes the price.
+              </p>
             </div>
-            <p className="section-copy section-copy-flush lg:justify-self-end">
-              Practical starting points for choosing a TMT grade, checking bar quality before
-              purchase, and understanding what shapes the price.
-            </p>
-          </div>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-            {featuredArticles[0] ? <PrimaryFeaturedArticle article={featuredArticles[0]} /> : null}
-            <div className="grid gap-5">
-              {featuredArticles.slice(1).map((article) => (
-                <SecondaryFeaturedArticle key={article.href} article={article} />
-              ))}
+            <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+              {featuredArticles[0] ? <PrimaryFeaturedArticle article={featuredArticles[0]} /> : null}
+              <div className="grid gap-5">
+                {featuredArticles.slice(1).map((article) => (
+                  <SecondaryFeaturedArticle key={article.href} article={article} />
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
-      <BlogArchive articles={articles} />
+      <BlogArchive key={page} articles={articles} page={page} />
 
       <ContactCta
         eyebrow="Plan with confidence"
