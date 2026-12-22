@@ -9,6 +9,24 @@ Destination: `https://arsgroup.in/tmt-steel-price-today`
 Source evidence: live legacy page, `src/data/legacy-pages.json`, and the page implementation before commit `3377b7c`
 Reviewer: Codex, with final publication review by ARS pending
 
+## December price preview
+
+22 December 2026 · NEW-01 to NEW-03 · Staging only
+
+The four existing routes were checked against the migration record and approved production version `49e3c93`. The approved handoff changes the price list H2, makes each mobile diameter and both units readable as plain text, and updates the Tamil Nadu comparison label. The 12 m rod cards and desktop tables remain intact.
+
+| Source | Link location | Target on `/tmt-steel-price-today` |
+| --- | --- | --- |
+| `/product-550d` | After hero actions, before certifications | `#price-table` |
+| `/product-crs-550d` | After hero actions | `#compare-ars-grades` |
+| `/tmt-steel-calculator` | Below the diameter results heading, before and after calculation | `#price-table` |
+
+The current workbook covers both grades with common terms. ARS has supplied an approval date but no confirmed effective dates. Leave `tamilNaduEffectiveDates` empty until ARS identifies the effective date for each Tamil Nadu grade. When confirmed, enter the two ISO calendar dates in the price page alongside the table data. Recheck or clear them on workbook changes. Never use the automatic three-day display label to qualify a rate. The existing tables remain visible even when the comparison has no eligible pairs.
+
+The selector starts at 12 mm or the first comparable size. Only matching, effective dates and GST-inclusive rates excluding freight and handling qualify. Round each original tonne amount to integer paise, then subtract. Test with `node --test scripts/check-grade-comparison.mjs`. Example dates are confined to tests.
+
+Local preview checks passed at 360, 390, 820 and 1440 px for every region, grade and diameter combination. The mobile selection text and accessible names retained both units. The three links cleared the sticky header with keyboard and touch. The calculator updated for five 12 mm rods. A separate browser fixture verified the seven comparisons, equal prices, missing 12 mm, no eligible rows and independent enquiry controls. No forms were sent. Compare the deployed preview against production again before release. Do not include R1, R2 or the earlier CTR work.
+
 ## What went wrong
 
 The original steel-price page contained three contextual paragraphs about TMT price factors, a calculator-benefits section, and legacy FAQ topics. Commit `3377b7c` ("Redesign steel price today page", 20 September 2026) replaced the page implementation with a new price-focused layout. A comparison of `src/app/steel-price-today/page.tsx` immediately before and after that commit shows that the original paragraphs and several supporting sections were omitted. The later Tamil Nadu price and form-contrast update in `4c9839a` was not the commit that removed them.

@@ -1,5 +1,9 @@
 # Implemented-page evidence audit
 
+## December price review, 22 December 2026
+
+[Price page and three source pages](steel-price-today-restoration.md#december-price-preview) preserve the existing tables, FAQs, controls, metadata and automatic date. NEW-03 has no eligible dated pair yet. See the audit for the separate test cases and checks at four widths.
+
 ## FAQ structured data, 19 December 2026
 
 [FAQ parity checks](faq-schema-23.md) cover the 15 accordion pages and eight editorial articles that previously lacked FAQPage. All 272 pairs on the 49 FAQ pages matched the production text in the local build. Other structured data and published article content were preserved. Staging only.

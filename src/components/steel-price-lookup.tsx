@@ -169,12 +169,12 @@ export function SteelPriceLookup() {
                       : "border-brand-blue/12 bg-white text-ink-900 hover:border-brand-blue/35"
                   }`}
                 >
-                  <span className="row-span-2 font-display text-xl font-extrabold">{row.size}</span>
+                  <span className="row-span-2 font-display text-xl font-extrabold">{`${Number.parseInt(row.size, 10)} mm`}</span>
                   <span className={`text-right text-sm font-bold ${row.size === size ? "text-white" : "text-brand-blue"}`}>
-                    {perKgCurrency.format(row.perKg)} / kg
+                    {` · ${perKgCurrency.format(row.perKg)} per kg`}
                   </span>
                   <span className={`text-right text-xs ${row.size === size ? "text-white/75" : "text-steel-700"}`}>
-                    {wholeCurrency.format(row.perTon)} / tonne
+                    {` · ${wholeCurrency.format(row.perTon)} per tonne`}
                   </span>
                 </button>
               </li>

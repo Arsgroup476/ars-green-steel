@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Calculator, CheckCircle2, Scale } from "lucide-react";
@@ -177,7 +178,16 @@ export function PriceCalculatorExperience() {
         </div>
 
         <section className="mt-10 rounded-2xl border border-ink-900/10 bg-white p-6 md:p-8" aria-labelledby="detailed-results-title">
-          <div className="flex flex-wrap items-end justify-between gap-4"><div><SectionKicker variant="brand">Detailed calculation</SectionKicker><h3 id="detailed-results-title" className="mt-5 font-display text-2xl font-bold leading-tight text-ink-900">Diameter-wise result.</h3></div><p className="text-sm text-steel-700">{mode} mode</p></div>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <SectionKicker variant="brand">Detailed calculation</SectionKicker>
+              <h3 id="detailed-results-title" className="mt-5 font-display text-2xl font-bold leading-tight text-ink-900">Diameter-wise result.</h3>
+              <p className="mt-3 text-brand-blue underline">
+                <Link prefetch={false} className="focus-ring" href="/tmt-steel-price-today#price-table">View ARS steel rates per kg and per tonne</Link>
+              </p>
+            </div>
+            <p className="text-sm text-steel-700">{mode} mode</p>
+          </div>
           {hasUnavailablePrice ? <p className="mt-7 rounded-xl border border-dashed border-ink-900/15 bg-surface-50 px-5 py-8 text-sm leading-6 text-steel-700">Price unavailable for this selection. Please revise your selection or contact ARS for a confirmed quote.</p> : selectedResults.length > 0 ? (
             <>
               <div className="mt-7 hidden overflow-x-auto md:block">

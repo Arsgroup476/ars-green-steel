@@ -2,6 +2,10 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
+## Price page preview, 22 December 2026
+
+[NEW-01 to NEW-03](docs/content-migration/steel-price-today-restoration.md#december-price-preview) cover seven mobile rows, three internal links and an independent Tamil Nadu grade comparison. The tables and their anchor remain visible. The selector needs verified effective dates for both grades and stays hidden until they are supplied. Keep the automatic date unchanged. Staging only. The five earlier CTR tickets, R1 and R2 remain out of scope.
+
 ## FAQ schema staging review, 19 December 2026
 
 [23 pages with 146 existing FAQ pairs](docs/content-migration/faq-schema-23.md) now publish FAQPage on the preview branch. Check all 49 pages against the live text before release. Production remains at ARS `664a1378` from the approved December P1 blog release. R1 and R2 remain on hold.

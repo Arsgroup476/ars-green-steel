@@ -17,6 +17,7 @@ import { SectionKicker } from "@/components/section-kicker";
 import { SiteHeader } from "@/components/site-header";
 import { SteelPriceLookup } from "@/components/steel-price-lookup";
 import {
+  type CalculatorProduct,
   calculatorProducts,
   getPriceUpdatedOnLabel,
   getWorkbookPriceRows,
@@ -30,6 +31,8 @@ import {
   createPageMetadata,
   productionDomain,
 } from "@/lib/site-metadata";
+import ArsGradeDifference from "./ArsGradeDifference";
+import { getTamilNaduGradePairs } from "./grade-comparison";
 
 export const metadata = createPageMetadata({
   title: "Steel Price Today Per Kg in India | Latest TMT Steel Rates – ARS",
@@ -207,8 +210,14 @@ const nextSteps = [
   },
 ];
 
+// Only populate from ARS-confirmed effective dates for this workbook.
+// Neither the approval date nor the automatic display date establishes when a rate took effect.
+const tamilNaduEffectiveDates: Partial<Record<CalculatorProduct, string>> = {};
+
 const tamilNaduPriceTables = calculatorProducts.map((product) => ({
   product,
+  effectiveOn: tamilNaduEffectiveDates[product],
+  terms: pricingWorkbookDetails,
   rows: getWorkbookPriceRows("Tamil Nadu", product),
   href: product === "ARS CRS Fe 550D" ? "/product-crs-550d" : "/product-550d",
 }));
@@ -326,6 +335,7 @@ const mobileMedia = "(max-width: 767px)";
 export default async function SteelPriceTodayPage() {
   await connection();
   const priceUpdatedOnLabel = getPriceUpdatedOnLabel();
+  const gradePairs = getTamilNaduGradePairs(tamilNaduPriceTables, perKgCurrency);
 
   return (
     <main className="min-h-screen bg-surface-50 text-ink-900">
@@ -410,7 +420,7 @@ export default async function SteelPriceTodayPage() {
             <div>
               <SectionKicker variant="brand">Approved ARS Pricing</SectionKicker>
               <h2 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink-900">
-                Today&apos;s ARS TMT steel prices by bar size
+                ARS TMT steel price list by size and grade
               </h2>
             </div>
             <p className="max-w-xl text-[15px] leading-7 text-steel-700">
@@ -518,17 +528,18 @@ export default async function SteelPriceTodayPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-24">
+      <section id="compare-ars-grades" className="scroll-mt-24 bg-white py-16 md:py-24">
         <div className="ars-container">
           <div className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
             <div>
-              <SectionKicker variant="brand">Crawlable Price Reference</SectionKicker>
+              <SectionKicker variant="brand">Compare TMT rates in Tamil Nadu</SectionKicker>
               <h2 className="mt-4 font-display text-[clamp(2rem,4vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink-900">ARS Fe 550D vs CRS Fe 550D prices</h2>
             </div>
             <p className="text-[15px] leading-7 text-steel-700">
               Tamil Nadu is shown below with its updated ARS rate. The selector above shows the current reference rates for every supported region. City selection helps with quotation and delivery context but does not alter the state-level rate.
             </p>
           </div>
+          {gradePairs.length > 0 && <ArsGradeDifference rows={gradePairs} />}
           <div className="mt-10 grid min-w-0 gap-6 lg:grid-cols-2">
             {tamilNaduPriceTables.map((table) => <PriceTable key={table.product} {...table} />)}
           </div>

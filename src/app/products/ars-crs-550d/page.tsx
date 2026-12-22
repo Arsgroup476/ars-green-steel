@@ -107,6 +107,9 @@ export default function ArsCrs550DPage() {
               <Link href="/request-quote" className="focus-ring inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-red px-6 py-3 text-[14px] font-bold text-white transition hover:opacity-90"><FileText size={14} /> Get a Quote</Link>
               <Link href="/tmt-steel-calculator" className="focus-ring inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-white/30 px-6 py-3 text-[14px] font-semibold text-white/85 transition hover:bg-white/[0.12]"><Calculator size={14} /> Calculate Steel</Link>
             </div></ProductDetailReveal>
+            <p className="mt-3 text-white underline">
+              <Link prefetch={false} className="focus-ring" href="/tmt-steel-price-today#compare-ars-grades">Compare CRS Fe 550D and Fe 550D steel prices in Tamil Nadu</Link>
+            </p>
           </div>
         </div>
       </section>
