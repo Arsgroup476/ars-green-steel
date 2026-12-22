@@ -50,7 +50,7 @@ const coreLeadership = [
   {
     name: "Mr. N. Prabhu",
     role: "Dy. Director – Finance & Accounts",
-    photo: "/ars-assets/leadership/n-prabhu.png",
+    photo: "/ars-assets/leadership/n-prabhu.webp",
   },
   {
     name: "Mr. Sumit Bhatia",
