@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SteelPriceLookup } from "@/components/steel-price-lookup";
 import {
   type CalculatorProduct,
+  calculatorBars,
   calculatorProducts,
   getPriceUpdatedOnLabel,
   getWorkbookPriceRows,
@@ -31,10 +32,12 @@ import {
   createPageMetadata,
   productionDomain,
 } from "@/lib/site-metadata";
+import { previewCtrMetadata } from "@/lib/ctr-preview";
+import { confirmedPriceList, priceDescription, rateReviews, reviewDateLabel } from "@/lib/price-list";
 import ArsGradeDifference from "./ArsGradeDifference";
 import { getTamilNaduGradePairs } from "./grade-comparison";
 
-export const metadata = createPageMetadata({
+const currentMetadata = createPageMetadata({
   title: "Steel Price Today Per Kg in India | Latest TMT Steel Rates – ARS",
   description:
     "Check today’s TMT steel price per kg and per tonne in Chennai, Tamil Nadu and South India. Compare ARS Fe 550D and CRS rates by bar size.",
@@ -234,6 +237,21 @@ function getTamilNaduReferenceRate() {
 }
 
 const tamilNaduReferenceRate = getTamilNaduReferenceRate();
+const referenceList = confirmedPriceList({
+  region: "Tamil Nadu",
+  product: "ARS Fe 550D",
+  rows: perRodRows,
+  updatedOn: rateReviews["Tamil Nadu"]?.["ARS Fe 550D"],
+  terms: pricingWorkbookDetails,
+}, calculatorBars);
+
+const description = previewCtrMetadata ? priceDescription(referenceList) : currentMetadata.description;
+export const metadata = {
+  ...currentMetadata,
+  description,
+  openGraph: { ...currentMetadata.openGraph, description },
+  twitter: { ...currentMetadata.twitter, description },
+};
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -375,7 +393,7 @@ export default async function SteelPriceTodayPage() {
                 </span>
               </p>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-steel-700">
-                Price updated {priceUpdatedOnLabel}. GST included. Freight, transport, loading and unloading are extra. Chennai deliveries use the Tamil Nadu reference rate. ARS confirms the final price by quotation.
+                Price updated {priceUpdatedOnLabel}. {referenceList && <>ARS rate confirmed {reviewDateLabel(referenceList.updatedOn)}. </>}GST included. Freight, transport, loading and unloading are extra. Chennai deliveries use the Tamil Nadu reference rate. ARS confirms the final price by quotation.
               </p>
             </div>
             <nav className="mt-4 flex flex-col gap-2 text-sm font-bold sm:flex-row sm:gap-6" aria-label="Steel price page shortcuts">

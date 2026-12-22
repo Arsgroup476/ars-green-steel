@@ -1,5 +1,9 @@
 # Implemented-page evidence audit
 
+## P1-CTR preview, 22 December 2026
+
+[Two-page audit and release holds](p1-ctr-preview.md) cover the conditional price CSV, preview metadata, weight chart and article calculator.
+
 ## December price review, 22 December 2026
 
 [Price page and three source pages](steel-price-today-restoration.md#december-price-preview) preserve the existing tables, FAQs, controls, metadata and automatic date. NEW-03 has no eligible dated pair yet. See the audit for the separate test cases and checks at four widths.
