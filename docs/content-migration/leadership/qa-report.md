@@ -1,5 +1,11 @@
 # Leadership Reconciliation QA Report
 
+## Core Team portrait update, 22 December 2026
+
+ARS supplied a new photo for **Mr. N. Prabhu**, **Dy. Director – Finance & Accounts**. The staging change replaces only his Core Team image on `/our-team` with `/ars-assets/leadership/n-prabhu.webp`. The portrait uses a blue background to match the adjacent cards and a 660 × 660 WebP for the 220 px square frame. The name, designation, alt text, team order and layout remain unchanged. The original PNG remains available at its existing URL.
+
+The asset gaps below describe the initial migration. The finance card already had a portrait before this replacement.
+
 ## 1. Starting State
 
 - Repository: `/Users/baburao/Documents/Codex/2026-05-30/hey-act-as-an-experienced-ui/ars-redesign`
