@@ -171,6 +171,9 @@ export default function Ars550DPage() {
               <Link href="/request-quote?product=ars-550d" className="focus-ring inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-red px-6 py-3 text-[14px] font-bold text-white transition hover:opacity-90"><FileText size={14} aria-hidden="true" /> Get a Quote</Link>
               <Link href="/tmt-steel-calculator" className="focus-ring inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-white/30 px-6 py-3 text-[14px] font-semibold text-white/85 transition hover:bg-white/[0.12]"><Calculator size={14} aria-hidden="true" /> Calculate Steel</Link>
             </div></ProductDetailReveal>
+            <p className="mt-3 text-white underline">
+              <Link prefetch={false} className="focus-ring" href="/tmt-steel-price-today#price-table">Check ARS Fe 550D prices by bar size</Link>
+            </p>
             <ProductDetailReveal delay={0.34} y={14}><p className="mt-4 text-xs font-semibold tracking-[0.08em] text-white/70 sm:text-sm">BIS-certified · SGS-tested · Fe 550D · yield 550 N/mm²</p></ProductDetailReveal>
           </div>
         </div>
