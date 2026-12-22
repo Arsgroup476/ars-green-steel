@@ -6,6 +6,7 @@ import { getBlogMigrationEntry } from "@/lib/blog-migration";
 import { getBlogPublication, isScheduledBlogSlug } from "@/lib/blog-publication";
 import { getEditorialBlogPost } from "@/lib/editorial-blog";
 import { getLegacyPage } from "@/lib/legacy-content";
+import { previewCtrMetadata } from "@/lib/ctr-preview";
 import { getSeoMetadata, isIndexingEnabled, productionDomain, toProductionUrl } from "@/lib/site-metadata";
 
 function toProductionAssetUrl(value: string) {
@@ -56,7 +57,12 @@ export async function getArticleMetadata(slug: string): Promise<Metadata> {
   const registryEntry = getBlogMigrationEntry(slug);
   const title = registryEntry?.yoastSeoTitle || article?.title || cleanBlogTitle(page);
   const description = registryEntry?.yoastMetaDescription || article?.excerpt || getBlogExcerpt(page, title);
-  const seo = getSeoMetadata(`/blog/${slug}`);
+  const seo = previewCtrMetadata && slug === "tmt-steel-bar-weight.html"
+    ? {
+        title: "TMT Steel Rod Weight Chart: 8–32 mm, 12 m & 40 ft | ARS",
+        description: "Find 8mm, 10mm, 12mm and 16mm rod weights per metre, foot and piece. Compare 12 m and 40 ft bars, calculate total kg and download the ARS chart.",
+      }
+    : getSeoMetadata(`/blog/${slug}`);
   const resolvedTitle = seo?.title ?? title;
   const resolvedDescription = seo?.description ?? description;
   const image = registryEntry?.featuredImage?.url || article?.image;

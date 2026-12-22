@@ -5,8 +5,10 @@ import Link from "next/link";
 import { EnquiryPhoneInput, MarketingConsent } from "@/components/enquiry-contact-fields";
 import { readEnquiryContact } from "@/lib/enquiry-contact";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Calculator, ChevronDown } from "lucide-react";
+import { ArrowRight, Calculator, ChevronDown, Download } from "lucide-react";
 import {
+  calculatorBars,
+  pricingWorkbookDetails,
   calculatorCities,
   calculatorProducts,
   calculatorRegions,
@@ -15,6 +17,7 @@ import {
   type CalculatorProduct,
   type CalculatorRegion,
 } from "@/data/tmt-calculator";
+import { confirmedPriceList, priceListCsv, rateReviews } from "@/lib/price-list";
 import { trackGenerateLead, trackMetaLead } from "@/lib/analytics";
 
 const wholeCurrency = new Intl.NumberFormat("en-IN", {
@@ -44,6 +47,9 @@ export function SteelPriceLookup() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionId, setSubmissionId] = useState(() => crypto.randomUUID());
   const prices = useMemo(() => getWorkbookPriceRows(region, product), [product, region]);
+  const priceList = confirmedPriceList({
+    region, product, rows: prices, updatedOn: rateReviews[region]?.[product], terms: pricingWorkbookDetails,
+  }, calculatorBars);
   const selected = prices.find((row) => row.size === size) ?? prices[0];
 
   async function handlePriceEnquiry(event: FormEvent<HTMLFormElement>) {
@@ -210,6 +216,33 @@ export function SteelPriceLookup() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-5 border-t border-brand-blue/15 pt-5">
+            <button
+              type="button"
+              className="focus-ring inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-brand-blue px-3 py-3 text-[13px] font-bold text-white sm:px-4 sm:text-sm enabled:hover:bg-brand-blue-dark disabled:cursor-not-allowed disabled:bg-brand-blue/10 disabled:text-steel-700 sm:w-auto"
+              disabled={!priceList}
+              aria-describedby="price-download-note"
+              onClick={() => {
+                if (!priceList) return;
+                const { name, text } = priceListCsv(priceList);
+                const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = name;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+              }}
+            >
+              <Download size={17} className="shrink-0" aria-hidden="true" />
+              Download ARS TMT Price List (CSV)
+            </button>
+            <p id="price-download-note" role="status" className="mt-3 max-w-lg text-sm leading-6 text-steel-700">
+              {priceList
+                ? "Download the reference rates for your selected state and steel grade. GST is included. Freight, transport, loading and unloading are extra. ARS confirms the final price by quotation."
+                : "A downloadable price list is available when ARS confirms the update date and rates for this selection."}
+            </p>
           </div>
 
           <ul className="mt-5 space-y-1 text-xs leading-5 text-steel-700">

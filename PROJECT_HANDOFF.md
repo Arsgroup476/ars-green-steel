@@ -2,9 +2,13 @@
 
 Read this file first when continuing the ARS content migration in a new chat.
 
-## Price page preview, 22 December 2026
+## P1-CTR preview, 22 December 2026
 
-[NEW-01 to NEW-03](docs/content-migration/steel-price-today-restoration.md#december-price-preview) cover seven mobile rows, three internal links and an independent Tamil Nadu grade comparison. The tables and their anchor remain visible. The selector needs verified effective dates for both grades and stays hidden until they are supplied. Keep the automatic date unchanged. Staging only. The five earlier CTR tickets, R1 and R2 remain out of scope.
+[Five CTR tickets](docs/content-migration/p1-ctr-preview.md) are separate from the approved price recovery release. Keep the metadata tests in preview, the CSV disabled for undated selections, the automatic date unchanged and R1 and R2 on hold. Verify approval of the redrawn chart or obtain the original before publication.
+
+## Price page release, 22 December 2026
+
+[NEW-01 to NEW-03](docs/content-migration/steel-price-today-restoration.md#december-price-preview) cover seven mobile rows, three internal links and an independent Tamil Nadu grade comparison. The tables and their anchor remain visible. The selector needs verified effective dates for both grades and stays hidden until they are supplied. Keep the automatic date unchanged. Released via ARS PR #26 as `64190fd`. All four pages passed live verification. R1 and R2 remain on hold.
 
 ## FAQ schema staging review, 19 December 2026
 

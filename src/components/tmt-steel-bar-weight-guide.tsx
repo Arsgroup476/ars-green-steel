@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calculator, Info, Ruler } from "lucide-react";
+import { NominalWeightCalculator } from "@/components/nominal-weight-calculator";
+import { ArrowRight, Calculator, Download, Info, Ruler } from "lucide-react";
 import type { ReactNode } from "react";
 import { FaqList, type FaqItem } from "@/components/faq-list";
 
@@ -17,6 +19,7 @@ type WeightRow = {
 
 export const tmtSteelBarWeightHeadings = [
   { id: "quick-ars-tmt-steel-bar-weight-chart", title: "Quick ARS TMT Steel Bar Weight Chart" },
+  { id: "calculate-tmt-steel-rod-weight", title: "Calculate TMT Steel Rod Weight" },
   { id: "ars-tmt-bar-weights-by-size", title: "ARS TMT Bar Weights by Size" },
   { id: "how-to-calculate-tmt-steel-bar-weight", title: "How to Calculate TMT Steel Bar Weight" },
   { id: "nominal-weight-and-permissible-weight-range", title: "Nominal Weight and Permissible Weight Range" },
@@ -25,6 +28,8 @@ export const tmtSteelBarWeightHeadings = [
   { id: "frequently-asked-questions-about-tmt-bar-weight", title: "Frequently Asked Questions" },
   { id: "choose-and-calculate-ars-tmt-bars", title: "Choose and Calculate ARS TMT Bars" },
 ] as const;
+
+const weightChart = "/ars-assets/blog/ars-tmt-steel-rod-weight-chart.png";
 
 const weightRows: readonly WeightRow[] = [
   { size: "8mm", kgPerMetre: 0.395, barWeight: "4.819 kg", minimumWeight: "4.477 kg", maximumWeight: "5.161 kg", piecesPerBundle: 10, bundleWeight: "48.190 kg", barsPerTonne: 208, safetyNote: "The use of an 8mm bar in any structural element must follow drawings and specifications approved by a qualified structural engineer." },
@@ -198,6 +203,39 @@ export function TmtSteelBarWeightGuide() {
         <Link href="/tmt-steel-calculator" className="focus-ring mt-6 inline-flex min-h-12 items-center gap-2 rounded-[8px] bg-brand-blue px-5 text-sm font-bold text-white transition hover:bg-brand-blue-dark">
           Calculate TMT quantity <Calculator size={17} aria-hidden="true" />
         </Link>
+
+        <figure className="mt-8 border-t border-brand-blue/15 pt-8">
+          <Image
+            src={weightChart}
+            width={1440}
+            height={1450}
+            loading="lazy"
+            decoding="async"
+            unoptimized
+            className="mx-auto h-auto w-full max-w-[720px]"
+            alt="ARS TMT steel rod weight chart showing 8mm to 32mm bar weights per metre, per foot, 12 metres and approximately 40 feet"
+          />
+          <figcaption className="mt-4 text-sm leading-6 text-steel-700">
+            ARS nominal rod weights by diameter and length. Approximately 40 ft uses 12.2 m.
+          </figcaption>
+        </figure>
+        <a className="focus-ring mt-3 inline-flex min-h-12 items-center gap-2 rounded-[8px] border border-brand-blue/30 px-4 py-2 text-sm font-bold text-brand-blue transition hover:bg-surface-50" href={weightChart} download>
+          <Download size={17} className="shrink-0" aria-hidden="true" /> Download steel rod weight chart
+        </a>
+        <p className="mt-5 text-sm leading-7 text-steel-700">
+          Nominal weight per foot: {weightRows.map(({ size, kgPerMetre }, i) => (
+            <span key={size}>
+              {i === 0 ? "" : i === weightRows.length - 1 ? " and " : ", "}
+              {size.replace("mm", " mm")} {(kgPerMetre * 0.3048).toFixed(3)} kg
+            </span>
+          ))}. Multiply the nominal kg/m by 0.3048 and round to three decimals. Actual supplied weight may vary.
+        </p>
+      </section>
+
+      <section className="mt-12" aria-labelledby="calculate-tmt-steel-rod-weight">
+        <SectionHeading id="calculate-tmt-steel-rod-weight">Calculate TMT Steel Rod Weight</SectionHeading>
+        <p className="mt-4">Choose a bar diameter, length and number of rods to estimate nominal steel weight.</p>
+        <NominalWeightCalculator diameters={weightRows.map(({ size, kgPerMetre }) => ({ size, kgPerMetre }))} />
       </section>
 
       <section className="mt-16" aria-labelledby="ars-tmt-bar-weights-by-size">
