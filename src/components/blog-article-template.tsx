@@ -210,7 +210,7 @@ function editorialFaqs(post: EditorialBlogPost) {
   });
 }
 
-function prepareArticleHtml(html: string, guideFromH2 = false) {
+function prepareArticleHtml(html: string, guideFromH2 = false, preserveHeadingIds = false) {
   const headings: ArticleHeading[] = [];
   const idCounts = new Map<string, number>();
   const headingPattern = /<h([23])([^>]*)>([\s\S]*?)<\/h\1>/gi;
@@ -220,14 +220,16 @@ function prepareArticleHtml(html: string, guideFromH2 = false) {
 
     if (!title) return heading;
 
-    const baseId = sectionId(title, headings.length);
+    // Opt in only for revised headings with published deep links.
+    const suppliedId = preserveHeadingIds ? attributes.match(/\s+id="([a-z0-9-]+)"/i)?.[1] : undefined;
+    const baseId = suppliedId ?? sectionId(title, headings.length);
     const occurrence = (idCounts.get(baseId) ?? 0) + 1;
     const id = occurrence === 1 ? baseId : `${baseId}-${occurrence}`;
     const attributesWithoutId = attributes.replace(/\s+id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
 
     idCounts.set(baseId, occurrence);
     if (!guideFromH2 || level === "2") {
-      headings.push({ id, title: guideFromH2 ? title : sentenceCaseTitle(title) });
+      headings.push({ id, title: guideFromH2 || suppliedId ? title : sentenceCaseTitle(title) });
     }
 
     return `<h${level}${attributesWithoutId} id="${id}">${content}</h${level}>`;
@@ -301,7 +303,7 @@ export function BlogArticleTemplate({
   const articleHtml = editorialPost?.bodyHtml || interim?.bodyHtml || registryEntry?.fullContentHtml;
   const modifiedAt = editorialPost?.modifiedAt ?? interim?.modifiedAt;
   const preparedArticle = articleHtml
-    ? prepareArticleHtml(articleHtml, editorialPost?.guideFromH2)
+    ? prepareArticleHtml(articleHtml, editorialPost?.guideFromH2, registryEntry?.preserveHeadingIds)
     : null;
   const isTmtSteelBarWeightGuide = article.href === "/blog/tmt-steel-bar-weight.html";
   const articleHeadings = preparedArticle?.headings ?? fallbackSections;

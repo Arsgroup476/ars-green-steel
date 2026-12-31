@@ -1,9 +1,10 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin, Navigation, Phone, Search, SlidersHorizontal, X } from "lucide-react";
 import { SectionKicker } from "@/components/section-kicker";
+import { searchDealers } from "@/lib/dealer-search";
 import type { Dealer } from "@/data/dealers";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -15,6 +16,29 @@ const INITIAL_VISIBLE_COUNT = 24;
 const LOAD_MORE_COUNT = 24;
 
 const topCityHints = ["Chennai", "Coimbatore", "Madurai", "Tiruvallur", "Kanchipuram", "Salem", "Vellore"];
+
+const cityGuides = [
+  {
+    city: "Chennai",
+    id: "chennai-dealers",
+    description: "Enter your six-digit delivery PIN above to narrow the list. If you know the shop name, you can search for it directly.",
+  },
+  {
+    city: "Coimbatore",
+    id: "coimbatore-dealers",
+    description: "Search by PIN or dealer name. Check the shop address before you travel and call ahead to confirm the bar sizes you need.",
+  },
+];
+
+const cityClass = "focus-ring rounded-full border border-brand-blue/10 bg-white px-4 py-2 text-sm font-bold text-brand-blue transition hover:border-brand-blue/30 hover:bg-[#edf5ff]";
+
+function cityFromHash() {
+  return cityGuides.find(({ id }) => window.location.hash === `#${id}`)?.city;
+}
+
+function clearCityHash() {
+  if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+}
 
 function uniqueSorted(values: string[]) {
   return Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b));
@@ -53,18 +77,10 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
   );
   const states = useMemo(() => uniqueSorted(dealers.map((dealer) => dealer.state)), [dealers]);
 
-  const filteredDealers = useMemo(() => {
-    const normalizedQuery = deferredQuery.trim().toLowerCase();
-    if (!normalizedQuery && !deferredCity && !deferredState) return [];
-
-    return dealers.filter((dealer) => {
-      const matchesQuery = !normalizedQuery || dealer.searchText.includes(normalizedQuery);
-      const matchesCity = !deferredCity || dealer.city === deferredCity;
-      const matchesState = !deferredState || dealer.state === deferredState;
-
-      return matchesQuery && matchesCity && matchesState;
-    });
-  }, [dealers, deferredCity, deferredQuery, deferredState]);
+  const { matches: filteredDealers, primaryCount, broaderCount } = useMemo(
+    () => searchDealers(dealers, deferredQuery, deferredState, deferredCity),
+    [dealers, deferredCity, deferredQuery, deferredState],
+  );
 
   const hasActiveFilters = Boolean(query.trim() || city || state);
   const isFiltering = query !== deferredQuery || city !== deferredCity || state !== deferredState;
@@ -72,18 +88,33 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
     ? filteredDealers.slice(0, visibleCount).map((dealer) => ({ dealer, phones: dealerPhones(dealer.phone) }))
     : [];
 
-  const resetFilters = () => {
+  function applyCityHint(nextCity: string, nextState: string) {
     setQuery("");
-    setCity("");
-    setState("");
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
-  };
-
-  const applyCityHint = (nextCity: string) => {
+    setState(nextState);
     setCity(nextCity);
-    setQuery("");
     setVisibleCount(INITIAL_VISIBLE_COUNT);
-  };
+  }
+
+  function resetFilters() {
+    clearCityHash();
+    applyCityHint("", "");
+  }
+
+  useEffect(() => {
+    function syncCity() {
+      const selected = cityFromHash();
+      applyCityHint(selected ?? "", selected ? "Tamil Nadu" : "");
+    }
+
+    const frame = cityFromHash() ? window.requestAnimationFrame(syncCity) : undefined;
+    window.addEventListener("hashchange", syncCity);
+    window.addEventListener("popstate", syncCity);
+    return () => {
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", syncCity);
+      window.removeEventListener("popstate", syncCity);
+    };
+  }, []);
 
   return (
     <section className="bg-white py-16 lg:py-20" id="dealer-search">
@@ -122,6 +153,7 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
                 className="focus-ring h-14 w-full rounded-full border border-brand-blue/10 bg-white px-5 text-base font-bold text-brand-blue outline-none"
                 value={state}
                 onChange={(event) => {
+                  clearCityHash();
                   setState(event.target.value);
                   setCity("");
                   setVisibleCount(INITIAL_VISIBLE_COUNT);
@@ -142,6 +174,7 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
                 className="focus-ring h-14 w-full rounded-full border border-brand-blue/10 bg-white px-5 text-base font-bold text-brand-blue outline-none"
                 value={city}
                 onChange={(event) => {
+                  clearCityHash();
                   setCity(event.target.value);
                   setVisibleCount(INITIAL_VISIBLE_COUNT);
                 }}
@@ -167,27 +200,71 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="mr-1 text-sm font-bold text-steel-700">Popular cities:</span>
-            {topCityHints
-              .filter((hint) => cities.includes(hint))
-              .map((hint) => (
-                <button
-                  className="focus-ring rounded-full border border-brand-blue/10 bg-white px-4 py-2 text-sm font-bold text-brand-blue transition hover:border-brand-blue/30 hover:bg-[#edf5ff]"
+            {topCityHints.map((hint) => {
+              const guide = cityGuides.find(({ city }) => city === hint);
+              if (guide) return (
+                <a
                   key={hint}
-                  onClick={() => applyCityHint(hint)}
+                  className={cityClass}
+                  href={`#${guide.id}`}
+                  onClick={(event) => {
+                    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                      applyCityHint(hint, "Tamil Nadu");
+                    }
+                  }}
+                >
+                  {hint}
+                </a>
+              );
+              return cities.includes(hint) && (
+                <button
+                  className={cityClass}
+                  key={hint}
+                  onClick={() => {
+                    clearCityHash();
+                    applyCityHint(hint, state);
+                  }}
                   type="button"
                 >
                   {hint}
                 </button>
-              ))}
+              );
+            })}
           </div>
         </motion.div>
 
+        {/* Match the selected layout before hydration so direct links stay below the header. */}
+        <div className={hasActiveFilters ? "" : "grid gap-x-10 md:grid-cols-2 has-[:target]:block [&:has(>:target)>:not(:target)]:hidden"}>
+          {cityGuides.map((guide) => (
+            <section
+              key={guide.id}
+              id={guide.id}
+              aria-labelledby={`${guide.id}-title`}
+              tabIndex={-1}
+              className={`mt-8 scroll-mt-24 border-t-2 border-brand-blue/15 pt-5 target:border-brand-blue ${
+                hasActiveFilters && city !== guide.city ? "hidden target:block" : ""
+              }`}
+            >
+              <h2 id={`${guide.id}-title`} className="font-display text-xl font-bold text-ink-900 lg:text-2xl">
+                Find an ARS steel dealer in {guide.city}
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-steel-700">{guide.description}</p>
+              <p className="mt-3">
+                <Link className="focus-ring inline-flex items-center gap-2 text-sm font-bold text-brand-blue underline underline-offset-4" href="/contact">
+                  Ask ARS about delivery in {guide.city} <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </p>
+            </section>
+          ))}
+        </div>
+
         {hasActiveFilters ? <div className="mt-8 flex flex-col gap-3 border-b border-brand-blue/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-display text-2xl font-bold text-ink-900">
-              {isFiltering ? "Searching dealers…" : `${filteredDealers.length.toLocaleString("en-IN")} dealer ${filteredDealers.length === 1 ? "record" : "records"} found`}
+            <p role="status" className="font-display text-2xl font-bold text-ink-900">
+              {isFiltering ? "Searching dealers…" : `${filteredDealers.length.toLocaleString("en-IN")} dealer ${filteredDealers.length === 1 ? "record" : "records"} found${city ? ` in ${city}` : ""}`}
             </p>
             {!isFiltering ? <p className="mt-1 text-sm font-medium text-steel-700">
+              {primaryCount >= visibleCount && broaderCount > 0 && `${broaderCount} other address or district matches follow the city results. `}
               Showing {visibleDealers.length.toLocaleString("en-IN")} {visibleDealers.length === 1 ? "record" : "records"}.
             </p> : null}
           </div>
@@ -201,52 +278,59 @@ export function DealerLocatorExperience({ dealers }: DealerLocatorExperienceProp
 
         {hasActiveFilters && !isFiltering && visibleDealers.length > 0 ? (
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {visibleDealers.map(({ dealer, phones }) => (
-              <article
-                className="flex min-h-[310px] flex-col rounded-[18px] border border-brand-blue/10 bg-white p-6 shadow-[var(--shadow-soft)] transition duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-[0_24px_70px_rgba(13,43,110,0.13)]"
-                key={`${dealer.code}-${dealer.phone}-${dealer.pincode}`}
-              >
-                <h3 className="font-display text-2xl font-bold leading-tight text-ink-900">{dealer.name}</h3>
-                <p className="mt-3 flex items-start gap-2 text-sm font-bold leading-6 text-brand-blue">
-                  <MapPin className="mt-1 shrink-0" size={17} />
-                  {dealerLocation(dealer) || "Location details available in dealer record"}
-                </p>
-                <p className="mt-4 line-clamp-3 text-sm leading-7 text-steel-700">{dealer.address}</p>
-
-                <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-2">
-                  {phones.length > 0 ? (
-                    <a
-                      className="focus-ring inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-blue px-4 text-sm font-bold text-white transition hover:bg-brand-blue-dark"
-                      href={`tel:+91${phones[0]}`}
-                    >
-                      <Phone size={16} />
-                      Call
-                    </a>
-                  ) : (
-                    <Link
-                      className="focus-ring inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-blue px-4 text-sm font-bold text-white transition hover:bg-brand-blue-dark"
-                      href="/contact"
-                    >
-                      Contact ARS
-                    </Link>
-                  )}
-                  <a
-                    className="focus-ring inline-flex h-11 items-center justify-center gap-2 rounded-full border border-brand-blue/15 bg-white px-4 text-sm font-bold text-brand-blue transition hover:border-brand-blue/35 hover:bg-[#edf5ff]"
-                    href={mapUrl(dealer)}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    <Navigation size={16} />
-                    Directions
-                  </a>
-                </div>
-
-                {phones.length > 0 ? (
-                  <p className="mt-3 text-center text-xs font-semibold text-steel-700">
-                    {phones.map((phone) => `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`).join(" / ")}
+            {visibleDealers.map(({ dealer, phones }, index) => (
+              <Fragment key={dealer.code}>
+                {index === 0 && primaryCount > 0 && broaderCount > 0 && (
+                  <h3 className="col-span-full font-display text-xl font-bold text-ink-900">City matches ({primaryCount})</h3>
+                )}
+                {index === primaryCount && broaderCount > 0 && (
+                  <h3 className="col-span-full font-display text-xl font-bold text-ink-900">Other address or district matches ({broaderCount})</h3>
+                )}
+                <article
+                  className="flex min-h-[310px] flex-col rounded-[18px] border border-brand-blue/10 bg-white p-6 shadow-[var(--shadow-soft)] transition duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-[0_24px_70px_rgba(13,43,110,0.13)]"
+                >
+                  <h3 className="font-display text-2xl font-bold leading-tight text-ink-900">{dealer.name}</h3>
+                  <p className="mt-3 flex items-start gap-2 text-sm font-bold leading-6 text-brand-blue">
+                    <MapPin className="mt-1 shrink-0" size={17} />
+                    {dealerLocation(dealer) || "Location details available in dealer record"}
                   </p>
-                ) : null}
-              </article>
+                  <p className="mt-4 line-clamp-3 text-sm leading-7 text-steel-700">{dealer.address}</p>
+
+                  <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-2">
+                    {phones.length > 0 ? (
+                      <a
+                        className="focus-ring inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-blue px-4 text-sm font-bold text-white transition hover:bg-brand-blue-dark"
+                        href={`tel:+91${phones[0]}`}
+                      >
+                        <Phone size={16} />
+                        Call
+                      </a>
+                    ) : (
+                      <Link
+                        className="focus-ring inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-blue px-4 text-sm font-bold text-white transition hover:bg-brand-blue-dark"
+                        href="/contact"
+                      >
+                        Contact ARS
+                      </Link>
+                    )}
+                    <a
+                      className="focus-ring inline-flex h-11 items-center justify-center gap-2 rounded-full border border-brand-blue/15 bg-white px-4 text-sm font-bold text-brand-blue transition hover:border-brand-blue/35 hover:bg-[#edf5ff]"
+                      href={mapUrl(dealer)}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <Navigation size={16} />
+                      Directions
+                    </a>
+                  </div>
+
+                  {phones.length > 0 ? (
+                    <p className="mt-3 text-center text-xs font-semibold text-steel-700">
+                      {phones.map((phone) => `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`).join(" / ")}
+                    </p>
+                  ) : null}
+                </article>
+              </Fragment>
             ))}
           </div>
         ) : hasActiveFilters && !isFiltering ? (
