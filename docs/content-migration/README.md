@@ -4,6 +4,7 @@ This directory contains the evidence-backed migration planning artifacts request
 
 ## Recent implementation records
 
+- [31 December 2026 staging review of grade guidance, calculator, dealer search and article metadata](december-31-2026-preview.md)
 - [ARS 550 SM+ product page revision](ars-550-sm-plus/implementation-qa-report.md)
 - [City service-area pages — implementation and launch audit](city-service-areas-implementation.md)
 - [12 mm rod weight calculation correction — COR01](12mm-rod-weight-correction.md)

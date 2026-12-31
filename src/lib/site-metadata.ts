@@ -31,6 +31,7 @@ type PageMetadataInput = {
 };
 
 type SeoMetadataEntry = {
+  htmlTitle?: string;
   path: string;
   title: string;
   description: string;

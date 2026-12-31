@@ -1,10 +1,11 @@
 "use client";
 
-import { type ReactNode, useMemo, useState } from "react";
+import { Fragment, type ReactNode, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Calculator, CheckCircle2, Scale } from "lucide-react";
+import { requirementError, weightExplanation } from "@/lib/calculator-requirement";
 import { ContactCta } from "@/components/contact-cta";
 import { FaqList } from "@/components/faq-list";
 import { MotionSection } from "@/components/motion-section";
@@ -43,33 +44,42 @@ export function PriceCalculatorExperience() {
   const [notice, setNotice] = useState("");
 
   const results = useMemo(() => calculatorBars.map((bar) => {
-    const calculation = calculateBar(bar, mode, Number(requirements[bar.size] ?? 0));
+    const raw = requirements[bar.size];
+    const calculation = calculateBar(bar, mode, Number(raw));
+    const error = requirementError(raw, mode, calculation.rods);
+    const explanation = !error && mode === "Weight (Kgs)" && calculation.input > 0
+      ? weightExplanation(calculation.input, calculation.rods, calculation.kilograms)
+      : "";
     const ratePerKg = getRatePerKg(region, product, bar.size);
-    return { ...bar, ...calculation, ratePerKg, amount: calculation.kilograms * ratePerKg };
+    return { ...bar, ...calculation, error, explanation, ratePerKg, amount: calculation.kilograms * ratePerKg };
   }), [mode, product, region, requirements]);
-  const summary = results.reduce((total, row) => ({
+  const firstInvalid = results.find((row) => row.error);
+  const selectedResults = firstInvalid ? [] : results.filter((row) => row.input > 0);
+  const summary = selectedResults.reduce((total, row) => ({
     rods: total.rods + row.rods,
     kilograms: total.kilograms + row.kilograms,
     amount: total.amount + row.amount,
   }), { rods: 0, kilograms: 0, amount: 0 });
-  const selectedResults = results.filter((row) => row.input > 0);
   const hasSelection = Boolean(region && product);
   const hasQuantity = selectedResults.length > 0;
   const hasUnavailablePrice = hasSelection && hasQuantity && selectedResults.some((row) => !Number.isFinite(row.ratePerKg) || row.ratePerKg <= 0);
   const hasValidCalculation = hasSelection && hasQuantity && !hasUnavailablePrice;
-  const liveStatus = hasUnavailablePrice
+  const liveStatus = firstInvalid ? `${firstInvalid.size}. ${firstInvalid.error}` : hasUnavailablePrice
     ? "Price unavailable for this selection. Please revise your selection or contact ARS for a confirmed quote."
     : notice || (hasValidCalculation
-      ? "Calculated requirement: " + summary.rods.toLocaleString("en-IN") + " rods, " + summary.kilograms.toFixed(2) + " kilograms, GST-inclusive cost " + currency.format(summary.amount) + "."
+      ? "Calculated requirement: " + summary.rods.toLocaleString("en-IN") + (summary.rods === 1 ? " rod, " : " rods, ") + summary.kilograms.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " kilograms, GST-inclusive cost " + currency.format(summary.amount) + "."
       : "Select a state and product, then enter a positive quantity to calculate your requirement.");
 
   function updateRequirement(size: string, value: string) {
-    if (value !== "" && (!/^\d*\.?\d*$/.test(value) || Number(value) < 0)) return;
     setRequirements((current) => ({ ...current, [size]: value }));
     setNotice("");
   }
 
   function calculateRequirements() {
+    if (firstInvalid) {
+      document.getElementById(`quantity-${firstInvalid.size}`)?.focus();
+      return;
+    }
     if (!hasSelection) {
       setNotice("Select your state and product before calculating.");
       return;
@@ -90,7 +100,7 @@ export function PriceCalculatorExperience() {
       calculateRequirements();
       return;
     }
-    const selectedSizes = selectedResults.map((row) => row.size + ": " + row.rods + " rods").join(", ");
+    const selectedSizes = selectedResults.map((row) => row.size + ": " + row.rods + (row.rods === 1 ? " rod" : " rods")).join(", ");
     const params = new URLSearchParams({
       source: "tmt-steel-calculator",
       region,
@@ -120,11 +130,15 @@ export function PriceCalculatorExperience() {
           <CalculatorReveal delay={0.08} y={20}><h1 className="font-display text-[clamp(2.65rem,6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.035em]">Calculate Your TMT Requirement <span className="text-[var(--text-accent-dark)]">With Precision.</span></h1></CalculatorReveal>
           <CalculatorReveal delay={0.16}><p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">Use current ARS reference rates and approved bundle rules to calculate rods, weight, bundles, and GST-inclusive cost by diameter.</p></CalculatorReveal>
           <a href="#calculator" className="focus-ring mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-red px-6 py-3 text-sm font-bold text-white">Start calculating <ArrowRight size={16} /></a>
+          <p className="mt-5 max-w-2xl text-sm leading-6 text-white/90">
+            Ordering 12 m bars? Enter the number of rods, bundles or kilograms below. For a 40 ft bar or a cut length,{" "}
+            <Link className="focus-ring font-semibold text-white underline underline-offset-4" href="/blog/tmt-steel-bar-weight.html#calculate-tmt-steel-rod-weight">estimate rod weight by length</Link>.
+          </p>
         </div>
       </div>
     </section>
 
-    <MotionSection id="calculator" className="scroll-mt-24 bg-white py-14 md:py-24" aria-labelledby="calculator-title">
+    <MotionSection className="bg-white py-14 md:py-24" aria-labelledby="calculator-title">
       <div className="ars-container">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <CalculatorReveal><div><SectionKicker variant="brand">Information</SectionKicker><h2 id="calculator-title" className="mt-5 font-display text-[clamp(2rem,3.4vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.025em]">Plan your TMT requirement with confidence.</h2><p className="mt-5 text-[15px] leading-7 text-steel-700">Enter quantities against the diameters you require. The calculator applies the approved pieces-per-bundle, mean-weight, rate, and GST rules.</p></div></CalculatorReveal>
@@ -133,7 +147,7 @@ export function PriceCalculatorExperience() {
       </div>
     </MotionSection>
 
-    <MotionSection className="bg-surface-50 py-14 md:py-24" aria-labelledby="calculator-inputs-title">
+    <MotionSection id="calculator" className="scroll-mt-24 bg-surface-50 py-14 md:py-24" aria-labelledby="calculator-inputs-title">
       <div className="ars-container">
         <div className="mb-8">
           <CalculatorReveal><SectionKicker variant="brand">Calculator</SectionKicker></CalculatorReveal>
@@ -155,22 +169,38 @@ export function PriceCalculatorExperience() {
               <legend className="text-xs font-bold uppercase tracking-[0.08em] text-ink-900">Requirement by diameter</legend>
               <p className="mt-2 text-xs leading-5 text-steel-700">Enter zero or leave blank for diameters you do not require.</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {calculatorBars.map((bar) => (
-                  <label key={bar.size} className="flex items-center justify-between gap-3 rounded-md border border-ink-900/10 bg-white px-4 py-3">
+                {results.map((bar) => (
+                  <label key={bar.size} className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-md border border-ink-900/10 bg-white px-4 py-3">
                     <span><span className="block text-sm font-bold text-ink-900">{bar.size}</span><span className="mt-0.5 block text-xs text-steel-700">{bar.piecesPerBundle} pieces / bundle</span></span>
-                    <input aria-label={bar.size + " requirement in " + mode} className="focus-ring h-11 w-24 rounded-md border border-ink-900/15 bg-white px-3 text-right text-sm font-semibold text-ink-900" type="text" inputMode="decimal" value={requirements[bar.size]} onChange={(event) => updateRequirement(bar.size, event.target.value)} placeholder="0" />
+                    <input
+                      id={`quantity-${bar.size}`}
+                      aria-label={bar.size + " requirement in " + mode}
+                      aria-invalid={Boolean(bar.error)}
+                      aria-describedby={bar.error ? `quantity-${bar.size}-error` : undefined}
+                      className="focus-ring h-11 w-24 scroll-mt-24 rounded-md border border-ink-900/15 bg-white px-3 text-right text-sm font-semibold text-ink-900 aria-invalid:border-brand-red"
+                      type="text"
+                      inputMode={mode === "Weight (Kgs)" ? "decimal" : "numeric"}
+                      value={requirements[bar.size]}
+                      onChange={(event) => updateRequirement(bar.size, event.target.value)}
+                      placeholder="0"
+                    />
+                    {bar.error && (
+                      <span id={`quantity-${bar.size}-error`} className="col-span-full text-sm font-semibold leading-5 text-brand-red">
+                        {bar.error}
+                      </span>
+                    )}
                   </label>
                 ))}
               </div>
             </fieldset>
 
             <button type="submit" className="focus-ring mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-brand-blue px-5 text-sm font-bold text-white transition hover:bg-brand-blue-dark">Calculate requirement <Calculator size={16} aria-hidden="true" /></button>
-            <p className={"mt-4 text-xs leading-5 " + (notice || hasUnavailablePrice ? "font-semibold text-brand-blue" : "text-steel-700")} aria-live="polite">{hasUnavailablePrice ? "Price unavailable for this selection. Please revise your selection or contact ARS for a confirmed quote." : notice || "Select a state and product, then enter a positive quantity for at least one diameter."}</p>
+            <p className={"mt-4 text-xs leading-5 " + (notice || hasUnavailablePrice ? "font-semibold text-brand-blue" : "text-steel-700")} aria-live="polite">{firstInvalid ? "Correct the highlighted quantities to calculate your requirement." : hasUnavailablePrice ? "Price unavailable for this selection. Please revise your selection or contact ARS for a confirmed quote." : notice || (hasValidCalculation ? "Results update as you change your quantities." : "Select a state and product, then enter a positive quantity for at least one diameter.")}</p>
           </form>
 
           <section className="rounded-2xl border border-ink-900/10 bg-white p-6 shadow-[0_16px_40px_rgba(6,13,30,0.06)] md:p-8" aria-labelledby="summary-title">
             <div className="flex flex-wrap items-center justify-between gap-3"><p id="summary-title" className="font-technical text-[11px] font-bold uppercase tracking-[0.22em] text-brand-blue">Calculated requirement</p><p className="text-xs font-semibold text-steel-700">GST-inclusive pricing</p></div>
-            <div className="mt-6 grid gap-4 md:grid-cols-2"><Metric label="Total steel" value={hasValidCalculation ? (summary.kilograms / 1000).toFixed(2) + " t" : "—"} detail={hasValidCalculation ? summary.kilograms.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " kg · " + summary.rods.toLocaleString("en-IN") + " rods" : hasUnavailablePrice ? "Price unavailable for this selection" : "Enter a valid requirement"} /><Metric label="GST-inclusive cost" value={hasValidCalculation ? currency.format(summary.amount) : "—"} detail={hasUnavailablePrice ? "Price unavailable" : (product || "Select product") + " · " + (region || "Select state")} accent /></div>
+            <div className="mt-6 grid gap-4 md:grid-cols-2"><Metric label="Total steel" value={hasValidCalculation ? (summary.kilograms / 1000).toFixed(2) + " t" : "—"} detail={hasValidCalculation ? summary.kilograms.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " kg · " + summary.rods.toLocaleString("en-IN") + (summary.rods === 1 ? " rod" : " rods") : hasUnavailablePrice ? "Price unavailable for this selection" : "Enter a valid requirement"} /><Metric label="GST-inclusive cost" value={hasValidCalculation ? currency.format(summary.amount) : "—"} detail={hasUnavailablePrice ? "Price unavailable" : (product || "Select product") + " · " + (region || "Select state")} accent /></div>
             <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{liveStatus}</p>
             <p className="mt-6 text-xs leading-5 text-steel-700">The total reflects calculated whole rods and the displayed GST-inclusive rate for each selected diameter. Delivery Charges will be extra (Transportation & Loading /Un-loading).</p>
             <button type="button" onClick={requestRate} className="focus-ring mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-red px-4 py-3 text-sm font-bold text-white transition hover:bg-brand-red/90">Get an exact quote from ARS <ArrowRight size={16} /></button>
@@ -188,15 +218,51 @@ export function PriceCalculatorExperience() {
             </div>
             <p className="text-sm text-steel-700">{mode} mode</p>
           </div>
-          {hasUnavailablePrice ? <p className="mt-7 rounded-xl border border-dashed border-ink-900/15 bg-surface-50 px-5 py-8 text-sm leading-6 text-steel-700">Price unavailable for this selection. Please revise your selection or contact ARS for a confirmed quote.</p> : selectedResults.length > 0 ? (
+          {firstInvalid ? <p className="mt-7 text-sm text-steel-700">Correct the highlighted quantities to see your results.</p> : hasUnavailablePrice ? <p className="mt-7 rounded-xl border border-dashed border-ink-900/15 bg-surface-50 px-5 py-8 text-sm leading-6 text-steel-700">Price unavailable for this selection. Please revise your selection or contact ARS for a confirmed quote.</p> : selectedResults.length > 0 ? (
             <>
-              <div className="mt-7 hidden overflow-x-auto md:block">
+              <div className="mt-7 hidden overflow-x-auto lg:block">
                 <table className="min-w-[900px] w-full border-collapse text-left text-sm">
                   <thead className="border-y border-ink-900/10 text-xs font-bold uppercase tracking-[0.08em] text-steel-700"><tr><th className="px-3 py-4">Size</th><th className="px-3 py-4">Input</th><th className="px-3 py-4">Rods</th><th className="px-3 py-4">Full bundles</th><th className="px-3 py-4">Loose rods</th><th className="px-3 py-4">Weight</th><th className="px-3 py-4">Rate / kg</th><th className="px-3 py-4">Amount</th></tr></thead>
-                  <tbody>{selectedResults.map((row) => <tr key={row.size} className="border-b border-ink-900/10 text-ink-900"><th scope="row" className="px-3 py-4 font-bold">{row.size}</th><td className="px-3 py-4">{formatInput(row.input, mode)}</td><td className="px-3 py-4">{row.rods}</td><td className="px-3 py-4">{row.bundles}</td><td className="px-3 py-4">{row.remainingRods}</td><td className="px-3 py-4">{row.kilograms.toFixed(2)} kg</td><td className="px-3 py-4">{currencyWithDecimals.format(row.ratePerKg)}</td><td className="px-3 py-4 font-bold text-brand-blue">{currency.format(row.amount)}</td></tr>)}</tbody>
+                  <tbody>
+                    {selectedResults.map((row) => (
+                      <Fragment key={row.size}>
+                        <tr className="border-b border-ink-900/10 text-ink-900">
+                          <th scope="row" className="px-3 py-4 font-bold">{row.size}</th>
+                          <td className="px-3 py-4">{formatInput(row.input, mode)}</td>
+                          <td className="px-3 py-4">{row.rods}</td>
+                          <td className="px-3 py-4">{row.bundles}</td>
+                          <td className="px-3 py-4">{row.remainingRods}</td>
+                          <td className="px-3 py-4">{formatInput(row.kilograms, "Weight (Kgs)")}</td>
+                          <td className="px-3 py-4">{currencyWithDecimals.format(row.ratePerKg)}</td>
+                          <td className="px-3 py-4 font-bold text-brand-blue">{currency.format(row.amount)}</td>
+                        </tr>
+                        {row.explanation && (
+                          <tr><td colSpan={8} className="bg-surface-50 px-3 py-3 leading-6 text-brand-blue">{row.explanation}</td></tr>
+                        )}
+                      </Fragment>
+                    ))}
+                  </tbody>
                 </table>
               </div>
-              <div className="mt-7 grid gap-4 md:hidden">{selectedResults.map((row) => <article key={row.size} className="rounded-xl border border-ink-900/10 bg-surface-50 p-5"><div className="flex items-start justify-between gap-4"><h4 className="font-display text-xl font-bold text-ink-900">{row.size}</h4><p className="text-sm font-bold text-brand-blue">{currency.format(row.amount)}</p></div><dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm"><ResultDetail label="Input" value={formatInput(row.input, mode)} /><ResultDetail label="Rods" value={String(row.rods)} /><ResultDetail label="Full bundles" value={String(row.bundles)} /><ResultDetail label="Loose rods" value={String(row.remainingRods)} /><ResultDetail label="Weight" value={row.kilograms.toFixed(2) + " kg"} /><ResultDetail label="Rate / kg" value={currencyWithDecimals.format(row.ratePerKg)} /></dl></article>)}</div>
+              <div className="mt-7 grid gap-4 lg:hidden">
+                {selectedResults.map((row) => (
+                  <article key={row.size} className="rounded-xl border border-ink-900/10 bg-surface-50 p-5">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <h4 className="font-display text-xl font-bold text-ink-900">{row.size}</h4>
+                      <p className="text-sm font-bold text-brand-blue">{currency.format(row.amount)}</p>
+                    </div>
+                    <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                      <ResultDetail label="Input" value={formatInput(row.input, mode)} />
+                      <ResultDetail label="Rods" value={String(row.rods)} />
+                      <ResultDetail label="Full bundles" value={String(row.bundles)} />
+                      <ResultDetail label="Loose rods" value={String(row.remainingRods)} />
+                      <ResultDetail label="Weight" value={formatInput(row.kilograms, "Weight (Kgs)")} />
+                      <ResultDetail label="Rate / kg" value={currencyWithDecimals.format(row.ratePerKg)} />
+                    </dl>
+                    {row.explanation && <p className="mt-4 border-t border-brand-blue/10 pt-4 text-sm leading-6 text-brand-blue">{row.explanation}</p>}
+                  </article>
+                ))}
+              </div>
             </>
           ) : <p className="mt-7 rounded-xl border border-dashed border-ink-900/15 bg-surface-50 px-5 py-8 text-sm leading-6 text-steel-700">Choose a state and product, then enter a positive requirement for one or more diameters to view the detailed calculation.</p>}
         </section>
@@ -222,6 +288,6 @@ function ResultDetail({ label, value }: { label: string; value: string }) {
 }
 
 function formatInput(input: number, mode: RequirementMode) {
-  const unit = mode === "Weight (Kgs)" ? "kg" : mode.toLowerCase();
+  const unit = mode === "Weight (Kgs)" ? "kg" : input === 1 ? mode.slice(0, -1).toLowerCase() : mode.toLowerCase();
   return input.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " " + unit;
 }

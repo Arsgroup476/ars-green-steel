@@ -21,6 +21,7 @@ export type BlogMigrationEntry = {
   focusKeyword: string;
   categories: string[];
   tags: string[];
+  preserveHeadingIds?: boolean;
   fullContentHtml: string;
   images: { url: string; alt: string }[];
   featuredImage: { url: string; alt: string; sourceUrl?: string; fileName?: string } | null;
